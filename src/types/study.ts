@@ -70,3 +70,16 @@ export interface AlignmentRow {
   simpulan: string
   chapterSlug: string
 }
+
+export interface CodeWalkthroughBlock {
+  id: string
+  tab: string
+  step: string
+  title: string
+  sourceFile: string
+  summary: string
+  code: string
+  language: string
+  highlights: string[]
+  defenseTip?: string
+}

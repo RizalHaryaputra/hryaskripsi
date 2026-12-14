@@ -121,11 +121,11 @@ export const phaseRoadmap = [
   {
     phase: 'Fase 2 (Berjalan)',
     title: 'Bedah Kode Program & Alur Sistem End-to-End',
-    status: 'Model AI Selesai',
+    status: 'Model & Backend Selesai',
     items: [
       'Model AI (model_final): Selesai dibangun di halaman /kode/model (kode asli, grafik, explorer 84 kelas, 9 soal)',
-      'Backend (tarteel-space-api): Dijadwalkan berikutnya (FastAPI, VAD/noise gate, LiteRT, MySQL pool)',
-      'Frontend (tarteel-space-frontend) & Alur End-to-End: Dijadwalkan setelah Backend'
+      'Backend (tarteel-space-api): Selesai dibangun di halaman /kode/backend (FastAPI, VAD 3 lapis, LiteRT, MySQL pool, 6 soal)',
+      'Frontend (tarteel-space-frontend) & Alur End-to-End: Dijadwalkan berikutnya'
     ]
   }
 ]

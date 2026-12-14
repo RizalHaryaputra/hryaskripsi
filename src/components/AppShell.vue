@@ -161,18 +161,32 @@ onBeforeUnmount(() => {
             <p class="px-3 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               Bedah Kode & Arsitektur
             </p>
-            <RouterLink
-              to="/kode/model"
-              class="mt-1.5 min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
-              :class="
-                route.path === '/kode/model'
-                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
-              "
-            >
-              <span class="font-mono-num text-xs opacity-80">ML</span>
-              <span class="truncate">Model AI (model_final)</span>
-            </RouterLink>
+            <div class="mt-1.5 space-y-1">
+              <RouterLink
+                to="/kode/model"
+                class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
+                :class="
+                  route.path === '/kode/model'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                "
+              >
+                <span class="font-mono-num text-xs opacity-80">ML</span>
+                <span class="truncate">Model AI (model_final)</span>
+              </RouterLink>
+              <RouterLink
+                to="/kode/backend"
+                class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
+                :class="
+                  route.path === '/kode/backend'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                "
+              >
+                <span class="font-mono-num text-xs opacity-80">BE</span>
+                <span class="truncate">Backend (tarteel-space-api)</span>
+              </RouterLink>
+            </div>
           </div>
 
           <div>
@@ -315,21 +329,38 @@ onBeforeUnmount(() => {
           >
             Bedah Kode
           </p>
-          <RouterLink
-            to="/kode/model"
-            :aria-label="sidebarCollapsed ? 'Bedah Kode Model AI (model_final)' : undefined"
-            :title="sidebarCollapsed ? 'Model AI (model_final)' : undefined"
-            class="mt-1.5 min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
-            :class="[
-              sidebarCollapsed ? 'justify-center' : '',
-              route.path === '/kode/model'
-                ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
-                : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
-            ]"
-          >
-            <span class="font-mono-num text-xs font-semibold">ML</span>
-            <span v-if="!sidebarCollapsed" class="truncate">Model AI (model_final)</span>
-          </RouterLink>
+          <div class="mt-1.5 space-y-1">
+            <RouterLink
+              to="/kode/model"
+              :aria-label="sidebarCollapsed ? 'Bedah Kode Model AI (model_final)' : undefined"
+              :title="sidebarCollapsed ? 'Model AI (model_final)' : undefined"
+              class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
+              :class="[
+                sidebarCollapsed ? 'justify-center' : '',
+                route.path === '/kode/model'
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span class="font-mono-num text-xs font-semibold">ML</span>
+              <span v-if="!sidebarCollapsed" class="truncate">Model AI (model_final)</span>
+            </RouterLink>
+            <RouterLink
+              to="/kode/backend"
+              :aria-label="sidebarCollapsed ? 'Bedah Kode Backend (tarteel-space-api)' : undefined"
+              :title="sidebarCollapsed ? 'Backend (tarteel-space-api)' : undefined"
+              class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
+              :class="[
+                sidebarCollapsed ? 'justify-center' : '',
+                route.path === '/kode/backend'
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span class="font-mono-num text-xs font-semibold">BE</span>
+              <span v-if="!sidebarCollapsed" class="truncate">Backend (tarteel-space-api)</span>
+            </RouterLink>
+          </div>
         </div>
 
         <div>

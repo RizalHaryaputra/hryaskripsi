@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import DashboardView from '../views/DashboardView.vue'
 import ChapterView from '../views/ChapterView.vue'
 import ModelCodeView from '../views/ModelCodeView.vue'
+import BackendCodeView from '../views/BackendCodeView.vue'
 import QuestionBankView from '../views/QuestionBankView.vue'
 import { getChapterBySlug } from '../data'
 
@@ -24,6 +25,12 @@ const router = createRouter({
       name: 'code-model',
       component: ModelCodeView,
       meta: { title: 'Bedah Kode Model AI (model_final) - Tarteel Space' }
+    },
+    {
+      path: '/kode/backend',
+      name: 'code-backend',
+      component: BackendCodeView,
+      meta: { title: 'Bedah Kode Backend (tarteel-space-api) - Tarteel Space' }
     },
     {
       path: '/bank-soal',

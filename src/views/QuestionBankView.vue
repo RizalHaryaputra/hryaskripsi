@@ -251,6 +251,7 @@ onBeforeUnmount(() => {
               {{ ch.roman }}: {{ ch.shortTitle }}
             </option>
             <option value="kode-model">Kode Model AI (model_final)</option>
+            <option value="kode-backend">Kode Backend (tarteel-space-api)</option>
           </select>
         </div>
 

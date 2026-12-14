@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { CodeWalkthroughBlock } from '../data/code/modelFinal'
+import type { CodeWalkthroughBlock } from '../types/study'
 import { useStudyStore } from '../composables/useStudyStore'
 
 const props = defineProps<{

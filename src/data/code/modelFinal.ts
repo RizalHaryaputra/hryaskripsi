@@ -1,17 +1,4 @@
-import type { DefenseQuestion } from '../../types/study'
-
-export interface CodeWalkthroughBlock {
-  id: string
-  tab: 'preprocessing' | 'training'
-  step: string
-  title: string
-  sourceFile: string
-  summary: string
-  code: string
-  language: string
-  highlights: string[]
-  defenseTip?: string
-}
+import type { CodeWalkthroughBlock, DefenseQuestion } from '../../types/study'
 
 export interface ExperimentFigure {
   id: string

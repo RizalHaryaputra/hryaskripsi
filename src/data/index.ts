@@ -4,6 +4,7 @@ import { bab3Data } from './chapters/bab3'
 import { bab4Data } from './chapters/bab4'
 import { bab5Data } from './chapters/bab5'
 import { codeBlocks, modelQuestions } from './code/modelFinal'
+import { backendCodeBlocks, backendQuestions } from './code/backendApi'
 import type { ChapterData, DefenseQuestion } from '../types/study'
 
 export const chapters: ChapterData[] = [
@@ -16,12 +17,14 @@ export const chapters: ChapterData[] = [
 
 export const allQuestions: DefenseQuestion[] = [
   ...chapters.flatMap((chapter) => chapter.questions),
-  ...modelQuestions
+  ...modelQuestions,
+  ...backendQuestions
 ]
 
 export const allSectionIds: string[] = [
   ...chapters.flatMap((chapter) => chapter.sections.map((section) => section.id)),
-  ...codeBlocks.map((block) => block.id)
+  ...codeBlocks.map((block) => block.id),
+  ...backendCodeBlocks.map((block) => block.id)
 ]
 
 export function getChapterBySlug(slug: string): ChapterData | undefined {
@@ -91,6 +94,31 @@ export function searchStudyContent(query: string): SearchResultItem[] {
         snippet: block.summary,
         route: `/kode/model#${block.id}`,
         badge: 'Model AI'
+      })
+    }
+  }
+
+  for (const block of backendCodeBlocks) {
+    const haystack = [
+      block.step,
+      block.title,
+      block.sourceFile,
+      block.summary,
+      block.code,
+      ...block.highlights,
+      block.defenseTip ?? ''
+    ]
+      .join(' ')
+      .toLowerCase()
+
+    if (haystack.includes(normalized)) {
+      results.push({
+        id: block.id,
+        type: 'Kode',
+        title: `${block.step}: ${block.title}`,
+        snippet: block.summary,
+        route: `/kode/backend#${block.id}`,
+        badge: 'Backend API'
       })
     }
   }
