@@ -252,6 +252,7 @@ onBeforeUnmount(() => {
             </option>
             <option value="kode-model">Kode Model AI (model_final)</option>
             <option value="kode-backend">Kode Backend (tarteel-space-api)</option>
+            <option value="kode-frontend">Kode Frontend (tarteel-space-frontend)</option>
           </select>
         </div>
 

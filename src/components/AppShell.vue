@@ -186,6 +186,18 @@ onBeforeUnmount(() => {
                 <span class="font-mono-num text-xs opacity-80">BE</span>
                 <span class="truncate">Backend (tarteel-space-api)</span>
               </RouterLink>
+              <RouterLink
+                to="/kode/frontend"
+                class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
+                :class="
+                  route.path === '/kode/frontend'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                "
+              >
+                <span class="font-mono-num text-xs opacity-80">FE</span>
+                <span class="truncate">Frontend (tarteel-space-frontend)</span>
+              </RouterLink>
             </div>
           </div>
 
@@ -359,6 +371,21 @@ onBeforeUnmount(() => {
             >
               <span class="font-mono-num text-xs font-semibold">BE</span>
               <span v-if="!sidebarCollapsed" class="truncate">Backend (tarteel-space-api)</span>
+            </RouterLink>
+            <RouterLink
+              to="/kode/frontend"
+              :aria-label="sidebarCollapsed ? 'Bedah Kode Frontend (tarteel-space-frontend)' : undefined"
+              :title="sidebarCollapsed ? 'Frontend (tarteel-space-frontend)' : undefined"
+              class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
+              :class="[
+                sidebarCollapsed ? 'justify-center' : '',
+                route.path === '/kode/frontend'
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span class="font-mono-num text-xs font-semibold">FE</span>
+              <span v-if="!sidebarCollapsed" class="truncate">Frontend (tarteel-space-frontend)</span>
             </RouterLink>
           </div>
         </div>

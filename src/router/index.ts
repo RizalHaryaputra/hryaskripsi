@@ -3,6 +3,7 @@ import DashboardView from '../views/DashboardView.vue'
 import ChapterView from '../views/ChapterView.vue'
 import ModelCodeView from '../views/ModelCodeView.vue'
 import BackendCodeView from '../views/BackendCodeView.vue'
+import FrontendCodeView from '../views/FrontendCodeView.vue'
 import QuestionBankView from '../views/QuestionBankView.vue'
 import { getChapterBySlug } from '../data'
 
@@ -31,6 +32,12 @@ const router = createRouter({
       name: 'code-backend',
       component: BackendCodeView,
       meta: { title: 'Bedah Kode Backend (tarteel-space-api) - Tarteel Space' }
+    },
+    {
+      path: '/kode/frontend',
+      name: 'code-frontend',
+      component: FrontendCodeView,
+      meta: { title: 'Bedah Kode Frontend (tarteel-space-frontend) - Tarteel Space' }
     },
     {
       path: '/bank-soal',
