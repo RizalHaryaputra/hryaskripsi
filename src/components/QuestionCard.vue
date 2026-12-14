@@ -92,7 +92,7 @@ function difficultyStyle(level: DefenseQuestion['difficulty']): string {
         "
         @click="isOpen = !isOpen"
       >
-        <span :class="!isOpen ? 'dark:text-[#141311]' : ''">
+        <span :class="!isOpen ? 'dark:text-[#111315]' : ''">
           {{ isOpen ? 'Sembunyikan Pembahasan' : 'Buka Pembahasan Jawaban' }}
         </span>
       </button>

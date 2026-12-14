@@ -189,7 +189,7 @@ onBeforeUnmount(() => {
           "
           @click="activeTab = 'browse'"
         >
-          <span :class="activeTab === 'browse' ? 'dark:text-[#141311]' : ''">
+          <span :class="activeTab === 'browse' ? 'dark:text-[#111315]' : ''">
             Jelajah Bank Soal ({{ allQuestions.length }})
           </span>
         </button>
@@ -208,7 +208,7 @@ onBeforeUnmount(() => {
           "
           @click="activeTab = 'simulate'"
         >
-          <span :class="activeTab === 'simulate' ? 'dark:text-[#141311]' : ''">
+          <span :class="activeTab === 'simulate' ? 'dark:text-[#111315]' : ''">
             Mode Simulasi Sidang (Timer)
           </span>
         </button>
@@ -410,7 +410,7 @@ onBeforeUnmount(() => {
             style="background-color: var(--brand); color: #ffffff;"
             @click="startSimulation"
           >
-            <span class="dark:text-[#141311]">Mulai Simulasi Sekarang</span>
+            <span class="dark:text-[#111315]">Mulai Simulasi Sekarang</span>
           </button>
         </div>
       </div>
@@ -463,7 +463,7 @@ onBeforeUnmount(() => {
             style="background-color: var(--brand); color: #ffffff;"
             @click="simReveal = true"
           >
-            <span class="dark:text-[#141311]">Saya Sudah Jawab Lisan, Cek Pembahasan</span>
+            <span class="dark:text-[#111315]">Saya Sudah Jawab Lisan, Cek Pembahasan</span>
           </button>
         </div>
 
@@ -492,7 +492,7 @@ onBeforeUnmount(() => {
               style="background-color: var(--brand); color: #ffffff;"
               @click="recordSimAnswer('lancar')"
             >
-              <span class="dark:text-[#141311]">Jawab Lancar (Tandai Paham)</span>
+              <span class="dark:text-[#111315]">Jawab Lancar (Tandai Paham)</span>
             </button>
             <button
               type="button"
@@ -545,7 +545,7 @@ onBeforeUnmount(() => {
             style="background-color: var(--brand); color: #ffffff;"
             @click="startSimulation"
           >
-            <span class="dark:text-[#141311]">Ulangi Simulasi Baru</span>
+            <span class="dark:text-[#111315]">Ulangi Simulasi Baru</span>
           </button>
           <button
             type="button"

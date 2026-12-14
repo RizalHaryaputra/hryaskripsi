@@ -57,7 +57,7 @@ function handleReset() {
             class="min-h-[44px] px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center justify-center transition-colors"
             style="background-color: var(--brand); color: #ffffff;"
           >
-            <span class="dark:text-[#141311]">Mulai Review Bab 1</span>
+            <span class="dark:text-[#111315]">Mulai Review Bab 1</span>
           </RouterLink>
           <RouterLink
             to="/bank-soal"

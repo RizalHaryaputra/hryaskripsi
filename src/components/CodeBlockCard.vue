@@ -56,12 +56,12 @@ async function copyCode() {
     </p>
 
     <!-- Code Snippet Container -->
-    <div class="rounded-xl border border-[var(--border-strong)] overflow-hidden bg-[#181715] text-[#f2ede4]">
-      <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-[#2e2b26] bg-[#211f1c] text-xs">
-        <span class="font-mono-num text-[#c4bcb0] uppercase">{{ block.language }}</span>
+    <div class="rounded-xl border border-[#2b3139] overflow-hidden bg-[#14171a] text-[#f2f4f7]">
+      <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-[#2b3139] bg-[#181b1f] text-xs">
+        <span class="font-mono-num text-[#b4bdc9] uppercase">{{ block.language }}</span>
         <button
           type="button"
-          class="min-h-[36px] px-3 py-1 rounded-md border border-[#3f3a33] text-xs font-semibold text-[#f2ede4] hover:bg-[#2e2b26]"
+          class="min-h-[36px] px-3 py-1 rounded-md border border-[#3a424d] text-xs font-semibold text-[#f2f4f7] hover:bg-[#20242a]"
           @click="copyCode"
         >
           {{ copied ? 'Tersalin' : 'Salin Kode' }}

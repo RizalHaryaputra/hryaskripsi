@@ -65,7 +65,7 @@ function calloutBorder(kind: string): string {
       class="min-h-[44px] px-4 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center"
       style="background-color: var(--brand); color: #ffffff;"
     >
-      <span class="dark:text-[#141311]">Kembali ke Ringkasan</span>
+      <span class="dark:text-[#111315]">Kembali ke Ringkasan</span>
     </RouterLink>
   </div>
 
@@ -91,7 +91,7 @@ function calloutBorder(kind: string): string {
           class="min-h-[44px] px-4 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center"
           style="background-color: var(--brand); color: #ffffff;"
         >
-          <span class="dark:text-[#141311]">Langsung ke Pertanyaan Bab Ini ({{ chapter.questions.length }})</span>
+          <span class="dark:text-[#111315]">Langsung ke Pertanyaan Bab Ini ({{ chapter.questions.length }})</span>
         </a>
         <RouterLink
           to="/bank-soal"
