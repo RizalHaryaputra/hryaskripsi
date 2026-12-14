@@ -3,6 +3,7 @@ import { bab2Data } from './chapters/bab2'
 import { bab3Data } from './chapters/bab3'
 import { bab4Data } from './chapters/bab4'
 import { bab5Data } from './chapters/bab5'
+import { codeBlocks, modelQuestions } from './code/modelFinal'
 import type { ChapterData, DefenseQuestion } from '../types/study'
 
 export const chapters: ChapterData[] = [
@@ -13,11 +14,15 @@ export const chapters: ChapterData[] = [
   bab5Data
 ]
 
-export const allQuestions: DefenseQuestion[] = chapters.flatMap((chapter) => chapter.questions)
+export const allQuestions: DefenseQuestion[] = [
+  ...chapters.flatMap((chapter) => chapter.questions),
+  ...modelQuestions
+]
 
-export const allSectionIds: string[] = chapters.flatMap((chapter) =>
-  chapter.sections.map((section) => section.id)
-)
+export const allSectionIds: string[] = [
+  ...chapters.flatMap((chapter) => chapter.sections.map((section) => section.id)),
+  ...codeBlocks.map((block) => block.id)
+]
 
 export function getChapterBySlug(slug: string): ChapterData | undefined {
   return chapters.find((chapter) => chapter.slug === slug)
@@ -25,7 +30,7 @@ export function getChapterBySlug(slug: string): ChapterData | undefined {
 
 export interface SearchResultItem {
   id: string
-  type: 'Bab' | 'Soal'
+  type: 'Bab' | 'Kode' | 'Soal'
   title: string
   snippet: string
   route: string
@@ -62,6 +67,31 @@ export function searchStudyContent(query: string): SearchResultItem[] {
           badge: chapter.roman
         })
       }
+    }
+  }
+
+  for (const block of codeBlocks) {
+    const haystack = [
+      block.step,
+      block.title,
+      block.sourceFile,
+      block.summary,
+      block.code,
+      ...block.highlights,
+      block.defenseTip ?? ''
+    ]
+      .join(' ')
+      .toLowerCase()
+
+    if (haystack.includes(normalized)) {
+      results.push({
+        id: block.id,
+        type: 'Kode',
+        title: `${block.step}: ${block.title}`,
+        snippet: block.summary,
+        route: `/kode/model#${block.id}`,
+        badge: 'Model AI'
+      })
     }
   }
 

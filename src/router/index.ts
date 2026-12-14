@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import DashboardView from '../views/DashboardView.vue'
 import ChapterView from '../views/ChapterView.vue'
+import ModelCodeView from '../views/ModelCodeView.vue'
 import QuestionBankView from '../views/QuestionBankView.vue'
 import { getChapterBySlug } from '../data'
 
@@ -17,6 +18,12 @@ const router = createRouter({
       path: '/naskah/:slug',
       name: 'chapter',
       component: ChapterView
+    },
+    {
+      path: '/kode/model',
+      name: 'code-model',
+      component: ModelCodeView,
+      meta: { title: 'Bedah Kode Model AI (model_final) - Tarteel Space' }
     },
     {
       path: '/bank-soal',

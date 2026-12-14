@@ -246,10 +246,11 @@ onBeforeUnmount(() => {
             v-model="selectedChapter"
             class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)] text-sm text-[var(--ink-primary)]"
           >
-            <option value="all">Semua Bab (1-5)</option>
+            <option value="all">Semua Modul (Bab 1-5 & Kode)</option>
             <option v-for="ch in chapters" :key="ch.id" :value="ch.id">
               {{ ch.roman }}: {{ ch.shortTitle }}
             </option>
+            <option value="kode-model">Kode Model AI (model_final)</option>
           </select>
         </div>
 
