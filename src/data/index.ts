@@ -6,6 +6,7 @@ import { bab5Data } from './chapters/bab5'
 import { codeBlocks, modelQuestions } from './code/modelFinal'
 import { backendCodeBlocks, backendQuestions } from './code/backendApi'
 import { frontendCodeBlocks, frontendQuestions } from './code/frontendApp'
+import { guidelineDefenses, panduanQuestions } from './panduanUny'
 import type { ChapterData, DefenseQuestion } from '../types/study'
 
 export const chapters: ChapterData[] = [
@@ -20,7 +21,8 @@ export const allQuestions: DefenseQuestion[] = [
   ...chapters.flatMap((chapter) => chapter.questions),
   ...modelQuestions,
   ...backendQuestions,
-  ...frontendQuestions
+  ...frontendQuestions,
+  ...panduanQuestions
 ]
 
 export const allSectionIds: string[] = [
@@ -36,7 +38,7 @@ export function getChapterBySlug(slug: string): ChapterData | undefined {
 
 export interface SearchResultItem {
   id: string
-  type: 'Bab' | 'Kode' | 'Soal'
+  type: 'Bab' | 'Kode' | 'Panduan' | 'Soal'
   title: string
   snippet: string
   route: string
@@ -147,6 +149,23 @@ export function searchStudyContent(query: string): SearchResultItem[] {
         snippet: block.summary,
         route: `/kode/frontend#${block.id}`,
         badge: 'Frontend Web'
+      })
+    }
+  }
+
+  for (const item of guidelineDefenses) {
+    const haystack = [item.code, item.ruleTitle, item.officialRule, item.application]
+      .join(' ')
+      .toLowerCase()
+
+    if (haystack.includes(normalized)) {
+      results.push({
+        id: item.code,
+        type: 'Panduan',
+        title: item.ruleTitle,
+        snippet: item.application,
+        route: '/panduan-uny',
+        badge: item.code
       })
     }
   }

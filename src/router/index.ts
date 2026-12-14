@@ -4,6 +4,7 @@ import ChapterView from '../views/ChapterView.vue'
 import ModelCodeView from '../views/ModelCodeView.vue'
 import BackendCodeView from '../views/BackendCodeView.vue'
 import FrontendCodeView from '../views/FrontendCodeView.vue'
+import PanduanUnyView from '../views/PanduanUnyView.vue'
 import QuestionBankView from '../views/QuestionBankView.vue'
 import { getChapterBySlug } from '../data'
 
@@ -38,6 +39,12 @@ const router = createRouter({
       name: 'code-frontend',
       component: FrontendCodeView,
       meta: { title: 'Bedah Kode Frontend (tarteel-space-frontend) - Tarteel Space' }
+    },
+    {
+      path: '/panduan-uny',
+      name: 'panduan-uny',
+      component: PanduanUnyView,
+      meta: { title: 'Panduan Skripsi UNY 2023 & Rubrik Sidang - Tarteel Space' }
     },
     {
       path: '/bank-soal',

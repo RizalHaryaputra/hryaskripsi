@@ -205,18 +205,32 @@ onBeforeUnmount(() => {
             <p class="px-3 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
               Latihan Sidang
             </p>
-            <RouterLink
-              to="/bank-soal"
-              class="mt-1.5 min-h-[44px] px-3 py-2.5 rounded-lg flex items-center justify-between text-sm transition-colors"
-              :class="
-                route.path === '/bank-soal'
-                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
-              "
-            >
-              <span>Bank Soal & Simulasi</span>
-              <span class="font-mono-num text-xs">{{ allQuestions.length }}</span>
-            </RouterLink>
+            <div class="mt-1.5 space-y-1">
+              <RouterLink
+                to="/panduan-uny"
+                class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
+                :class="
+                  route.path === '/panduan-uny'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                "
+              >
+                <span class="font-mono-num text-xs opacity-80">UNY</span>
+                <span class="truncate">Panduan UNY & Rubrik</span>
+              </RouterLink>
+              <RouterLink
+                to="/bank-soal"
+                class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center justify-between text-sm transition-colors"
+                :class="
+                  route.path === '/bank-soal'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                "
+              >
+                <span>Bank Soal & Simulasi</span>
+                <span class="font-mono-num text-xs">{{ allQuestions.length }}</span>
+              </RouterLink>
+            </div>
           </div>
         </div>
 
@@ -397,28 +411,46 @@ onBeforeUnmount(() => {
           >
             Latihan Sidang
           </p>
-          <RouterLink
-            to="/bank-soal"
-            :aria-label="sidebarCollapsed ? 'Bank Soal dan Simulasi Sidang' : undefined"
-            class="mt-1.5 min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between gap-2 text-sm transition-colors"
-            :class="[
-              sidebarCollapsed ? 'justify-center' : '',
-              route.path === '/bank-soal'
-                ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
-                : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
-            ]"
-          >
-            <span class="flex items-center gap-3 min-w-0">
-              <span class="font-mono-num text-xs font-semibold">QA</span>
-              <span v-if="!sidebarCollapsed" class="truncate">Bank Soal & Simulasi</span>
-            </span>
-            <span
-              v-if="!sidebarCollapsed"
-              class="font-mono-num text-xs px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--ink-secondary)]"
+          <div class="mt-1.5 space-y-1">
+            <RouterLink
+              to="/panduan-uny"
+              :aria-label="sidebarCollapsed ? 'Panduan Skripsi UNY 2023 dan Rubrik Sidang' : undefined"
+              :title="sidebarCollapsed ? 'Panduan UNY & Rubrik' : undefined"
+              class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
+              :class="[
+                sidebarCollapsed ? 'justify-center' : '',
+                route.path === '/panduan-uny'
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+              ]"
             >
-              {{ allQuestions.length }}
-            </span>
-          </RouterLink>
+              <span class="font-mono-num text-xs font-semibold">UNY</span>
+              <span v-if="!sidebarCollapsed" class="truncate">Panduan UNY & Rubrik</span>
+            </RouterLink>
+            <RouterLink
+              to="/bank-soal"
+              :aria-label="sidebarCollapsed ? 'Bank Soal dan Simulasi Sidang' : undefined"
+              :title="sidebarCollapsed ? 'Bank Soal & Simulasi' : undefined"
+              class="min-h-[44px] px-3 py-2 rounded-lg flex items-center justify-between gap-2 text-sm transition-colors"
+              :class="[
+                sidebarCollapsed ? 'justify-center' : '',
+                route.path === '/bank-soal'
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="font-mono-num text-xs font-semibold">QA</span>
+                <span v-if="!sidebarCollapsed" class="truncate">Bank Soal & Simulasi</span>
+              </span>
+              <span
+                v-if="!sidebarCollapsed"
+                class="font-mono-num text-xs px-1.5 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--ink-secondary)]"
+              >
+                {{ allQuestions.length }}
+              </span>
+            </RouterLink>
+          </div>
         </div>
       </nav>
 
