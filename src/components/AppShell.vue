@@ -71,9 +71,10 @@ onBeforeUnmount(() => {
 
       <RouterLink
         to="/"
-        class="font-display font-semibold text-base text-[var(--ink-primary)] truncate"
+        class="font-display font-semibold text-base text-[var(--ink-primary)] truncate flex items-center gap-2"
       >
-        Sidang Tarteel Space
+        <img src="/favicon.svg" alt="" width="24" height="24" class="w-6 h-6 shrink-0 rounded" />
+        <span class="truncate">Sidang Tarteel Space</span>
       </RouterLink>
 
       <div class="flex items-center gap-1.5">
@@ -261,14 +262,17 @@ onBeforeUnmount(() => {
         <RouterLink
           v-if="!sidebarCollapsed"
           to="/"
-          class="min-w-0"
+          class="min-w-0 flex items-center gap-2.5"
         >
-          <p class="font-display font-semibold text-lg leading-tight text-[var(--ink-primary)] truncate">
-            Sidang Tarteel Space
-          </p>
-          <p class="text-xs text-[var(--ink-muted)] truncate mt-0.5">
-            Rizal Haryaputra · 23051130013
-          </p>
+          <img src="/favicon.svg" alt="" width="28" height="28" class="w-7 h-7 shrink-0 rounded-md" />
+          <div class="min-w-0">
+            <p class="font-display font-semibold text-lg leading-tight text-[var(--ink-primary)] truncate">
+              Sidang Tarteel Space
+            </p>
+            <p class="text-xs text-[var(--ink-muted)] truncate mt-0.5">
+              Rizal Haryaputra · 23051130013
+            </p>
+          </div>
         </RouterLink>
         <button
           type="button"
