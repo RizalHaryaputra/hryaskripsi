@@ -44,6 +44,12 @@ const expandAllQuestions = ref(false)
         >
           Buka Simulasi Sidang
         </RouterLink>
+        <RouterLink
+          to="/dokumen?doc=panduan"
+          class="min-h-[44px] px-4 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-muted)] inline-flex items-center"
+        >
+          Baca PDF Panduan UNY 2023
+        </RouterLink>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">

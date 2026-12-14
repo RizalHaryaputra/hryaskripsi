@@ -219,6 +219,18 @@ onBeforeUnmount(() => {
                 <span class="truncate">Panduan UNY & Rubrik</span>
               </RouterLink>
               <RouterLink
+                to="/dokumen"
+                class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
+                :class="
+                  route.path === '/dokumen'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                "
+              >
+                <span class="font-mono-num text-xs opacity-80">PDF</span>
+                <span class="truncate">Dokumen PDF Lengkap</span>
+              </RouterLink>
+              <RouterLink
                 to="/bank-soal"
                 class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center justify-between text-sm transition-colors"
                 :class="
@@ -426,6 +438,21 @@ onBeforeUnmount(() => {
             >
               <span class="font-mono-num text-xs font-semibold">UNY</span>
               <span v-if="!sidebarCollapsed" class="truncate">Panduan UNY & Rubrik</span>
+            </RouterLink>
+            <RouterLink
+              to="/dokumen"
+              :aria-label="sidebarCollapsed ? 'Dokumen PDF Skripsi dan Panduan UNY' : undefined"
+              :title="sidebarCollapsed ? 'Dokumen PDF Lengkap' : undefined"
+              class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
+              :class="[
+                sidebarCollapsed ? 'justify-center' : '',
+                route.path === '/dokumen'
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span class="font-mono-num text-xs font-semibold">PDF</span>
+              <span v-if="!sidebarCollapsed" class="truncate">Dokumen PDF Lengkap</span>
             </RouterLink>
             <RouterLink
               to="/bank-soal"

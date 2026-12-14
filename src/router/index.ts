@@ -5,6 +5,7 @@ import ModelCodeView from '../views/ModelCodeView.vue'
 import BackendCodeView from '../views/BackendCodeView.vue'
 import FrontendCodeView from '../views/FrontendCodeView.vue'
 import PanduanUnyView from '../views/PanduanUnyView.vue'
+import DocumentsView from '../views/DocumentsView.vue'
 import QuestionBankView from '../views/QuestionBankView.vue'
 import { getChapterBySlug } from '../data'
 
@@ -45,6 +46,12 @@ const router = createRouter({
       name: 'panduan-uny',
       component: PanduanUnyView,
       meta: { title: 'Panduan Skripsi UNY 2023 & Rubrik Sidang - Tarteel Space' }
+    },
+    {
+      path: '/dokumen',
+      name: 'documents',
+      component: DocumentsView,
+      meta: { title: 'Dokumen PDF Skripsi & Panduan UNY - Tarteel Space' }
     },
     {
       path: '/bank-soal',

@@ -65,6 +65,12 @@ function handleReset() {
           >
             Latihan Bank Soal ({{ allQuestions.length }})
           </RouterLink>
+          <RouterLink
+            to="/dokumen?doc=skripsi"
+            class="min-h-[44px] px-5 py-2.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] text-sm font-semibold text-[var(--ink-primary)] hover:bg-[var(--bg-muted)] inline-flex items-center justify-center"
+          >
+            Baca PDF Skripsi
+          </RouterLink>
         </div>
       </div>
 
