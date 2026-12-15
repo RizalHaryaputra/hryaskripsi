@@ -300,6 +300,97 @@ export const bab2Data: ChapterData = {
         'Kombinasi tensor 2D 3-kanal (MFCC, Delta, Delta-Delta) dengan Conv2D memungkinkan filter 3x3 menangkap pola spektral sekaligus transisi waktu secara hierarkis dengan ukuran model akhir hanya 0,90 MB.'
       ],
       evidenceRef: 'Bab II Subbab A.1.c (MFCC) & Subbab A.1.d (CNN)'
+    },
+    {
+      id: 'q-bab2-9',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Alasan Memilih MFCC',
+      difficulty: 'Kritis',
+      question: 'Mengapa Anda memilih MFCC dibanding metode ekstraksi fitur lain seperti Mel-Spectrogram (Muqsith et al.), STFT, RASTA-PLP, atau LPC?',
+      shortAnswer:
+        'Karena MFCC merupakan representasi fitur audio paling dominan di literatur (25,6%), terbukti unggul atas RASTA-PLP dan LPC pada mayoritas label sifat huruf hijaiyah, meniru persepsi pendengaran manusia lewat skala Mel, serta jauh lebih ringkas (13 koefisien vs 128 bin mel-spectrogram) sehingga menjaga inferensi tetap di kisaran 4,6 ms.',
+      talkingPoints: [
+        'Tinjauan sistematis Abayomi-Alli et al. (2022) mencatat 25,6% studi klasifikasi suara memakai MFCC, mengungguli log-mel spectrogram (18,6%), mel-spectrogram (16,3%), dan STFT (9,3%).',
+        'Pada domain huruf hijaiyah secara spesifik, Azis & Lestari (2023) membandingkan MFCC, RASTA-PLP, dan LPC lalu menemukan MFCC unggul pada mayoritas sifat huruf.',
+        'Tahap DCT pada MFCC mendekorelasi spektrum log-Mel menjadi 13 koefisien padat, sehingga dimensi masukan (13 x 121 x 3) jauh lebih efisien daripada mel-spectrogram 128 filter.',
+        'Kelemahan MFCC yang sensitif terhadap noise dibanding RASTA-PLP (Azis & Lestari, 2023) telah dikompensasi secara langsung melalui augmentasi Gaussian noise SNR 20 dB pada data latih serta penyaring VAD/noise gate di backend.'
+      ],
+      evidenceRef: 'Bab II Subbab A.1.c (Ekstraksi Fitur MFCC)',
+      trapNote: 'Penguji sering mencecar: "Di naskah sendiri disebut RASTA-PLP lebih tahan noise, kenapa tetap pakai MFCC?". Langsung kaitkan dengan keunggulan MFCC di mayoritas sifat huruf + strategi kompensasi Gaussian noise 20 dB.'
+    },
+    {
+      id: 'q-bab2-10',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Delta & Delta-Delta',
+      difficulty: 'Menengah',
+      question: 'Mengapa Anda menambahkan fitur turunan Delta dan Delta-Delta? Apakah MFCC statis saja seperti penelitian Gerhana et al. (2022) tidak cukup?',
+      shortAnswer:
+        'MFCC statis hanya memotret spektrum pada satu jendela waktu sesaat sehingga sensitif terhadap ketepatan penjajaran waktu saat data terbatas. Delta (kecepatan perubahan) dan Delta-Delta (percepatan perubahan) menangkap dinamika transisi dari bunyi konsonan makhraj menuju vokal harakat.',
+      talkingPoints: [
+        'Pelafalan huruf hijaiyah berharakat (misalnya ba, ta, tsa) bukan bunyi statis, melainkan transisi cepat antara letupan/gesekan konsonan di titik makhraj dan bunyi vokal a/i/u.',
+        'Ouali & El Garouani (2024) melaporkan fitur dinamis (Delta dan Delta-Delta) meningkatkan kinerja pengenalan ucapan bahasa Arab dibanding MFCC statis saja.',
+        'Singh & Zhuang (2022) menegaskan penambahan Delta menangkap pola temporal lokal jangka pendek yang sangat membantu ketika jumlah sampel pelatihan terbatas.',
+        'Secara kebaruan (research gap), Gerhana et al. (2022) hanya memakai MFCC statis dan Muqsith et al. (2025) memakai mel-spectrogram tanpa fitur turunan, sehingga 3 kanal (MFCC + Delta + Delta-Delta) menjadi pembeda utama penelitian ini.'
+      ],
+      evidenceRef: 'Bab II Subbab A.1.c & Bab II Subbab B.5 (Celah Penelitian 1)'
+    },
+    {
+      id: 'q-bab2-11',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Alasan Memilih CNN',
+      difficulty: 'Menengah',
+      question: 'Audio adalah data berurutan (sekuensial). Mengapa Anda memilih CNN dibanding RNN/LSTM atau algoritma klasik seperti XGBoost?',
+      shortAnswer:
+        'Karena menurut survei Zaman et al. (2023), CNN adalah arsitektur yang paling banyak dipilih untuk klasifikasi audio 2D, sedangkan RNN/LSTM jarang digunakan berdiri sendiri. Selain itu, pada huruf hijaiyah CNN terbukti mengungguli XGBoost pada 10 dari 12 label sifat huruf (Azis & Lestari, 2023) serta menjaga konsistensi variabel kontrol eksperimen.',
+      talkingPoints: [
+        'RNN memproses sinyal satu langkah waktu per iterasi (lebih lambat diparalelkan) dan rentan masalah memori jangka pendek, sehingga di literatur audio umumnya hanya dipakai sebagai hibrida CNN-LSTM (Zaman et al., 2023).',
+        'XGBoost membutuhkan fitur tabular datar (kehilangan struktur 2D frekuensi-waktu) dan kalah akurasi dari CNN pada 10 dari 12 sifat huruf hijaiyah (Azis & Lestari, 2023).',
+        'CNN mempelajari hierarki fitur secara bertingkat dari tepi spektral sederhana di lapisan awal hingga ciri makhraj kompleks di lapisan dalam, sekaligus invarian terhadap pergeseran waktu kecil (Taye, 2023).',
+        'Karena variabel bebas penelitian adalah augmentasi data pada dataset Muqsith et al. (2025), mempertahankan keluarga arsitektur CNN membuat perbandingan Skenario A vs B terisolasi murni pada efek augmentasi.'
+      ],
+      evidenceRef: 'Bab II Subbab A.1.d (Convolutional Neural Network)'
+    },
+    {
+      id: 'q-bab2-12',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Tahapan MFCC',
+      difficulty: 'Menengah',
+      question: 'Coba jelaskan secara runtut 7 tahap ekstraksi MFCC di penelitian Anda, dan apa fungsi khusus Pre-emphasis (0,97) serta Hamming Window (20 ms, hop 10 ms)?',
+      shortAnswer:
+        'Tujuh tahapnya adalah Pre-emphasis -> Frame Blocking -> Windowing -> FFT -> Mel-Frequency Filtering -> Logaritma -> DCT (ditambah Delta & Delta-Delta). Pre-emphasis (alpha 0,97) mengangkat frekuensi tinggi suara yang melemah secara alami agar ciri konsonan lebih tajam, sedangkan Hamming Window (20 ms, hop 10 ms) meredam patahan sinyal di tepi frame agar tidak memunculkan derau frekuensi palsu saat FFT.',
+      talkingPoints: [
+        '1. Pre-emphasis (0,97): high-pass filter y[n] = s[n] - 0,97*s[n-1] untuk memperjelas energi frekuensi tinggi (penting bagi konsonan desis seperti sin, syin, shad, tsa).',
+        '2. Frame Blocking (20 ms = 320 sampel, hop 10 ms = 160 sampel): memecah audio 1,2 detik (19.200 sampel) menjadi 121 frame pendek dengan overlap 50% agar tidak ada transisi bunyi yang terlewat.',
+        '3. Windowing (Hamming): melandaikan ujung tiap frame mendekati nol untuk mencegah diskontinuitas (spectral leakage).',
+        '4. FFT (n_fft = 512): mengubah domain waktu ke domain frekuensi.',
+        '5. Mel-Frequency Filtering (40 filter segitiga): merangkum energi tiap pita frekuensi sesuai skala persepsi telinga manusia.',
+        '6. Logaritma: mengompresi rentang dinamis energi ke skala logaritmik.',
+        '7. DCT (13 koefisien): mendekorelasi spektrum log-Mel menjadi 13 koefisien cepstral yang ringkas, lalu dihitung Delta dan Delta-Delta (delta_width = 9).'
+      ],
+      evidenceRef: 'Bab II Subbab A.1.c (Gambar 1) & Bab IV Tabel 11'
+    },
+    {
+      id: 'q-bab2-13',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Tahapan CNN',
+      difficulty: 'Menengah',
+      question: 'Coba jelaskan alur kerja tiap lapisan CNN di model Anda mulai dari tensor masukan (13, 121, 3) sampai menghasilkan probabilitas 84 kelas!',
+      shortAnswer:
+        'Tensor (13, 121, 3) masuk ke 4 blok Conv2D (32, 64, 128, 256 filter 3x3) dengan BatchNorm, ReLU, MaxPooling 2x2 (di Blok 1-3), dan Dropout untuk mengekstrak pola akustik bertingkat, lalu diringkas Global Average Pooling menjadi vektor 256, dipetakan lewat 2 lapisan Dense (512 dan 256 dengan L2 & Dropout), dan diakhiri Softmax 84 neuron.',
+      talkingPoints: [
+        'Convolutional Layer (kernel 3x3, padding same): memindai pola spektral-temporal lokal di seluruh 3 kanal MFCC/Delta/Delta-Delta.',
+        'Batch Normalization & ReLU: menstabilkan distribusi aktivasi agar konvergensi cepat dan menambahkan non-linearitas (membuang nilai negatif).',
+        'Max Pooling 2x2: mengecilkan dimensi spasial (13x121 -> 6x60 -> 3x30 -> 1x15) agar fitur tahan terhadap pergeseran waktu kecil; Blok 4 tanpa MaxPool karena tinggi peta fitur tinggal 1.',
+        'Global Average Pooling (GAP): merata-ratakan tiap feature map 1x15 menjadi 1 nilai -> vektor 256 (mencegah ledakan parameter seperti Flatten).',
+        'Dense 512 -> Dense 256 (L2 1e-4, Dropout 0,50 & 0,40): menggabungkan fitur tingkat tinggi untuk klasifikasi sembari menahan overfitting.',
+        'Softmax (84 neuron): mengubah skor akhir menjadi distribusi probabilitas 84 kelas yang totalnya 1,0, dengan total 872.564 parameter.'
+      ],
+      evidenceRef: 'Bab II Subbab A.1.d (Gambar 2) & Bab IV Subbab A.1.b.1'
     }
   ]
 }
