@@ -51,17 +51,72 @@ export const bab2Data: ChapterData = {
       }
     },
     {
-      id: 'bab2-mfcc-cnn',
-      code: '2.A.1.c - d',
-      title: 'Ekstraksi Fitur MFCC (Delta & Delta-Delta) dan Arsitektur CNN',
+      id: 'bab2-mfcc',
+      code: '2.A.1.c',
+      title: 'Ekstraksi Fitur MFCC (beserta Delta & Delta-Delta)',
       summary:
-        'MFCC meniru persepsi pendengaran manusia melalui skala Mel, diperkaya fitur dinamis Delta (kecepatan) dan Delta-Delta (percepatan) sebagai 3 kanal masukan CNN 2D.',
+        'MFCC merepresentasikan spektrum daya jangka pendek sinyal suara secara non-linear mengikuti persepsi pendengaran manusia (skala Mel), lalu diperkaya turunan pertama (Delta) dan kedua (Delta-Delta) agar dinamika transisi fonem ikut tertangkap.',
       points: [
-        '7 tahap MFCC: (1) Pre-emphasis (alpha 0,97), (2) Frame blocking, (3) Windowing (Hamming 20 ms, hop 10 ms), (4) Fast Fourier Transform (FFT), (5) Mel-Frequency Filtering (40 filter), (6) Logaritma energi, (7) Discrete Cosine Transform (DCT) menghasilkan 13 koefisien.',
-        'Pembeda dari riset terdahulu: Gerhana (2022) hanya pakai MFCC statis dan Muqsith (2025) pakai mel-spectrogram tanpa turunan. Penambahan Delta (velocity) dan Delta-Delta (acceleration) menangkap dinamika transisi temporal suara (Ouali & El Garouani, 2024; Singh & Zhuang, 2022).',
-        'Alasan memilih CNN 2D: matriks MFCC + Delta + Delta-Delta (13 x 121 x 3) analog dengan citra RGB 3 kanal; CNN juga arsitektur paling dominan untuk klasifikasi audio (Zaman et al., 2023) dan unggul atas XGBoost pada 10 dari 12 sifat huruf (Azis & Lestari, 2023).',
-        'Lapisan CNN meliputi Convolutional Layer, aktivasi ReLU, Pooling Layer, Fully Connected Layer, dan Softmax 84 kelas.'
-      ]
+        'Mengapa pilih MFCC dibanding metode lain? (1) Paling dominan di literatur klasifikasi suara: 25,6% memakai MFCC, mengungguli log-mel spectrogram (18,6%), mel-spectrogram (16,3%), STFT (9,3%), CQT, dan ZCR (Abayomi-Alli et al., 2022).',
+        '(2) Unggul secara empiris pada huruf hijaiyah: Azis & Lestari (2023) membandingkan MFCC, RASTA-PLP, dan LPC untuk pelafalan huruf hijaiyah dan menemukan MFCC unggul pada mayoritas label sifat huruf.',
+        '(3) Meniru persepsi telinga manusia: skala Mel memetakan frekuensi secara rapat di frekuensi rendah dan melebar di frekuensi tinggi sehingga peka terhadap forman vokal dan konsonan manusia (Abdul & Al-Talabani, 2022).',
+        '(4) Mengompensasi kelemahan MFCC: Azis & Lestari (2023) mencatat ketahanan (robustness) MFCC terhadap derau lebih rendah daripada RASTA-PLP; celah ini diatasi langsung melalui augmentasi Gaussian noise SNR 20 dB pada data latih.',
+        '(5) Pembeda dari riset hijaiyah terdahulu: Gerhana et al. (2022) hanya memakai MFCC statis dan Muqsith et al. (2025) memakai mel-spectrogram tanpa turunan. Penambahan Delta (kecepatan/velocity) dan Delta-Delta (percepatan/acceleration) mengurangi sensitivitas terhadap penjajaran waktu saat data terbatas (Ouali & El Garouani, 2024; Singh & Zhuang, 2022).'
+      ],
+      tables: [
+        {
+          caption: 'Rincian 7 Tahap Ekstraksi Fitur MFCC + Fitur Dinamis (Ubaidi & Dewi, 2020; Abdul & Al-Talabani, 2022)',
+          headers: ['Tahap', 'Fungsi & Proses Utama', 'Parameter di Penelitian Ini'],
+          rows: [
+            ['1. Pre-emphasis', 'Meninggikan energi frekuensi tinggi (seperti high-pass filter) untuk mengompensasi penurunan energi alami suara manusia pada frekuensi tinggi.', 'Koefisien alpha = 0,97'],
+            ['2. Frame Blocking', 'Memecah sinyal audio kontinu menjadi potongan frame pendek yang bersifat quasi-stasioner agar pola frekuensinya stabil dianalisis.', 'Panjang 20 ms (320 sampel), hop 10 ms (160 sampel) -> 121 frame'],
+            ['3. Windowing', 'Mengalikan tiap frame dengan fungsi jendela untuk meredam diskontinuitas (spectral leakage) di tepi awal dan akhir frame.', 'Hamming window (320 sampel)'],
+            ['4. Fast Fourier Transform (FFT)', 'Mengubah sinyal tiap frame dari domain waktu ke domain frekuensi secara cepat (algoritma cepat dari DFT).', 'n_fft = 512 titik'],
+            ['5. Mel-Frequency Filtering', 'Melewatkan spektrum daya melalui bank filter segitiga berskala Mel untuk menghitung energi per pita persepsi telinga manusia.', 'n_mels = 40 filter segitiga'],
+            ['6. Logaritma', 'Mengambil nilai logaritma dari energi keluaran tiap filter Mel agar mendekati skala persepsi kenyaringan manusia (skala dB).', 'Log-Mel spectrum'],
+            ['7. Discrete Cosine Transform (DCT)', 'Mendekorelasi spektrum log-Mel kembali ke domain cepstral sehingga diperoleh koefisien MFCC yang ringkas.', 'n_mfcc = 13 koefisien statis'],
+            ['+ Fitur Dinamis (Delta & Delta-Delta)', 'Menghitung turunan pertama (kecepatan perubahan spektrum) dan turunan kedua (percepatan perubahan) antar-frame.', 'delta_width = 9 -> total tensor (3, 13, 121)']
+          ]
+        }
+      ],
+      callout: {
+        kind: 'justification',
+        title: 'Kenapa MFCC + Delta/Delta-Delta, Bukan Mel-Spectrogram Saja atau RASTA-PLP?',
+        body: 'MFCC lebih ringkas (13 koefisien dibanding 128 bin mel-spectrogram di Muqsith et al., 2025) sehingga menjaga ukuran model tetap kecil (0,90 MB) dan cepat diinferensi (~4,6 ms), unggul di mayoritas label sifat huruf hijaiyah dibanding RASTA-PLP dan LPC (Azis & Lestari, 2023), serta dilengkapi Delta dan Delta-Delta untuk menangkap transisi konsonan-ke-harakat.'
+      }
+    },
+    {
+      id: 'bab2-cnn',
+      code: '2.A.1.d',
+      title: 'Convolutional Neural Network (CNN) & Kombinasi CNN-MFCC',
+      summary:
+        'CNN mempelajari hierarki pola spasial-spektral secara otomatis dari masukan dua dimensi. Mengkombinasikan CNN dengan MFCC 3 kanal (MFCC, Delta, Delta-Delta) memungkinkan sinyal suara diolah layaknya citra RGB sehingga pola makhraj dan harakat dikenali secara akurat dan ringan.',
+      points: [
+        'Mengapa pilih CNN dibanding arsitektur lain? (1) Arsitektur paling dominan untuk klasifikasi audio menurut survei Zaman et al. (2023), sementara RNN/LSTM jarang berdiri sendiri (lebih sering digabung menjadi CNN-LSTM) karena keterbatasan pemrosesan sekuensial dan memori jangka pendek.',
+        '(2) Unggul atas machine learning tradisional: Azis & Lestari (2023) membuktikan CNN mengungguli XGBoost pada 10 dari 12 label sifat huruf hijaiyah.',
+        '(3) Efisien dibanding Transformer: Spectrogram Transformer atau model besar seperti Wav2Vec2 membutuhkan komputasi dan memori jauh lebih besar, sedangkan CNN 2D menghasilkan model TFLite 0,90 MB dengan waktu inferensi ~4,6 ms yang memenuhi ambang < 1 detik.',
+        '(4) Menjaga konsistensi variabel kontrol eksperimen: tiga studi hijaiyah sebelumnya memakai CNN (Gerhana et al., 2022; Azis & Lestari, 2023; Muqsith et al., 2025). Dengan menjaga keluarga arsitektur tetap CNN pada dataset yang sama, peningkatan performa dapat diatribusikan murni ke augmentasi data.',
+        'Mengapa mengkombinasikan MFCC dengan CNN? Sinyal audio 1D yang diekstrak menjadi matriks MFCC (13 koefisien x 121 frame) sudah berbentuk peta 2D. Menumpuk MFCC, Delta, dan Delta-Delta membentuk tensor (13, 121, 3) yang analog dengan citra RGB 3 kanal. Kernel konvolusi 3x3 dapat memindai pola lokal frekuensi dan waktu secara bersamaan, lalu lapisan yang lebih dalam merangkainya menjadi representasi makhraj yang invarian terhadap pergeseran waktu kecil (Taye, 2023; Zaman et al., 2023).'
+      ],
+      tables: [
+        {
+          caption: 'Tahapan & Lapisan Arsitektur CNN 2D (Zaman et al., 2023; Implementasi Model Final)',
+          headers: ['Tahap / Lapisan', 'Peran dalam Pemrosesan Fitur', 'Konfigurasi di Model Final'],
+          rows: [
+            ['1. Convolutional Layer', 'Menggeser sejumlah filter (kernel) pada peta 2D MFCC untuk mengekstrak pola lokal (tepi spektral, transisi konsonan-vokal) menjadi feature map.', '4 blok Conv2D (32 -> 64 -> 128 -> 256 filter, kernel 3x3, padding same)'],
+            ['2. Batch Normalization & Aktivasi ReLU', 'BatchNorm menstabilkan distribusi aktivasi agar pelatihan cepat konvergen; ReLU mengubah nilai negatif menjadi nol untuk memberi non-linearitas.', 'Dipasang setelah setiap Conv2D dan Dense'],
+            ['3. Pooling Layer & Global Average Pooling', 'Max Pooling mereduksi dimensi spasial sembari mempertahankan fitur terkuat (invarian translasi kecil); GAP meringkas peta akhir menjadi 1 vektor tanpa ledakan parameter.', 'MaxPool 2x2 di Blok 1-3 (Blok 4 tanpa MaxPool karena tinggi sisa 1), lalu GAP -> 256'],
+            ['4. Regularisasi (Dropout & L2)', 'Mematikan sebagian neuron secara acak saat pelatihan dan memberi penalti bobot besar agar model tidak sekadar menghafal suara 37 penutur latih.', 'Dropout 0,25 / 0,30 (Conv) dan 0,50 / 0,40 + L2 1e-4 (Dense)'],
+            ['5. Fully Connected (Dense) Layer', 'Menggabungkan seluruh fitur tingkat tinggi dari blok konvolusi untuk memetakan kombinasi ciri akustik ke ruang keputusan tiap huruf.', 'Dense 512 neuron -> Dense 256 neuron'],
+            ['6. Softmax Output Layer', 'Mengubah skor logit menjadi distribusi probabilitas bernilai total 1,0 di seluruh kelas target.', '84 neuron (28 huruf x 3 harakat), total 872.564 parameter']
+          ]
+        }
+      ],
+      callout: {
+        kind: 'connection',
+        title: 'Ringkasan 1 Kalimat: Kenapa Kombinasi CNN + MFCC?',
+        body: 'MFCC (+ Delta & Delta-Delta) mengubah suara 1D menjadi representasi 2D 3-kanal yang padat, selaras dengan pendengaran manusia, dan memisahkan informasi statis-dinamis; sementara CNN 2D adalah arsitektur paling efektif dan ringan untuk membaca pola lokal 2D tersebut menjadi klasifikasi 84 kelas secara real-time.'
+      }
     },
     {
       id: 'bab2-metrik',
@@ -229,6 +284,22 @@ export const bab2Data: ChapterData = {
         'Dengan EP, seluruh 15 kebutuhan fungsional (pengguna dan admin) dapat tercakup rapi dalam 25 skenario positif dan negatif.'
       ],
       evidenceRef: 'Bab II Subbab A.2.c.1 (Alpha Testing)'
+    },
+    {
+      id: 'q-bab2-8',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Kombinasi CNN-MFCC',
+      difficulty: 'Menengah',
+      question: 'Mengapa Anda memilih mengkombinasikan MFCC dengan CNN, bukan memakai RASTA-PLP, LPC, atau algoritma klasifikasi lain seperti XGBoost dan RNN?',
+      shortAnswer:
+        'Karena MFCC secara empiris paling banyak dipakai pada klasifikasi suara (25,6%) dan unggul di mayoritas sifat huruf hijaiyah dibanding RASTA-PLP/LPC, sedangkan CNN unggul atas XGBoost (10/12 sifat huruf), lebih efisien dari Transformer, dan secara alami membaca matriks 2D MFCC+Delta+Delta-Delta (13x121x3) layaknya citra 3 kanal.',
+      talkingPoints: [
+        'Tinjauan Abayomi-Alli et al. (2022) menempatkan MFCC sebagai representasi fitur audio paling populer (25,6%), dan Azis & Lestari (2023) membuktikan keunggulan MFCC atas RASTA-PLP/LPC serta keunggulan CNN atas XGBoost pada huruf hijaiyah.',
+        'Kelemahan MFCC yang sensitif terhadap noise dikompensasi melalui augmentasi Gaussian noise SNR 20 dB.',
+        'Kombinasi tensor 2D 3-kanal (MFCC, Delta, Delta-Delta) dengan Conv2D memungkinkan filter 3x3 menangkap pola spektral sekaligus transisi waktu secara hierarkis dengan ukuran model akhir hanya 0,90 MB.'
+      ],
+      evidenceRef: 'Bab II Subbab A.1.c (MFCC) & Subbab A.1.d (CNN)'
     }
   ]
 }
