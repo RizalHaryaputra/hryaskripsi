@@ -238,11 +238,11 @@ export const bab1Data: ChapterData = {
       difficulty: 'Menengah',
       question: 'Bagaimana cara Anda membatasi masalah, dan mengapa dari 4 identifikasi masalah hanya 2 yang dipilih untuk diselesaikan?',
       shortAnswer:
-        'Mengacu pada Panduan Skripsi UNY 2023 (hal. 15), pembatasan dilakukan dengan mempertimbangkan aspek metodologis, kelayakan diteliti, serta keterbatasan peneliti tanpa mengorbankan kebermaknaan topik. Dua masalah pertama bersifat makro-sosial, sedangkan masalah ke-3 dan ke-4 merupakan masalah teknis-rekayasa yang dapat diselesaikan dan diukur langsung dalam skripsi Teknologi Informasi.',
+        'Sesuai Panduan Skripsi UNY 2023 (hal. 15), pembatasan masalah dilakukan dengan memilih masalah yang paling layak diteliti sesuai jangkauan peneliti tanpa mengurangi makna topik. Masalah 1 dan 2 cakupannya terlalu luas di masyarakat dan tidak mungkin diselesaikan oleh satu skripsi saja, sedangkan masalah 3 dan 4 adalah masalah teknis di bidang IT (model AI dan website) yang bisa langsung saya kerjakan dan ukur hasilnya.',
       talkingPoints: [
-        'Identifikasi 1 (rendahnya literasi Al-Quran nasional 61,51%) dan Identifikasi 2 (minimnya bimbingan pengajar yang fleksibel) adalah akar masalah sosial-pendidikan berskala makro yang diposisikan sebagai konteks urgensi, tidak mungkin dituntaskan secara penuh oleh satu penelitian TI.',
-        'Identifikasi 3 (keterbatasan akurasi & generalisasi model akibat minimnya variasi 53 partisipan) dipilih menjadi Batasan 1 karena dapat diuji secara eksperimental melalui augmentasi data.',
-        'Identifikasi 4 (keterbatasan platform publik lintas perangkat yang responsif < 1 detik dan teruji usability-nya) dipilih menjadi Batasan 2 karena dapat diwujudkan dan diukur langsung melalui pengembangan website Tarteel Space (alpha testing, SUS, dan benchmark latency).'
+        'Masalah 1 (rendahnya kemampuan baca Al-Quran nasional 61,51%) dan Masalah 2 (terbatasnya waktu serta akses bimbingan langsung dari pengajar) cakupannya terlalu luas di lapangan. Keduanya saya posisikan sebagai alasan kenapa penelitian ini penting, bukan masalah yang bisa tuntas sendirian hanya dengan satu aplikasi.',
+        'Masalah 3 (akurasi model AI terdahulu yang masih terbatas dan timpang karena variasi suara hanya dari 53 partisipan) saya pilih menjadi fokus pertama karena bisa langsung diuji lewat eksperimen augmentasi data dan diukur hasilnya (akurasi, F1-score).',
+        'Masalah 4 (belum adanya website publik lintas perangkat yang responsif di bawah 1 detik dan diuji kemudahan pakainya) saya pilih menjadi fokus kedua karena bisa langsung dibangun lewat Tarteel Space dan diuji secara nyata (alpha testing, waktu respons, dan skor SUS).'
       ],
       evidenceRef: 'Bab I Subbab B-C & Panduan Skripsi UNY 2023 (hal. 15)'
     },
