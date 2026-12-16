@@ -216,13 +216,19 @@ export const bab1Data: ChapterData = {
       difficulty: 'Menengah',
       question: 'Jelaskan secara singkat alur penulisan Latar Belakang Masalah dari paragraf pertama hingga terakhir beserta keterkaitan antarparagrafnya!',
       shortAnswer:
-        'Latar belakang disusun dengan alur deduktif (piramida terbalik) yang menghubungkan kesenjangan kondisi ideal vs kenyataan menjadi solusi spesifik: Masalah Literasi Dasar -> Keterbatasan Koreksi Manual & Celah Model AI -> Celah Platform Web & Usability -> Penetapan Solusi Tarteel Space.',
+        'Latar belakang terdiri dari 9 paragraf yang disusun dengan alur deduktif (piramida terbalik), bergerak sistematis dari urgensi fundamental makharijul huruf, fakta survei nasional, keterbatasan metode konvensional, celah model AI & dataset, celah platform web & usability, penetapan ruang lingkup, hingga usulan solusi dan harapan penelitian.',
       talkingPoints: [
-        'Paragraf 1 (Kondisi Ideal vs Masalah Dasar): dimulai dari urgensi makharijul huruf (lahn jaliy, Suwaid 2018), lalu dibenturkan dengan data survei Kemenag (2023) (61,51% kenal huruf, 44,57% lancar tajwid) sehingga muncul kebutuhan dukungan belajar mandiri.',
-        'Paragraf 2 (Tantangan Konvensional -> Potensi & Celah Model Deep Learning): menyambung dari kebutuhan mandiri, dijelaskan bahwa koreksi langsung ustadz efektif tetapi memakan waktu (Al-Fadhli et al., 2023). Speech recognition berbasis Deep Learning jadi solusi, tetapi model terdahulu (Gerhana 62,45%; Muqsith timpang < 40% di sebagian kelas, 53 partisipan) masih terbatas -> melahirkan kebutuhan augmentasi pitch-shift dan Gaussian noise.',
-        'Paragraf 3 (Celah Platform & Usability -> Ruang Lingkup -> Solusi): menyambung dari model yang butuh wadah, diungkap bahwa aplikasi umum masih pasif dan riset sebelumnya terbatas di Android/localhost/belum uji usability. Ditetapkan fokus awal pada huruf tunggal berharakat dasar, lalu ditutup dengan solusi pengembangan model CNN-MFCC ber-augmentasi ke website publik sebagai pelengkap talaqqi (Aziz et al., 2025).'
+        'Paragraf 1 (Urgensi Fundamental / Kondisi Ideal): menekankan bahwa penguasaan makharijul huruf adalah fondasi membaca Al-Quran karena kesalahan makhraj berisiko mengubah makna (lahn jaliy, Suwaid 2018).',
+        'Paragraf 2 (Kesenjangan Empiris -> menyambung P1 dengan kata "Namun"): membenturkan kondisi ideal P1 dengan data survei Kemenag, BRIN, dan UI (2023) yang menunjukkan kemampuan kenal huruf & harakat baru 61,51% dan lancar tajwid 44,57%, lalu menutup dengan tantangan pembelajar mandiri.',
+        'Paragraf 3 (Keterbatasan Metode Konvensional & Peluang Teknologi -> menyambung isu belajar mandiri di P2): menjelaskan bahwa koreksi langsung ustadz efektif tetapi memakan waktu dan kurang fleksibel (Al-Fadhli et al., 2023), sehingga speech recognition berpeluang menjadi media umpan balik cepat sebagai pelengkap latihan mandiri.',
+        'Paragraf 4 (Potensi & Celah Performa Deep Learning -> mengerucutkan speech recognition di P3): meninjau riset CNN-MFCC terdahulu yang potensial tetapi belum optimal, yaitu Gerhana et al. (2022) sebesar 62,45% (28 huruf kasrah) dan Muqsith et al. (2025) yang 84 model binernya timpang (< 40% pada alif & ghain dhammah).',
+        'Paragraf 5 (Akar Masalah Dataset & Dasar Augmentasi -> menjelaskan sebab celah performa di P4): mengaitkan performa rendah tersebut dengan variasi suara terbatas (hanya 53 partisipan pada dataset Muqsith) dan sistem rule-based yang kaku (Al-Fadhli et al., 2023), sehingga menjadi dasar penerapan augmentasi pitch-shift dan Gaussian noise.',
+        'Paragraf 6 (Celah Implementasi Platform & Usability -> menyambung sisi teknis model P5 ke sisi pengguna): memaparkan bahwa aplikasi umum masih pasif (audio playback), riset evaluasi terdahulu terbatas di Android/localhost/pemodelan saja, dan belum ada uji usability sehingga dibutuhkan website publik yang diuji kebergunaannya.',
+        'Paragraf 7 (Fokus Ruang Lingkup Awal -> membatasi luasnya tajwid sebelum masuk ke solusi): menegaskan bahwa penelitian difokuskan pada huruf hijaiyah tunggal berharakat dasar sebagai fondasi makhraj sebelum kaidah tajwid lanjutan (mad, idgham, ikhfa).',
+        'Paragraf 8 (Usulan Solusi & Batas Peran Sistem -> merangkum P1 sampai P7 dengan "Berdasarkan uraian tersebut"): merumuskan perlunya pengembangan model CNN-MFCC ber-augmentasi data yang diimplementasikan ke website publik sebagai sarana pendukung latihan mandiri, bukan pengganti talaqqi dan musyafahah (Aziz et al., 2025).',
+        'Paragraf 9 (Penutup & Harapan Kontribusi): menutup latar belakang dengan harapan hadirnya solusi inovatif pembelajaran tajwid berbasis teknologi untuk membantu masyarakat membaca Al-Quran sesuai kaidah.'
       ],
-      evidenceRef: 'Bab I Subbab A (Latar Belakang Masalah)'
+      evidenceRef: 'Bab I Subbab A (Latar Belakang Masalah, 9 Paragraf)'
     },
     {
       id: 'q-bab1-10',
