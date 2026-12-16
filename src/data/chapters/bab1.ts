@@ -78,6 +78,61 @@ export const bab1Data: ChapterData = {
   ],
   questions: [
     {
+      id: 'q-bab1-7',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Urgensi & Judul',
+      difficulty: 'Dasar',
+      question: 'Mengapa Anda memilih judul penelitian ini, dan mengapa penelitian ini penting dilakukan?',
+      shortAnswer:
+        'Judul ini dipilih karena menyatukan tiga komponen kunci yang langsung menjawab masalah nyata dan celah riset: (1) persoalan literasi dasar huruf hijaiyah nasional yang baru 61,51%, (2) celah akurasi & generalisasi model terdahulu yang belum diuji augmentasinya, serta (3) ketiadaan platform web publik lintas perangkat yang cepat (< 1 detik) untuk latihan mandiri pelengkap talaqqi.',
+      talkingPoints: [
+        'Urgensi keagamaan & sosial: kesalahan makhraj termasuk lahn jaliy yang dapat mengubah makna ayat (Suwaid, 2018), sementara survei Kemenag-BRIN-UI (2023) menunjukkan 38,49% responden belum menguasai pengenalan huruf/harakat dan hanya 44,57% lancar sesuai tajwid.',
+        'Urgensi ilmiah: Muqsith et al. (2025) mencatat ketimpangan performa antarkelas pada dataset 53 partisipan dan secara eksplisit merekomendasikan teknik augmentasi data; penelitian ini menindaklanjuti rekomendasi tersebut secara terkontrol.',
+        'Urgensi praktis: santri dan pembelajar mandiri butuh media latihan harian di luar jam tatap muka yang bisa langsung diakses lewat browser laptop maupun ponsel tanpa instalasi.'
+      ],
+      evidenceRef: 'Bab I Subbab A (Latar Belakang) & Subbab F (Manfaat Penelitian)'
+    },
+    {
+      id: 'q-bab1-9',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Alur Latar Belakang',
+      difficulty: 'Menengah',
+      question: 'Jelaskan secara singkat alur penulisan Latar Belakang Masalah dari paragraf pertama hingga terakhir beserta keterkaitan antarparagrafnya!',
+      shortAnswer:
+        'Latar belakang terdiri dari 9 paragraf yang disusun dengan alur deduktif (piramida terbalik), bergerak sistematis dari urgensi fundamental makharijul huruf, fakta survei nasional, keterbatasan metode konvensional, celah model AI & dataset, celah platform web & usability, penetapan ruang lingkup, hingga usulan solusi dan harapan penelitian.',
+      talkingPoints: [
+        'Paragraf 1 (Urgensi Fundamental / Kondisi Ideal): menekankan bahwa penguasaan makharijul huruf adalah fondasi membaca Al-Quran karena kesalahan makhraj berisiko mengubah makna (lahn jaliy, Suwaid 2018).',
+        'Paragraf 2 (Kesenjangan Empiris -> menyambung P1 dengan kata "Namun"): membenturkan kondisi ideal P1 dengan data survei Kemenag, BRIN, dan UI (2023) yang menunjukkan kemampuan kenal huruf & harakat baru 61,51% dan lancar tajwid 44,57%, lalu menutup dengan tantangan pembelajar mandiri.',
+        'Paragraf 3 (Keterbatasan Metode Konvensional & Peluang Teknologi -> menyambung isu belajar mandiri di P2): menjelaskan bahwa koreksi langsung ustadz efektif tetapi memakan waktu dan kurang fleksibel (Al-Fadhli et al., 2023), sehingga speech recognition berpeluang menjadi media umpan balik cepat sebagai pelengkap latihan mandiri.',
+        'Paragraf 4 (Potensi & Celah Performa Deep Learning -> mengerucutkan speech recognition di P3): meninjau riset CNN-MFCC terdahulu yang potensial tetapi belum optimal, yaitu Gerhana et al. (2022) sebesar 62,45% (28 huruf kasrah) dan Muqsith et al. (2025) yang 84 model binernya timpang (< 40% pada alif & ghain dhammah).',
+        'Paragraf 5 (Akar Masalah Dataset & Dasar Augmentasi -> menjelaskan sebab celah performa di P4): mengaitkan performa rendah tersebut dengan variasi suara terbatas (hanya 53 partisipan pada dataset Muqsith) dan sistem rule-based yang kaku (Al-Fadhli et al., 2023), sehingga menjadi dasar penerapan augmentasi pitch-shift dan Gaussian noise.',
+        'Paragraf 6 (Celah Implementasi Platform & Usability -> menyambung sisi teknis model P5 ke sisi pengguna): memaparkan bahwa aplikasi umum masih pasif (audio playback), riset evaluasi terdahulu terbatas di Android/localhost/pemodelan saja, dan belum ada uji usability sehingga dibutuhkan website publik yang diuji kebergunaannya.',
+        'Paragraf 7 (Fokus Ruang Lingkup Awal -> membatasi luasnya tajwid sebelum masuk ke solusi): menegaskan bahwa penelitian difokuskan pada huruf hijaiyah tunggal berharakat dasar sebagai fondasi makhraj sebelum kaidah tajwid lanjutan (mad, idgham, ikhfa).',
+        'Paragraf 8 (Usulan Solusi & Batas Peran Sistem -> merangkum P1 sampai P7 dengan "Berdasarkan uraian tersebut"): merumuskan perlunya pengembangan model CNN-MFCC ber-augmentasi data yang diimplementasikan ke website publik sebagai sarana pendukung latihan mandiri, bukan pengganti talaqqi dan musyafahah (Aziz et al., 2025).',
+        'Paragraf 9 (Penutup & Harapan Kontribusi): menutup latar belakang dengan harapan hadirnya solusi inovatif pembelajaran tajwid berbasis teknologi untuk membantu masyarakat membaca Al-Quran sesuai kaidah.'
+      ],
+      evidenceRef: 'Bab I Subbab A (Latar Belakang Masalah, 9 Paragraf)'
+    },
+    {
+      id: 'q-bab1-8',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Metodologi Bab I',
+      difficulty: 'Menengah',
+      question: 'Apa definisi fenomena, data, dan fakta, serta apa wujud ketiganya dalam konteks penelitian Anda?',
+      shortAnswer:
+        'Fenomena adalah gejala atau keadaan nyata yang teramati di lapangan, fakta adalah kejadian atau kondisi objektif yang benar-benar terjadi dan dapat diverifikasi, sedangkan data adalah catatan, angka, atau bukti terukur yang merepresentasikan fakta tersebut.',
+      talkingPoints: [
+        'Fenomena dalam penelitian ini: masih banyaknya umat Muslim dan pembelajar mandiri yang kesulitan melatih ketepatan makhraj huruf hijaiyah secara benar di luar jam pertemuan tatap muka dengan pengajar, sementara aplikasi belajar tajwid yang beredar umumnya masih pasif (hanya menampilkan huruf atau memutar audio).',
+        'Fakta dalam penelitian ini: (1) di Kampus Tahfizh, latihan santri di luar pertemuan masih berjalan satu arah lewat pesan suara dengan umpan balik tertunda; (2) riset klasifikasi huruf hijaiyah terdahulu masih berjalan di localhost (Gerhana et al., 2022), terbatas di Android (Muqsith et al., 2025), atau berhenti di tahap pemodelan (Azis & Lestari, 2023), dan belum menguji augmentasi maupun usability.',
+        'Data dalam penelitian ini: (1) survei nasional Kemenag-BRIN-UI (2023): pengenalan huruf & harakat 61,51% dan membaca lancar sesuai tajwid 44,57%; (2) akurasi Gerhana et al. (2022) 62,45% pada 28 huruf kasrah; (3) akurasi Muqsith et al. (2025) timpang hingga alif dhammah 34,88% dan ghain dhammah 39,53% dari 53 partisipan (8.904 audio).'
+      ],
+      evidenceRef: 'Bab I Subbab A & Panduan Skripsi UNY 2023 (hal. 15)',
+      trapNote: 'Jangan tertukar antara fakta (kondisi kualitatif/peristiwa terverifikasi) dan data (angka/rekaman terukur). Menyebut definisi singkat dulu lalu langsung memberi contoh konkret dari skripsimu membuat jawaban sangat kuat.'
+    },
+    {
       id: 'q-bab1-1',
       chapterId: 'bab-1',
       chapterLabel: 'Bab 1',
@@ -128,20 +183,36 @@ export const bab1Data: ChapterData = {
       trapNote: 'Ini jebakan klasik penguji. Mengakui bahwa keduanya tidak bisa dibanding langsung justru menunjukkan pemahaman metodologi yang matang.'
     },
     {
-      id: 'q-bab1-4',
+      id: 'q-bab1-6',
       chapterId: 'bab-1',
       chapterLabel: 'Bab 1',
-      category: 'Platform & Target',
+      category: 'Aksesibilitas',
       difficulty: 'Menengah',
-      question: 'Mengapa target waktu respons ditetapkan di bawah 1 detik, bukan di bawah 0,1 detik atau 3 detik?',
+      question: 'Mengapa memilih platform berbasis website dibanding aplikasi mobile native Android seperti penelitian sebelumnya?',
       shortAnswer:
-        'Mengacu pada tiga ambang batas respons Nielsen (1993): 0,1 detik tidak realistis untuk proses jaringan + inferensi server, sementara 1 detik adalah batas maksimal agar alur berpikir pengguna tidak terputus.',
+        'Agar dapat diakses publik lintas perangkat (laptop, Android, iOS) lewat peramban tanpa perlu instalasi dan cukup dikelola dalam satu basis kode.',
       talkingPoints: [
-        'Nielsen (1993) menetapkan tiga batas: 0,1 detik (terasa seketika), 1 detik (alur berpikir pengguna tetap utuh), dan 10 detik (batas mempertahankan perhatian).',
-        'Karena sistem web mengirim audio ke server, mengekstrak MFCC, menjalankan model, dan menyimpan ke MySQL, target 0,1 detik tidak realistis.',
-        'Jika melebihi 1 detik, jeda mulai terasa mengganggu ritme latihan pelafalan berulang, sehingga 1 detik adalah ambang teoritis yang paling tepat.'
+        'Aplikasi native (seperti Android pada Brata et al., 2022 dan Muqsith et al., 2025) bergantung pada satu sistem operasi (device-dependent) dan mengharuskan instalasi (Franchitti, 2024).',
+        'Santri Kampus Tahfizh belajar secara daring dengan perangkat beragam (laptop, iPhone/iOS, Android).',
+        'Dengan website responsif (Nuxt + Tailwind) di HTTPS publik, cukup buka URL tarteelspace.web.id dan langsung bisa merekam suara lewat browser.'
       ],
-      evidenceRef: 'Bab I Subbab E & Bab II Subbab A.2.c (Waktu Respons)'
+      evidenceRef: 'Bab I Subbab A & Bab II Subbab A.2.a'
+    },
+    {
+      id: 'q-bab1-10',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Batasan Masalah',
+      difficulty: 'Menengah',
+      question: 'Bagaimana cara Anda membatasi masalah, dan mengapa dari 4 identifikasi masalah hanya 2 yang dipilih untuk diselesaikan?',
+      shortAnswer:
+        'Sesuai Panduan Skripsi UNY 2023 (hal. 15), pembatasan masalah dilakukan dengan memilih masalah yang paling layak diteliti sesuai jangkauan peneliti tanpa mengurangi makna topik. Masalah 1 dan 2 cakupannya terlalu luas di masyarakat dan tidak mungkin diselesaikan oleh satu skripsi saja, sedangkan masalah 3 dan 4 adalah masalah teknis di bidang IT (model AI dan website) yang bisa langsung saya kerjakan dan ukur hasilnya.',
+      talkingPoints: [
+        'Masalah 1 (rendahnya kemampuan baca Al-Quran nasional 61,51%) dan Masalah 2 (terbatasnya waktu serta akses bimbingan langsung dari pengajar) cakupannya terlalu luas di lapangan. Keduanya saya posisikan sebagai alasan kenapa penelitian ini penting, bukan masalah yang bisa tuntas sendirian hanya dengan satu aplikasi.',
+        'Masalah 3 (akurasi model AI terdahulu yang masih terbatas dan timpang karena variasi suara hanya dari 53 partisipan) saya pilih menjadi fokus pertama karena bisa langsung diuji lewat eksperimen augmentasi data dan diukur hasilnya (akurasi, F1-score).',
+        'Masalah 4 (belum adanya website publik lintas perangkat yang responsif di bawah 1 detik dan diuji kemudahan pakainya) saya pilih menjadi fokus kedua karena bisa langsung dibangun lewat Tarteel Space dan diuji secara nyata (alpha testing, waktu respons, dan skor SUS).'
+      ],
+      evidenceRef: 'Bab I Subbab B-C & Panduan Skripsi UNY 2023 (hal. 15)'
     },
     {
       id: 'q-bab1-5',
@@ -160,91 +231,20 @@ export const bab1Data: ChapterData = {
       evidenceRef: 'Bab I Subbab D-E & Panduan Skripsi UNY 2023 (hal. 16)'
     },
     {
-      id: 'q-bab1-6',
+      id: 'q-bab1-4',
       chapterId: 'bab-1',
       chapterLabel: 'Bab 1',
-      category: 'Aksesibilitas',
+      category: 'Platform & Target',
       difficulty: 'Menengah',
-      question: 'Mengapa memilih platform berbasis website dibanding aplikasi mobile native Android seperti penelitian sebelumnya?',
+      question: 'Mengapa target waktu respons ditetapkan di bawah 1 detik, bukan di bawah 0,1 detik atau 3 detik?',
       shortAnswer:
-        'Agar dapat diakses publik lintas perangkat (laptop, Android, iOS) lewat peramban tanpa perlu instalasi dan cukup dikelola dalam satu basis kode.',
+        'Mengacu pada tiga ambang batas respons Nielsen (1993): 0,1 detik tidak realistis untuk proses jaringan + inferensi server, sementara 1 detik adalah batas maksimal agar alur berpikir pengguna tidak terputus.',
       talkingPoints: [
-        'Aplikasi native (seperti Android pada Brata et al., 2022 dan Muqsith et al., 2025) bergantung pada satu sistem operasi (device-dependent) dan mengharuskan instalasi (Franchitti, 2024).',
-        'Santri Kampus Tahfizh belajar secara daring dengan perangkat beragam (laptop, iPhone/iOS, Android).',
-        'Dengan website responsif (Nuxt + Tailwind) di HTTPS publik, cukup buka URL tarteelspace.web.id dan langsung bisa merekam suara lewat browser.'
+        'Nielsen (1993) menetapkan tiga batas: 0,1 detik (terasa seketika), 1 detik (alur berpikir pengguna tetap utuh), dan 10 detik (batas mempertahankan perhatian).',
+        'Karena sistem web mengirim audio ke server, mengekstrak MFCC, menjalankan model, dan menyimpan ke MySQL, target 0,1 detik tidak realistis.',
+        'Jika melebihi 1 detik, jeda mulai terasa mengganggu ritme latihan pelafalan berulang, sehingga 1 detik adalah ambang teoritis yang paling tepat.'
       ],
-      evidenceRef: 'Bab I Subbab A & Bab II Subbab A.2.a'
-    },
-    {
-      id: 'q-bab1-7',
-      chapterId: 'bab-1',
-      chapterLabel: 'Bab 1',
-      category: 'Urgensi & Judul',
-      difficulty: 'Dasar',
-      question: 'Mengapa Anda memilih judul penelitian ini, dan mengapa penelitian ini penting dilakukan?',
-      shortAnswer:
-        'Judul ini dipilih karena menyatukan tiga komponen kunci yang langsung menjawab masalah nyata dan celah riset: (1) persoalan literasi dasar huruf hijaiyah nasional yang baru 61,51%, (2) celah akurasi & generalisasi model terdahulu yang belum diuji augmentasinya, serta (3) ketiadaan platform web publik lintas perangkat yang cepat (< 1 detik) untuk latihan mandiri pelengkap talaqqi.',
-      talkingPoints: [
-        'Urgensi keagamaan & sosial: kesalahan makhraj termasuk lahn jaliy yang dapat mengubah makna ayat (Suwaid, 2018), sementara survei Kemenag-BRIN-UI (2023) menunjukkan 38,49% responden belum menguasai pengenalan huruf/harakat dan hanya 44,57% lancar sesuai tajwid.',
-        'Urgensi ilmiah: Muqsith et al. (2025) mencatat ketimpangan performa antarkelas pada dataset 53 partisipan dan secara eksplisit merekomendasikan teknik augmentasi data; penelitian ini menindaklanjuti rekomendasi tersebut secara terkontrol.',
-        'Urgensi praktis: santri dan pembelajar mandiri butuh media latihan harian di luar jam tatap muka yang bisa langsung diakses lewat browser laptop maupun ponsel tanpa instalasi.'
-      ],
-      evidenceRef: 'Bab I Subbab A (Latar Belakang) & Subbab F (Manfaat Penelitian)'
-    },
-    {
-      id: 'q-bab1-8',
-      chapterId: 'bab-1',
-      chapterLabel: 'Bab 1',
-      category: 'Metodologi Bab I',
-      difficulty: 'Menengah',
-      question: 'Apa definisi fenomena, data, dan fakta, serta apa wujud ketiganya dalam konteks penelitian Anda?',
-      shortAnswer:
-        'Fenomena adalah gejala atau keadaan nyata yang teramati di lapangan, fakta adalah kejadian atau kondisi objektif yang benar-benar terjadi dan dapat diverifikasi, sedangkan data adalah catatan, angka, atau bukti terukur yang merepresentasikan fakta tersebut.',
-      talkingPoints: [
-        'Fenomena dalam penelitian ini: masih banyaknya umat Muslim dan pembelajar mandiri yang kesulitan melatih ketepatan makhraj huruf hijaiyah secara benar di luar jam pertemuan tatap muka dengan pengajar, sementara aplikasi belajar tajwid yang beredar umumnya masih pasif (hanya menampilkan huruf atau memutar audio).',
-        'Fakta dalam penelitian ini: (1) di Kampus Tahfizh, latihan santri di luar pertemuan masih berjalan satu arah lewat pesan suara dengan umpan balik tertunda; (2) riset klasifikasi huruf hijaiyah terdahulu masih berjalan di localhost (Gerhana et al., 2022), terbatas di Android (Muqsith et al., 2025), atau berhenti di tahap pemodelan (Azis & Lestari, 2023), dan belum menguji augmentasi maupun usability.',
-        'Data dalam penelitian ini: (1) survei nasional Kemenag-BRIN-UI (2023): pengenalan huruf & harakat 61,51% dan membaca lancar sesuai tajwid 44,57%; (2) akurasi Gerhana et al. (2022) 62,45% pada 28 huruf kasrah; (3) akurasi Muqsith et al. (2025) timpang hingga alif dhammah 34,88% dan ghain dhammah 39,53% dari 53 partisipan (8.904 audio).'
-      ],
-      evidenceRef: 'Bab I Subbab A & Panduan Skripsi UNY 2023 (hal. 15)',
-      trapNote: 'Jangan tertukar antara fakta (kondisi kualitatif/peristiwa terverifikasi) dan data (angka/rekaman terukur). Menyebut definisi singkat dulu lalu langsung memberi contoh konkret dari skripsimu membuat jawaban sangat kuat.'
-    },
-    {
-      id: 'q-bab1-9',
-      chapterId: 'bab-1',
-      chapterLabel: 'Bab 1',
-      category: 'Alur Latar Belakang',
-      difficulty: 'Menengah',
-      question: 'Jelaskan secara singkat alur penulisan Latar Belakang Masalah dari paragraf pertama hingga terakhir beserta keterkaitan antarparagrafnya!',
-      shortAnswer:
-        'Latar belakang terdiri dari 9 paragraf yang disusun dengan alur deduktif (piramida terbalik), bergerak sistematis dari urgensi fundamental makharijul huruf, fakta survei nasional, keterbatasan metode konvensional, celah model AI & dataset, celah platform web & usability, penetapan ruang lingkup, hingga usulan solusi dan harapan penelitian.',
-      talkingPoints: [
-        'Paragraf 1 (Urgensi Fundamental / Kondisi Ideal): menekankan bahwa penguasaan makharijul huruf adalah fondasi membaca Al-Quran karena kesalahan makhraj berisiko mengubah makna (lahn jaliy, Suwaid 2018).',
-        'Paragraf 2 (Kesenjangan Empiris -> menyambung P1 dengan kata "Namun"): membenturkan kondisi ideal P1 dengan data survei Kemenag, BRIN, dan UI (2023) yang menunjukkan kemampuan kenal huruf & harakat baru 61,51% dan lancar tajwid 44,57%, lalu menutup dengan tantangan pembelajar mandiri.',
-        'Paragraf 3 (Keterbatasan Metode Konvensional & Peluang Teknologi -> menyambung isu belajar mandiri di P2): menjelaskan bahwa koreksi langsung ustadz efektif tetapi memakan waktu dan kurang fleksibel (Al-Fadhli et al., 2023), sehingga speech recognition berpeluang menjadi media umpan balik cepat sebagai pelengkap latihan mandiri.',
-        'Paragraf 4 (Potensi & Celah Performa Deep Learning -> mengerucutkan speech recognition di P3): meninjau riset CNN-MFCC terdahulu yang potensial tetapi belum optimal, yaitu Gerhana et al. (2022) sebesar 62,45% (28 huruf kasrah) dan Muqsith et al. (2025) yang 84 model binernya timpang (< 40% pada alif & ghain dhammah).',
-        'Paragraf 5 (Akar Masalah Dataset & Dasar Augmentasi -> menjelaskan sebab celah performa di P4): mengaitkan performa rendah tersebut dengan variasi suara terbatas (hanya 53 partisipan pada dataset Muqsith) dan sistem rule-based yang kaku (Al-Fadhli et al., 2023), sehingga menjadi dasar penerapan augmentasi pitch-shift dan Gaussian noise.',
-        'Paragraf 6 (Celah Implementasi Platform & Usability -> menyambung sisi teknis model P5 ke sisi pengguna): memaparkan bahwa aplikasi umum masih pasif (audio playback), riset evaluasi terdahulu terbatas di Android/localhost/pemodelan saja, dan belum ada uji usability sehingga dibutuhkan website publik yang diuji kebergunaannya.',
-        'Paragraf 7 (Fokus Ruang Lingkup Awal -> membatasi luasnya tajwid sebelum masuk ke solusi): menegaskan bahwa penelitian difokuskan pada huruf hijaiyah tunggal berharakat dasar sebagai fondasi makhraj sebelum kaidah tajwid lanjutan (mad, idgham, ikhfa).',
-        'Paragraf 8 (Usulan Solusi & Batas Peran Sistem -> merangkum P1 sampai P7 dengan "Berdasarkan uraian tersebut"): merumuskan perlunya pengembangan model CNN-MFCC ber-augmentasi data yang diimplementasikan ke website publik sebagai sarana pendukung latihan mandiri, bukan pengganti talaqqi dan musyafahah (Aziz et al., 2025).',
-        'Paragraf 9 (Penutup & Harapan Kontribusi): menutup latar belakang dengan harapan hadirnya solusi inovatif pembelajaran tajwid berbasis teknologi untuk membantu masyarakat membaca Al-Quran sesuai kaidah.'
-      ],
-      evidenceRef: 'Bab I Subbab A (Latar Belakang Masalah, 9 Paragraf)'
-    },
-    {
-      id: 'q-bab1-10',
-      chapterId: 'bab-1',
-      chapterLabel: 'Bab 1',
-      category: 'Batasan Masalah',
-      difficulty: 'Menengah',
-      question: 'Bagaimana cara Anda membatasi masalah, dan mengapa dari 4 identifikasi masalah hanya 2 yang dipilih untuk diselesaikan?',
-      shortAnswer:
-        'Sesuai Panduan Skripsi UNY 2023 (hal. 15), pembatasan masalah dilakukan dengan memilih masalah yang paling layak diteliti sesuai jangkauan peneliti tanpa mengurangi makna topik. Masalah 1 dan 2 cakupannya terlalu luas di masyarakat dan tidak mungkin diselesaikan oleh satu skripsi saja, sedangkan masalah 3 dan 4 adalah masalah teknis di bidang IT (model AI dan website) yang bisa langsung saya kerjakan dan ukur hasilnya.',
-      talkingPoints: [
-        'Masalah 1 (rendahnya kemampuan baca Al-Quran nasional 61,51%) dan Masalah 2 (terbatasnya waktu serta akses bimbingan langsung dari pengajar) cakupannya terlalu luas di lapangan. Keduanya saya posisikan sebagai alasan kenapa penelitian ini penting, bukan masalah yang bisa tuntas sendirian hanya dengan satu aplikasi.',
-        'Masalah 3 (akurasi model AI terdahulu yang masih terbatas dan timpang karena variasi suara hanya dari 53 partisipan) saya pilih menjadi fokus pertama karena bisa langsung diuji lewat eksperimen augmentasi data dan diukur hasilnya (akurasi, F1-score).',
-        'Masalah 4 (belum adanya website publik lintas perangkat yang responsif di bawah 1 detik dan diuji kemudahan pakainya) saya pilih menjadi fokus kedua karena bisa langsung dibangun lewat Tarteel Space dan diuji secara nyata (alpha testing, waktu respons, dan skor SUS).'
-      ],
-      evidenceRef: 'Bab I Subbab B-C & Panduan Skripsi UNY 2023 (hal. 15)'
+      evidenceRef: 'Bab I Subbab E & Bab II Subbab A.2.c (Waktu Respons)'
     },
     {
       id: 'q-bab1-11',
