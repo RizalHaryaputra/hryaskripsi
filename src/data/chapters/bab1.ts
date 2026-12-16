@@ -40,6 +40,36 @@ export const bab1Data: ChapterData = {
       }
     },
     {
+      id: 'bab1-fenomena',
+      code: '1.A+',
+      title: 'Fenomena Penelitian (Definisi & Pemetaan pada Skripsi Ini)',
+      summary:
+        'Fenomena penelitian adalah fakta, gejala, atau peristiwa nyata yang teramati di lapangan maupun sumber data aktual yang memperlihatkan kesenjangan (gap) antara kondisi ideal yang diharapkan (das sollen) dengan kenyataan yang terjadi (das sein), sehingga menjadi pijakan rasional mengapa penelitian layak dan mendesak dilakukan.',
+      points: [
+        'Definisi inti: Fenomena penelitian bukan sekadar opini atau asumsi pribadi, melainkan gejala empiris yang dapat dibuktikan lewat observasi langsung, wawancara lapangan, laporan lembaga resmi, dan temuan penelitian terdahulu (selaras dengan Panduan Skripsi UNY 2023 hal. 15 mengenai kesenjangan kenyataan vs harapan di Latar Belakang).',
+        'Fenomena empiris di lapangan (pembelajaran): Idealnya pembelajar Al-Quran mampu melafalkan makharijul huruf dengan tepat sejak tahap dasar agar terhindar dari lahn jaliy dan memperoleh koreksi cepat saat berlatih mandiri. Kenyataannya, survei Kemenag-BRIN-UI (2023) mencatat pengenalan huruf & harakat baru 61,51% (lancar tajwid 44,57%), dan wawancara di Kampus Tahfizh YPIA Academy menunjukkan latihan mandiri santri masih satu arah lewat pesan suara dengan umpan balik pengajar yang tertunda.',
+        'Fenomena teknologis (riset terdahulu): Idealnya sistem evaluasi pelafalan berbasis AI memiliki akurasi merata di seluruh 84 kelas huruf-harakat, tahan terhadap variasi penutur/lingkungan, serta mudah diakses lintas perangkat secara instan (< 1 detik). Kenyataannya, model terdahulu masih terbatas variasi datanya (53 partisipan, beberapa kelas < 40% di Muqsith et al., 2025; 62,45% di Gerhana et al., 2022), belum memakai augmentasi maupun fitur Delta/Delta-Delta, serta belum tersedia sebagai website publik yang teruji usability dan waktu responsnya.'
+      ],
+      tables: [
+        {
+          caption: 'Pemetaan 5 Tahap Penemuan Fenomena Penelitian pada Skripsi Tarteel Space',
+          headers: ['Tahap', 'Prinsip Umum', 'Penerapan Nyata pada Skripsimu'],
+          rows: [
+            ['1. Amati lingkungan sekitar', 'Catat hal yang tidak berjalan ideal atau dikeluhkan di lapangan.', 'Wawancara pengurus Kampus Tahfizh YPIA Academy: latihan santri di luar talaqqi masih satu arah lewat voice note dan koreksi ustadz tertunda.'],
+            ['2. Baca sumber data aktual', 'Cari angka resmi & riset terdahulu untuk menguatkan gejala.', 'Survei Kemenag-BRIN-UI (2023): kenal huruf/harakat 61,51%, lancar tajwid 44,57%. Gerhana (2022): 62,45% di localhost. Muqsith (2025): 53 partisipan, kelas alif_dommah 34,88% & ghain_dommah 39,53%.'],
+            ['3. Identifikasi kesenjangan (Gap)', 'Bandingkan kondisi ideal (das sollen) vs kondisi nyata (das sein).', 'Gap 1 (Pembelajaran): butuh latihan mandiri cepat & objektif, tapi umpan balik konvensional terbatas waktu. Gap 2 (Model & Platform): butuh model 84 kelas general & web publik < 1 dtk, tapi riset lama timpang antarkelas dan terbatas di Android/localhost.'],
+            ['4. Persempit fokus', 'Pilih masalah paling relevan & layak diteliti (ada data, terukur).', 'Dibatasi pada 2 fokus: (1) augmentasi pitch-shift & Gaussian noise pada CNN-MFCC 84 kelas huruf tunggal; (2) implementasi web publik Tarteel Space (< 1 dtk, SUS memadai).'],
+            ['5. Cek keaslian & urgensi', 'Pastikan ada research gap dan alasan penting diteliti sekarang.', 'Menjawab 4 research gap sekaligus: fitur dinamis Delta/Delta-Delta, augmentasi terkontrol bebas data leakage, web publik lintas perangkat tanpa instalasi, serta uji Alpha + SUS + ambang Nielsen (1993).']
+          ]
+        }
+      ],
+      callout: {
+        kind: 'connection',
+        title: 'Cara Menjawab Cepat (30 Detik) Jika Ditanya "Apa Fenomena Penelitian Anda?"',
+        body: 'Sampaikan dua lapis fenomena: (1) Fenomena empiris pembelajaran, yakni masih rendahnya literasi dasar huruf-harakat Al-Quran (61,51%, Kemenag 2023) dan tertundanya umpan balik latihan mandiri santri di Kampus Tahfizh; serta (2) Fenomena celah teknologi, yakni model evaluasi huruf hijaiyah terdahulu masih timpang akibat minimnya variasi penutur dan belum tersedia sebagai website publik lintas perangkat yang responsif di bawah 1 detik.'
+      }
+    },
+    {
       id: 'bab1-identifikasi-batasan',
       code: '1.B - 1.C',
       title: 'Identifikasi & Batasan Masalah',
@@ -174,6 +204,22 @@ export const bab1Data: ChapterData = {
         'Dengan website responsif (Nuxt + Tailwind) di HTTPS publik, cukup buka URL tarteelspace.web.id dan langsung bisa merekam suara lewat browser.'
       ],
       evidenceRef: 'Bab I Subbab A & Bab II Subbab A.2.a'
+    },
+    {
+      id: 'q-bab1-7',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Fenomena Penelitian',
+      difficulty: 'Dasar',
+      question: 'Apa yang dimaksud dengan fenomena penelitian, dan apa fenomena nyata yang melatarbelakangi skripsi Anda?',
+      shortAnswer:
+        'Fenomena penelitian adalah fakta atau gejala nyata yang memperlihatkan kesenjangan antara kondisi ideal (das sollen) dan kondisi aktual (das sein). Pada skripsi ini, fenomenanya terdiri dari dua lapis: kesenjangan literasi & umpan balik latihan mandiri huruf hijaiyah di lapangan, serta keterbatasan generalisasi model dan aksesibilitas platform evaluasi pada riset terdahulu.',
+      talkingPoints: [
+        'Bukti data aktual (fenomena pembelajaran): Survei Kemenag-BRIN-UI (2023) mencatat pengenalan huruf & harakat baru 61,51% dan membaca sesuai tajwid 44,57%, diperkuat wawancara Kampus Tahfizh YPIA Academy bahwa latihan mandiri santri masih satu arah via pesan suara dengan koreksi tertunda.',
+        'Bukti riset terdahulu (fenomena teknologi): Model Muqsith et al. (2025) yang hanya memakai 53 partisipan menghasilkan akurasi timpang (alif_dommah 34,88%, ghain_dommah 39,53%) dan berbentuk Android native, sedangkan Gerhana et al. (2022) baru 62,45% pada 28 huruf kasrah di localhost.',
+        'Dari kesenjangan tersebut, fokus dipersempit secara terukur pada augmentasi data CNN-MFCC 84 kelas dan implementasi website publik lintas perangkat (Tarteel Space) yang responsif < 1 detik dan teruji usability-nya.'
+      ],
+      evidenceRef: 'Bab I Subbab A (Latar Belakang) & Panduan Skripsi UNY 2023 hal. 15'
     }
   ]
 }
