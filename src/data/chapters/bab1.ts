@@ -40,36 +40,6 @@ export const bab1Data: ChapterData = {
       }
     },
     {
-      id: 'bab1-fenomena',
-      code: '1.A+',
-      title: 'Fenomena Penelitian (Definisi & Pemetaan pada Skripsi Ini)',
-      summary:
-        'Fenomena penelitian adalah fakta, gejala, atau peristiwa nyata yang teramati di lapangan maupun sumber data aktual yang memperlihatkan kesenjangan (gap) antara kondisi ideal yang diharapkan (das sollen) dengan kenyataan yang terjadi (das sein), sehingga menjadi pijakan rasional mengapa penelitian layak dan mendesak dilakukan.',
-      points: [
-        'Definisi inti: Fenomena penelitian bukan sekadar opini atau asumsi pribadi, melainkan gejala empiris yang dapat dibuktikan lewat observasi langsung, wawancara lapangan, laporan lembaga resmi, dan temuan penelitian terdahulu (selaras dengan Panduan Skripsi UNY 2023 hal. 15 mengenai kesenjangan kenyataan vs harapan di Latar Belakang).',
-        'Fenomena empiris di lapangan (pembelajaran): Idealnya pembelajar Al-Quran mampu melafalkan makharijul huruf dengan tepat sejak tahap dasar agar terhindar dari lahn jaliy dan memperoleh koreksi cepat saat berlatih mandiri. Kenyataannya, survei Kemenag-BRIN-UI (2023) mencatat pengenalan huruf & harakat baru 61,51% (lancar tajwid 44,57%), dan wawancara di Kampus Tahfizh YPIA Academy menunjukkan latihan mandiri santri masih satu arah lewat pesan suara dengan umpan balik pengajar yang tertunda.',
-        'Fenomena teknologis (riset terdahulu): Idealnya sistem evaluasi pelafalan berbasis AI memiliki akurasi merata di seluruh 84 kelas huruf-harakat, tahan terhadap variasi penutur/lingkungan, serta mudah diakses lintas perangkat secara instan (< 1 detik). Kenyataannya, model terdahulu masih terbatas variasi datanya (53 partisipan, beberapa kelas < 40% di Muqsith et al., 2025; 62,45% di Gerhana et al., 2022), belum memakai augmentasi maupun fitur Delta/Delta-Delta, serta belum tersedia sebagai website publik yang teruji usability dan waktu responsnya.'
-      ],
-      tables: [
-        {
-          caption: 'Pemetaan 5 Tahap Penemuan Fenomena Penelitian pada Skripsi Tarteel Space',
-          headers: ['Tahap', 'Prinsip Umum', 'Penerapan Nyata pada Skripsimu'],
-          rows: [
-            ['1. Amati lingkungan sekitar', 'Catat hal yang tidak berjalan ideal atau dikeluhkan di lapangan.', 'Wawancara pengurus Kampus Tahfizh YPIA Academy: latihan santri di luar talaqqi masih satu arah lewat voice note dan koreksi ustadz tertunda.'],
-            ['2. Baca sumber data aktual', 'Cari angka resmi & riset terdahulu untuk menguatkan gejala.', 'Survei Kemenag-BRIN-UI (2023): kenal huruf/harakat 61,51%, lancar tajwid 44,57%. Gerhana (2022): 62,45% di localhost. Muqsith (2025): 53 partisipan, kelas alif_dommah 34,88% & ghain_dommah 39,53%.'],
-            ['3. Identifikasi kesenjangan (Gap)', 'Bandingkan kondisi ideal (das sollen) vs kondisi nyata (das sein).', 'Gap 1 (Pembelajaran): butuh latihan mandiri cepat & objektif, tapi umpan balik konvensional terbatas waktu. Gap 2 (Model & Platform): butuh model 84 kelas general & web publik < 1 dtk, tapi riset lama timpang antarkelas dan terbatas di Android/localhost.'],
-            ['4. Persempit fokus', 'Pilih masalah paling relevan & layak diteliti (ada data, terukur).', 'Dibatasi pada 2 fokus: (1) augmentasi pitch-shift & Gaussian noise pada CNN-MFCC 84 kelas huruf tunggal; (2) implementasi web publik Tarteel Space (< 1 dtk, SUS memadai).'],
-            ['5. Cek keaslian & urgensi', 'Pastikan ada research gap dan alasan penting diteliti sekarang.', 'Menjawab 4 research gap sekaligus: fitur dinamis Delta/Delta-Delta, augmentasi terkontrol bebas data leakage, web publik lintas perangkat tanpa instalasi, serta uji Alpha + SUS + ambang Nielsen (1993).']
-          ]
-        }
-      ],
-      callout: {
-        kind: 'connection',
-        title: 'Cara Menjawab Cepat (30 Detik) Jika Ditanya "Apa Fenomena Penelitian Anda?"',
-        body: 'Sampaikan dua lapis fenomena: (1) Fenomena empiris pembelajaran, yakni masih rendahnya literasi dasar huruf-harakat Al-Quran (61,51%, Kemenag 2023) dan tertundanya umpan balik latihan mandiri santri di Kampus Tahfizh; serta (2) Fenomena celah teknologi, yakni model evaluasi huruf hijaiyah terdahulu masih timpang akibat minimnya variasi penutur dan belum tersedia sebagai website publik lintas perangkat yang responsif di bawah 1 detik.'
-      }
-    },
-    {
       id: 'bab1-identifikasi-batasan',
       code: '1.B - 1.C',
       title: 'Identifikasi & Batasan Masalah',
@@ -177,17 +147,17 @@ export const bab1Data: ChapterData = {
       id: 'q-bab1-5',
       chapterId: 'bab-1',
       chapterLabel: 'Bab 1',
-      category: 'Rumusan Masalah',
+      category: 'Rumusan & Tujuan',
       difficulty: 'Dasar',
-      question: 'Apa benang merah antara Rumusan Masalah 1 dan Rumusan Masalah 2 dalam skripsi Anda?',
+      question: 'Apa itu rumusan masalah dan tujuan penelitian, bagaimana cara Anda menuliskannya, serta apa benang merah antara Rumusan Masalah 1 dan 2?',
       shortAnswer:
-        'Keluaran dari Rumusan Masalah 1 (model CNN-MFCC terbaik dengan augmentasi) menjadi masukan inti yang diintegrasikan pada Rumusan Masalah 2 (sistem website Tarteel Space).',
+        'Sesuai Panduan Skripsi UNY 2023 (hal. 16), rumusan masalah adalah penegasan masalah hasil pembatasan yang ditulis dalam bentuk kalimat tanya, sedangkan tujuan penelitian adalah target capaian yang dirumuskan selaras 1 banding 1 dengan rumusan masalah. Benang merahnya: keluaran RM 1 (model CNN-MFCC terbaik) menjadi masukan inti RM 2 (website Tarteel Space).',
       talkingPoints: [
-        'RM 1 fokus pada kualitas kecerdasan buatan di balik layar: meningkatkan akurasi dan generalisasi klasifikasi 84 kelas melalui augmentasi.',
-        'RM 2 fokus pada kebermanfaatan nyata di tangan pengguna: bagaimana model terbaik tersebut bisa diakses publik lintas perangkat secara cepat (< 1 detik) dan mudah digunakan (SUS).',
-        'Keduanya menjawab dua celah utama riset sebelumnya yang sering berhenti di pemodelan saja atau di platform terbatas.'
+        'Cara menuliskannya: 2 Batasan Masalah di Bab 1.C diturunkan langsung menjadi 2 kalimat tanya di Rumusan Masalah ("Bagaimana mengatasi keterbatasan..."), lalu diubah menjadi 2 kalimat pernyataan target terukur di Tujuan Penelitian ("Mengatasi keterbatasan... dengan...").',
+        'RM 1 & Tujuan 1 fokus pada sisi model: mengatasi keterbatasan akurasi dan generalisasi 84 kelas melalui augmentasi pitch-shift dan Gaussian noise dibandingkan baseline.',
+        'RM 2 & Tujuan 2 fokus pada sisi sistem: mengatasi keterbatasan aksesibilitas melalui website publik lintas perangkat dengan waktu respons < 1 detik (Nielsen, 1993) dan usability memadai (SUS).'
       ],
-      evidenceRef: 'Bab I Subbab D & Bab II Subbab C (Kerangka Pikir Gambar 4 & 5)'
+      evidenceRef: 'Bab I Subbab D-E & Panduan Skripsi UNY 2023 (hal. 16)'
     },
     {
       id: 'q-bab1-6',
@@ -209,17 +179,83 @@ export const bab1Data: ChapterData = {
       id: 'q-bab1-7',
       chapterId: 'bab-1',
       chapterLabel: 'Bab 1',
-      category: 'Fenomena Penelitian',
+      category: 'Urgensi & Judul',
       difficulty: 'Dasar',
-      question: 'Apa yang dimaksud dengan fenomena penelitian, dan apa fenomena nyata yang melatarbelakangi skripsi Anda?',
+      question: 'Mengapa Anda memilih judul penelitian ini, dan mengapa penelitian ini penting dilakukan?',
       shortAnswer:
-        'Fenomena penelitian adalah fakta atau gejala nyata yang memperlihatkan kesenjangan antara kondisi ideal (das sollen) dan kondisi aktual (das sein). Pada skripsi ini, fenomenanya terdiri dari dua lapis: kesenjangan literasi & umpan balik latihan mandiri huruf hijaiyah di lapangan, serta keterbatasan generalisasi model dan aksesibilitas platform evaluasi pada riset terdahulu.',
+        'Judul ini dipilih karena menyatukan tiga komponen kunci yang langsung menjawab masalah nyata dan celah riset: (1) persoalan literasi dasar huruf hijaiyah nasional yang baru 61,51%, (2) celah akurasi & generalisasi model terdahulu yang belum diuji augmentasinya, serta (3) ketiadaan platform web publik lintas perangkat yang cepat (< 1 detik) untuk latihan mandiri pelengkap talaqqi.',
       talkingPoints: [
-        'Bukti data aktual (fenomena pembelajaran): Survei Kemenag-BRIN-UI (2023) mencatat pengenalan huruf & harakat baru 61,51% dan membaca sesuai tajwid 44,57%, diperkuat wawancara Kampus Tahfizh YPIA Academy bahwa latihan mandiri santri masih satu arah via pesan suara dengan koreksi tertunda.',
-        'Bukti riset terdahulu (fenomena teknologi): Model Muqsith et al. (2025) yang hanya memakai 53 partisipan menghasilkan akurasi timpang (alif_dommah 34,88%, ghain_dommah 39,53%) dan berbentuk Android native, sedangkan Gerhana et al. (2022) baru 62,45% pada 28 huruf kasrah di localhost.',
-        'Dari kesenjangan tersebut, fokus dipersempit secara terukur pada augmentasi data CNN-MFCC 84 kelas dan implementasi website publik lintas perangkat (Tarteel Space) yang responsif < 1 detik dan teruji usability-nya.'
+        'Urgensi keagamaan & sosial: kesalahan makhraj termasuk lahn jaliy yang dapat mengubah makna ayat (Suwaid, 2018), sementara survei Kemenag-BRIN-UI (2023) menunjukkan 38,49% responden belum menguasai pengenalan huruf/harakat dan hanya 44,57% lancar sesuai tajwid.',
+        'Urgensi ilmiah: Muqsith et al. (2025) mencatat ketimpangan performa antarkelas pada dataset 53 partisipan dan secara eksplisit merekomendasikan teknik augmentasi data; penelitian ini menindaklanjuti rekomendasi tersebut secara terkontrol.',
+        'Urgensi praktis: santri dan pembelajar mandiri butuh media latihan harian di luar jam tatap muka yang bisa langsung diakses lewat browser laptop maupun ponsel tanpa instalasi.'
       ],
-      evidenceRef: 'Bab I Subbab A (Latar Belakang) & Panduan Skripsi UNY 2023 hal. 15'
+      evidenceRef: 'Bab I Subbab A (Latar Belakang) & Subbab F (Manfaat Penelitian)'
+    },
+    {
+      id: 'q-bab1-8',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Metodologi Bab I',
+      difficulty: 'Menengah',
+      question: 'Apa definisi fenomena, data, dan fakta, serta apa wujud ketiganya dalam konteks penelitian Anda?',
+      shortAnswer:
+        'Fenomena adalah gejala atau keadaan nyata yang teramati di lapangan, fakta adalah kejadian atau kondisi objektif yang benar-benar terjadi dan dapat diverifikasi, sedangkan data adalah catatan, angka, atau bukti terukur yang merepresentasikan fakta tersebut.',
+      talkingPoints: [
+        'Fenomena dalam penelitian ini: masih banyaknya umat Muslim dan pembelajar mandiri yang kesulitan melatih ketepatan makhraj huruf hijaiyah secara benar di luar jam pertemuan tatap muka dengan pengajar, sementara aplikasi belajar tajwid yang beredar umumnya masih pasif (hanya menampilkan huruf atau memutar audio).',
+        'Fakta dalam penelitian ini: (1) di Kampus Tahfizh, latihan santri di luar pertemuan masih berjalan satu arah lewat pesan suara dengan umpan balik tertunda; (2) riset klasifikasi huruf hijaiyah terdahulu masih berjalan di localhost (Gerhana et al., 2022), terbatas di Android (Muqsith et al., 2025), atau berhenti di tahap pemodelan (Azis & Lestari, 2023), dan belum menguji augmentasi maupun usability.',
+        'Data dalam penelitian ini: (1) survei nasional Kemenag-BRIN-UI (2023): pengenalan huruf & harakat 61,51% dan membaca lancar sesuai tajwid 44,57%; (2) akurasi Gerhana et al. (2022) 62,45% pada 28 huruf kasrah; (3) akurasi Muqsith et al. (2025) timpang hingga alif dhammah 34,88% dan ghain dhammah 39,53% dari 53 partisipan (8.904 audio).'
+      ],
+      evidenceRef: 'Bab I Subbab A & Panduan Skripsi UNY 2023 (hal. 15)',
+      trapNote: 'Jangan tertukar antara fakta (kondisi kualitatif/peristiwa terverifikasi) dan data (angka/rekaman terukur). Menyebut definisi singkat dulu lalu langsung memberi contoh konkret dari skripsimu membuat jawaban sangat kuat.'
+    },
+    {
+      id: 'q-bab1-9',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Alur Latar Belakang',
+      difficulty: 'Menengah',
+      question: 'Jelaskan secara singkat alur penulisan Latar Belakang Masalah dari paragraf pertama hingga terakhir beserta keterkaitan antarparagrafnya!',
+      shortAnswer:
+        'Latar belakang disusun dengan alur deduktif (piramida terbalik) yang menghubungkan kesenjangan kondisi ideal vs kenyataan menjadi solusi spesifik: Masalah Literasi Dasar -> Keterbatasan Koreksi Manual & Celah Model AI -> Celah Platform Web & Usability -> Penetapan Solusi Tarteel Space.',
+      talkingPoints: [
+        'Paragraf 1 (Kondisi Ideal vs Masalah Dasar): dimulai dari urgensi makharijul huruf (lahn jaliy, Suwaid 2018), lalu dibenturkan dengan data survei Kemenag (2023) (61,51% kenal huruf, 44,57% lancar tajwid) sehingga muncul kebutuhan dukungan belajar mandiri.',
+        'Paragraf 2 (Tantangan Konvensional -> Potensi & Celah Model Deep Learning): menyambung dari kebutuhan mandiri, dijelaskan bahwa koreksi langsung ustadz efektif tetapi memakan waktu (Al-Fadhli et al., 2023). Speech recognition berbasis Deep Learning jadi solusi, tetapi model terdahulu (Gerhana 62,45%; Muqsith timpang < 40% di sebagian kelas, 53 partisipan) masih terbatas -> melahirkan kebutuhan augmentasi pitch-shift dan Gaussian noise.',
+        'Paragraf 3 (Celah Platform & Usability -> Ruang Lingkup -> Solusi): menyambung dari model yang butuh wadah, diungkap bahwa aplikasi umum masih pasif dan riset sebelumnya terbatas di Android/localhost/belum uji usability. Ditetapkan fokus awal pada huruf tunggal berharakat dasar, lalu ditutup dengan solusi pengembangan model CNN-MFCC ber-augmentasi ke website publik sebagai pelengkap talaqqi (Aziz et al., 2025).'
+      ],
+      evidenceRef: 'Bab I Subbab A (Latar Belakang Masalah)'
+    },
+    {
+      id: 'q-bab1-10',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Batasan Masalah',
+      difficulty: 'Menengah',
+      question: 'Bagaimana cara Anda membatasi masalah, dan mengapa dari 4 identifikasi masalah hanya 2 yang dipilih untuk diselesaikan?',
+      shortAnswer:
+        'Mengacu pada Panduan Skripsi UNY 2023 (hal. 15), pembatasan dilakukan dengan mempertimbangkan aspek metodologis, kelayakan diteliti, serta keterbatasan peneliti tanpa mengorbankan kebermaknaan topik. Dua masalah pertama bersifat makro-sosial, sedangkan masalah ke-3 dan ke-4 merupakan masalah teknis-rekayasa yang dapat diselesaikan dan diukur langsung dalam skripsi Teknologi Informasi.',
+      talkingPoints: [
+        'Identifikasi 1 (rendahnya literasi Al-Quran nasional 61,51%) dan Identifikasi 2 (minimnya bimbingan pengajar yang fleksibel) adalah akar masalah sosial-pendidikan berskala makro yang diposisikan sebagai konteks urgensi, tidak mungkin dituntaskan secara penuh oleh satu penelitian TI.',
+        'Identifikasi 3 (keterbatasan akurasi & generalisasi model akibat minimnya variasi 53 partisipan) dipilih menjadi Batasan 1 karena dapat diuji secara eksperimental melalui augmentasi data.',
+        'Identifikasi 4 (keterbatasan platform publik lintas perangkat yang responsif < 1 detik dan teruji usability-nya) dipilih menjadi Batasan 2 karena dapat diwujudkan dan diukur langsung melalui pengembangan website Tarteel Space (alpha testing, SUS, dan benchmark latency).'
+      ],
+      evidenceRef: 'Bab I Subbab B-C & Panduan Skripsi UNY 2023 (hal. 15)'
+    },
+    {
+      id: 'q-bab1-11',
+      chapterId: 'bab-1',
+      chapterLabel: 'Bab 1',
+      category: 'Target Pengguna & Lokasi',
+      difficulty: 'Kritis',
+      question: 'Sebenarnya penelitian dan produk Anda ditujukan untuk siapa? Di judul tidak ditulis spesifik penggunanya, tetapi lokasi penelitian Anda tulis di Kampus Tahfizh?',
+      shortAnswer:
+        'Secara produk, Tarteel Space dirancang untuk masyarakat umum dan pembelajar Al-Quran mandiri lintas perangkat (sehingga judul bersifat umum dan sistem dipublikasikan terbuka di tarteelspace.web.id). Adapun Ma\'had Kampus Tahfizh YPIA Academy ditetapkan sebagai lokasi penggalian kebutuhan (wawancara) dan sumber subjek uji usability (30 santri/alumni) yang merepresentasikan pengguna sasaran paling relevan.',
+      talkingPoints: [
+        'Alasan judul tidak dikunci ke nama instansi: arsitektur model CNN-MFCC 84 kelas maupun website publik Tarteel Space tidak eksklusif untuk satu lembaga saja, melainkan dapat digunakan siapa pun yang sedang melatih makharijul huruf dasar secara mandiri.',
+        'Alasan memilih Kampus Tahfizh YPIA Academy sebagai lokasi & subjek uji: program pembelajarannya memang diselenggarakan daring dengan santri tersebar di berbagai lokasi dan perangkat, serta santri/alumninya sudah mempelajari tahsin dan tahfizh sehingga mampu memberi penilaian kebutuhan dan usability (SUS) yang relevan dan kritis.',
+        'Dengan kata lain: populasi manfaat produknya adalah pembelajar Al-Quran mandiri secara luas, sedangkan subjek pengujiannya adalah 30 santri aktif dan alumni Kampus Tahfizh yang dipilih secara purposive sampling.'
+      ],
+      evidenceRef: 'Bab I Subbab F (Manfaat Praktis) & Bab III Subbab C-D (Tempat & Subjek)',
+      trapNote: 'Pertanyaan ini sering dipakai penguji untuk mengecek konsistensi antara judul, manfaat, dan Bab III. Bedakan secara tegas antara "sasaran pengguna produk secara luas" dan "subjek pengujian di lokasi penelitian".'
     }
   ]
 }
