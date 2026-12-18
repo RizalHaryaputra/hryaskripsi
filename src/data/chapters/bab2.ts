@@ -35,19 +35,35 @@ export const bab2Data: ChapterData = {
     {
       id: 'bab2-augmentasi',
       code: '2.A.1.b',
-      title: 'Augmentasi Data Audio (Pitch Shift & Gaussian Noise)',
+      title: 'Augmentasi Data Audio (Gelombang Mentah vs Matriks Fitur 2D)',
       summary:
-        'Transformasi sinyal mentah dipilih secara selektif agar tetap sah menurut kaidah tajwid sekaligus mengatasi keterbatasan 53 penutur.',
+        'Augmentasi audio dapat dilakukan pada dua level: gelombang mentah (sebelum ekstraksi fitur) atau matriks fitur 2D (setelah menjadi spektrogram/MFCC). Penelitian ini memilih gelombang mentah dengan pitch shifting dan Gaussian noise agar realistis secara akustik, konsisten dengan 3 kanal MFCC/Delta/Delta-Delta, dan aman menurut kaidah tajwid.',
       points: [
-        'Pitch shifting (bins_per_octave = 12, n_steps = -2, -1, +1, +2 semiton): mengubah tinggi nada tanpa mengubah kecepatan ucapan, menyimulasikan variasi usia/jenis kelamin penutur (Tao et al., 2023). Dibatasi maksimal 2 semiton agar identitas huruf tidak rusak.',
-        'Gaussian noise (SNR 20 dB): menambahkan derau acak berdistribusi normal untuk menyimulasikan variasi mikrofon dan lingkungan perekaman pengguna web.',
-        'Alasan menolak time stretching / speed augmentation: durasi pelafalan adalah hukum krusial dalam tajwid (mad panjang vs qashr pendek), sehingga memanipulasi tempo berisiko merusak label tajwid.',
-        'Alasan menolak GAN: membangkitkan audio sintetis yang realistis secara sekuensial relatif sulit dan berisiko menghasilkan sampel berkualitas rendah (Abayomi-Alli et al., 2022).'
+        'Dua level augmentasi audio (Abayomi-Alli et al., 2022): (1) Tingkat sinyal gelombang mentah (raw waveform), seperti pitch shift, penambahan derau, time shift, VTLP, speed augmentation, dan reverberation; (2) Tingkat matriks fitur 2D (spektrogram/MFCC), seperti frequency/time masking (SpecAugment), random erasing, dan scaling.',
+        'Alasan memilih gelombang mentah dibanding matriks fitur 2D: (a) Langsung menyimulasikan kondisi fisik nyata pengguna web, yaitu variasi karakter vokal penutur (usia/gender dari 53 partisipan) dan variasi mikrofon/kebisingan ruangan; (b) Menjaga konsistensi matematis antara kanal MFCC, Delta, dan Delta-Delta karena transformasi diproses alami melewati seluruh 7 tahap ekstraksi; (c) Risiko masking pada matriks 2D dapat memotong segmen konsonan makhraj yang sangat singkat pada huruf tunggal; (d) Hasil gelombang mentah bisa diputar ulang untuk diverifikasi secara akustik bahwa identitas huruf tidak rusak.',
+        'Dominasi empiris di literatur (Abayomi-Alli et al., 2022): teknik pada sinyal mentah paling banyak dipakai pada klasifikasi suara, yaitu penambahan derau (39,2% / 22 publikasi), time shift (26,7% / 15 publikasi), serta pitch shift dan GAN (masing-masing 21,4% / 12 publikasi).',
+        'Alasan memilih Pitch Shifting (bins_per_octave = 12, n_steps = -2, -1, +1, +2 semiton): mengubah tinggi nada tanpa mengubah kecepatan ucapan, menyimulasikan variasi usia/jenis kelamin penutur (Tao et al., 2023). Digeser dua arah dan dibatasi maksimal 2 semiton (dalam rentang -6 s.d. +8 Tao et al.) agar identitas huruf tetap terjaga.',
+        'Alasan memilih Gaussian Noise (SNR 20 dB): menambahkan derau acak berdistribusi normal (rata-rata nol) untuk menyimulasikan variasi mikrofon dan lingkungan perekaman pengguna web, sekaligus mengompensasi kelemahan MFCC yang sensitif terhadap derau dibanding RASTA-PLP (Azis & Lestari, 2023).',
+        'Rasio & aturan penerapan: tiap 1 sampel latih menghasilkan 5 salinan (4 pitch shift + 1 Gaussian noise) sehingga data latih Skenario B menjadi 6x lipat Skenario A. Augmentasi hanya diterapkan pada data latih; data validasi dan uji tetap asli.',
+        'Alasan menolak teknik lain: time stretching / speed augmentation ditolak karena mengubah durasi ucapan yang dalam tajwid membedakan mad (panjang) dan qashr (pendek) (Suwaid, 2018); GAN ditolak karena membangkitkan audio sekuensial yang realistis relatif sulit dan berisiko menghasilkan sampel berkualitas rendah (Abayomi-Alli et al., 2022).'
+      ],
+      tables: [
+        {
+          caption: 'Perbandingan Augmentasi Gelombang Mentah vs Matriks Fitur 2D',
+          headers: ['Aspek', 'Gelombang Mentah (Dipilih)', 'Matriks Fitur 2D (Spektrogram / MFCC)'],
+          rows: [
+            ['Tahap Penerapan', 'Sebelum ekstraksi fitur MFCC (domain waktu).', 'Setelah audio menjadi matriks 2D (domain waktu-frekuensi / cepstral).'],
+            ['Contoh Teknik', 'Pitch shift, Gaussian noise, time shift, VTLP, speed perturbation.', 'SpecAugment (time/frequency masking), random erasing, scaling.'],
+            ['Kesesuaian Fisik', 'Langsung meniru variasi nyata: tinggi nada suara penutur dan derau mikrofon.', 'Lebih bersifat regularisasi visual pada peta fitur, kurang merepresentasikan variasi fisik penutur.'],
+            ['Dampak ke MFCC + Delta + Delta-Delta', 'Perubahan sinyal terpropagasi konsisten ke seluruh 3 kanal fitur.', 'Menutup/menghapus blok matriks berisiko memutus kesinambungan antar-frame dan segmen makhraj singkat.'],
+            ['Verifikasi Akustik', 'Bisa diputar ulang sebagai audio untuk memastikan lafal huruf tidak berubah.', 'Abstrak pada matriks cepstral, tidak bisa langsung didengar ulang.']
+          ]
+        }
       ],
       callout: {
         kind: 'justification',
-        title: 'Kenapa tidak pakai Time Stretching atau SpecAugment?',
-        body: 'Time stretching mengubah panjang-pendek durasi ucapan yang dalam tajwid membedakan mad dan qashr (Suwaid, 2018). Sementara SpecAugment bekerja di level spektrogram dan bisa dijadikan pembanding pada penelitian selanjutnya (tercantum di Bab V Saran).'
+        title: 'Kenapa Gelombang Mentah (Pitch Shift & Gaussian Noise), Bukan Time Stretching atau SpecAugment?',
+        body: 'Gelombang mentah dipilih agar simulasi variasi penutur (pitch) dan mikrofon (noise) realistis dan konsisten ke 3 kanal MFCC/Delta/Delta-Delta. Time stretching melanggar hukum durasi mad/qashr (Suwaid, 2018), sedangkan SpecAugment di level matriks 2D berisiko menutupi segmen makhraj singkat dan disarankan sebagai pembanding pada penelitian selanjutnya (Bab V Saran).'
       }
     },
     {
@@ -173,6 +189,24 @@ export const bab2Data: ChapterData = {
     }
   ],
   questions: [
+    {
+      id: 'q-bab2-14',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Augmentasi Audio',
+      difficulty: 'Kritis',
+      question: 'Augmentasi audio kan bisa dilakukan di gelombang mentah (raw waveform) atau di matriks fitur 2D (spektrogram/MFCC). Mengapa Anda memilih di gelombang mentah, dan mengapa tekniknya Pitch Shift serta Gaussian Noise?',
+      shortAnswer:
+        'Gelombang mentah dipilih karena langsung menyimulasikan dua variasi fisik nyata (karakter vokal penutur dan derau mikrofon web), menjaga konsistensi matematis 3 kanal MFCC/Delta/Delta-Delta, dan hasilnya bisa didengar ulang untuk memastikan lafal tidak rusak. Pitch shift mengatasi keterbatasan 53 penutur tanpa mengubah durasi tajwid, sedangkan Gaussian noise melatih ketahanan terhadap derau lingkungan sekaligus mengompensasi kelemahan MFCC.',
+      talkingPoints: [
+        'Alasan gelombang mentah vs matriks fitur 2D: (1) lebih realistis meniru kondisi dunia nyata sebelum suara masuk ekstraksi fitur; (2) transformasi pada gelombang mentah otomatis terpropagasi konsisten ke MFCC statis, Delta, dan Delta-Delta; (3) teknik masking pada matriks 2D (seperti SpecAugment) berisiko menutup segmen konsonan makhraj yang durasinya sangat singkat pada huruf tunggal; (4) file audio hasil augmentasi bisa diputar kembali untuk memverifikasi pelafalan tidak menyimpang.',
+        'Alasan memilih Pitch Shift (-2, -1, +1, +2 semiton): dataset Muqsith et al. (2025) hanya memiliki 53 partisipan sehingga variasi nada vokal (usia/jenis kelamin) terbatas. Pitch shift menyimulasikan variasi tersebut tanpa mengubah tempo/durasi (Tao et al., 2023) dan dibatasi 2 semiton agar identitas huruf tetap terjaga.',
+        'Alasan memilih Gaussian Noise (SNR 20 dB): menyimulasikan perbedaan kualitas mikrofon dan kebisingan ruangan pengguna website, sekaligus secara langsung mengompensasi kelemahan MFCC yang sensitif terhadap derau dibanding RASTA-PLP (Azis & Lestari, 2023).',
+        'Dukungan literatur: pada tinjauan sistematis Abayomi-Alli et al. (2022), penambahan derau (39,2%) dan pitch shift (21,4%) termasuk teknik augmentasi sinyal mentah yang paling banyak digunakan pada klasifikasi suara.'
+      ],
+      evidenceRef: 'Bab II Subbab A.1.b (Augmentasi Data) & Subbab A.1.c (MFCC)',
+      trapNote: 'Jika penguji menanyakan "Apakah SpecAugment tidak bagus?", jangan menjelekkannya. Jawab bahwa SpecAugment bekerja di level spektrogram untuk regularisasi visual dan sudah dicatat sebagai opsi pembanding pada penelitian selanjutnya (Bab V Saran), sedangkan fokus penelitian ini adalah simulasi variasi akustik nyata pada gelombang mentah.'
+    },
     {
       id: 'q-bab2-1',
       chapterId: 'bab-2',
