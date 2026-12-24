@@ -128,6 +128,24 @@ export const bab3Data: ChapterData = {
       evidenceRef: 'Bab II Subbab C & Bab III Subbab E.1.c'
     },
     {
+      id: 'q-bab3-10',
+      chapterId: 'bab-3',
+      chapterLabel: 'Bab 3',
+      category: 'Tempat & Subjek',
+      difficulty: 'Menengah',
+      question: 'Mengapa Anda memilih Ma\'had Kampus Tahfizh YPIA Academy sebagai tempat penelitian, dan mengapa memilih santri aktif serta alumni sebagai subjek penelitian?',
+      shortAnswer:
+        'Kampus Tahfizh YPIA Academy dipilih karena program tahsin/tahfizh-nya diselenggarakan sepenuhnya secara daring dengan santri lintas daerah dan perangkat beragam, sehingga selaras dengan solusi website publik lintas perangkat. Adapun santri aktif dan alumni dipilih sebagai subjek uji karena mereka sudah mempelajari tahsin/tahfizh dari berbagai jenjang sehingga mampu menilai kelayakan dan kemudahan pakai fitur evaluasi makhraj secara kritis dan relevan.',
+      talkingPoints: [
+        'Alasan Tempat Penelitian (Kesesuaian Ekosistem Daring): Program Kampus Tahfizh berjalan daring dengan santri yang tersebar di berbagai lokasi (memakai laptop, Android, maupun iOS). Hal ini persis mencerminkan masalah aksesibilitas lintas perangkat yang diselesaikan oleh Tarteel Space.',
+        'Alasan Tempat Penelitian (Kebutuhan Nyata & Izin Resmi): Hasil wawancara pengurus di kantor YPIA Academy (Pogung Kidul, Sleman, DIY) mengonfirmasi bahwa latihan mandiri santri di luar pertemuan masih berjalan satu arah lewat voice note dengan umpan balik tertunda. Lokasi ini juga terjangkau untuk wawancara langsung dan memiliki izin penelitian resmi (Lampiran 50).',
+        'Alasan Tempat Teknis (Google Colab & VPS): Pelatihan CNN 84 kelas butuh GPU (Google Colab), sedangkan deployment ke VPS publik wajib dilakukan agar pengujian lintas perangkat dan waktu respons berjalan pada kondisi internet nyata.',
+        'Alasan Subjek Penelitian (Santri Aktif & Alumni): Mereka sudah mempelajari tahsin dan tahfizh dari berbagai jenjang sehingga memahami konsep makharijul huruf dan bisa memberi penilaian usability (SUS) yang tajam serta mewakili pengguna sasaran nyata (baik pemula maupun lanjutan).'
+      ],
+      evidenceRef: 'Bab III Subbab C-D (Tempat, Waktu, & Subjek Penelitian) & Lampiran 50',
+      trapNote: 'Pastikan tetap konsisten dengan Bab I: Kampus Tahfizh adalah lokasi penggalian kebutuhan & pengujian usability, bukan berarti Tarteel Space hanya boleh dipakai oleh santri Kampus Tahfizh saja.'
+    },
+    {
       id: 'q-bab3-8',
       chapterId: 'bab-3',
       chapterLabel: 'Bab 3',
