@@ -395,6 +395,55 @@ export const bab2Data: ChapterData = {
       evidenceRef: 'Bab II Subbab A.2.b (Model Pengembangan Waterfall)'
     },
     {
+      id: 'q-bab2-15',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Kualitas Sistem (ISO)',
+      difficulty: 'Kritis',
+      question: 'Mengapa pengujian kualitas sistem Anda tidak menggunakan standar ISO 25010, padahal banyak skripsi TI memakai standar tersebut?',
+      shortAnswer:
+        'ISO 25010 mencakup 8 karakteristik kualitas secara menyeluruh yang cocok untuk penelitian yang fokus utamanya murni di audit/rekayasa perangkat lunak. Karena skripsi ini terbagi ke dua jalur besar (eksperimen model CNN-MFCC 84 kelas dan pengembangan website), pengujian sistem difokuskan langsung pada 3 aspek paling krusial yang selaras 1-ke-1 dengan Rumusan Masalah 2: fungsionalitas, usability, dan waktu respons.',
+      talkingPoints: [
+        'Substansinya tetap sejalan dengan pilar utama ISO 25010: tiga aspek yang diuji sejatinya merepresentasikan karakteristik paling penting bagi pengguna web evaluasi suara, yaitu Functional Suitability (lewat Alpha/Black-Box Testing), Usability (lewat SUS), dan Time Behaviour pada Performance Efficiency (lewat pengukuran waktu respons Nielsen).',
+        'Fokus ruang lingkup dua jalur: Jalur 1 sudah memikul beban eksperimen deep learning yang luas (EDA, participant-based split, augmentasi 6x, 7 tahap MFCC + Delta/Delta-Delta, pelatihan Skenario A vs B, analisis 84 kelas, konversi TFLite). Memaksakan 8 karakteristik penuh ISO 25010 (seperti security pentest atau maintainability audit) akan melebar di luar rumusan masalah.',
+        'Instrumen tetap terstandar di literatur: meski tidak memakai payung ISO 25010 penuh, setiap aspek diukur memakai metode baku yang diakui secara internasional (Black-Box EP Pressman & Maxim 2015, SUS Brooke 1996 / Lewis 2018, dan ambang waktu respons Nielsen 1993).'
+      ],
+      evidenceRef: 'Bab I Subbab D (Rumusan Masalah 2) & Bab II Subbab A.2.c (Kualitas Sistem)',
+      trapNote: 'Jangan menjelekkan ISO 25010. Akui bahwa ISO 25010 memang standar yang baik, lalu tekankan bahwa pemilihan 3 aspek ini adalah keputusan pembatasan ruang lingkup yang presisi mengikuti Rumusan Masalah 2.'
+    },
+    {
+      id: 'q-bab2-16',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Kualitas Sistem',
+      difficulty: 'Menengah',
+      question: 'Mengapa kualitas sistem yang diuji tepat 3 aspek: Alpha Testing (Black-Box) untuk fungsionalitas, Usability (SUS), dan Waktu Respons?',
+      shortAnswer:
+        'Karena ketiganya menjawab tiga syarat utama agar website evaluasi pelafalan benar-benar layak dipakai publik: fiturnya berjalan benar tanpa error (fungsionalitas), mudah dipakai secara mandiri oleh santri (usability), dan umpan balik AI-nya cepat sehingga tidak memutus ritme latihan (waktu respons).',
+      talkingPoints: [
+        'Saling melengkapi dari 3 sudut pandang: Alpha testing memverifikasi kebenaran teknis secara internal oleh pengembang (Pressman & Maxim, 2015), SUS menangkap persepsi kemudahan pakai dari 30 pengguna nyata di luar pengembang, dan pengukuran waktu respons mencatat kinerja nyata end-to-end (jaringan + MFCC + inferensi server) dalam milidetik.',
+        'Menjawab celah riset terdahulu (Research Gap 3 & 4): penelitian klasifikasi hijaiyah sebelumnya (Gerhana et al., 2022; Muqsith et al., 2025) hanya fokus pada metrik model AI dan belum mengevaluasi usability maupun menetapkan ambang waktu respons.',
+        'Selaras 1-ke-1 dengan Pertanyaan Penelitian di Bab II: fungsionalitas menjawab PP 5, usability (SUS >= 68) menjawab PP 6, dan waktu respons (< 1 detik) menjawab PP 7.'
+      ],
+      evidenceRef: 'Bab II Subbab A.2.c (Kualitas Sistem) & Subbab D (Pertanyaan Penelitian)'
+    },
+    {
+      id: 'q-bab2-17',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Alpha vs Beta Testing',
+      difficulty: 'Menengah',
+      question: 'Di naskah Anda ada Alpha Testing, tetapi mengapa tidak ada Beta Testing?',
+      shortAnswer:
+        'Secara substansi, peran beta testing (pengujian oleh pengguna akhir nyata di luar pengembang pada perangkat dan lingkungan asli mereka) sudah dijalankan melalui tahap pengujian usability menggunakan SUS oleh 30 santri/alumni secara daring. Penelitian ini menamakannya Usability Testing (SUS) alih-alih Beta Testing agar pengukurannya lebih terstruktur dengan instrumen baku dan ambang kelulusan kuantitatif (skor >= 68).',
+      talkingPoints: [
+        'Alur 2 tahap yang jelas: Alpha testing dijalankan lebih dahulu secara internal oleh pengembang (Obigbesan et al., 2024) untuk memastikan 25 skenario fungsi lolos 100% tanpa error sebelum sistem dibuka ke publik. Setelah lolos, barulah 30 pengguna eksternal mencoba sistem di perangkat dan jaringan masing-masing.',
+        'Alasan tidak memakai istilah Beta Testing: di industri, beta testing biasanya bersifat terbuka dan jangka panjang untuk menjaring laporan bug bebas. Dalam penelitian skripsi, pelibatan pengguna akhir diformalkan sebagai pengujian usability (SUS) agar memiliki instrumen valid/reliabel dan kriteria kelulusan yang tegas (Sauro-Lewis Grade C >= 68).',
+        'Meski demikian, masukan pengguna pascapublikasi tetap diakomodasi melalui fitur laporan masukan di panel admin pada tahap maintenance.'
+      ],
+      evidenceRef: 'Bab II Subbab A.2.c & Bab III Subbab B.2.d (Pengujian)'
+    },
+    {
       id: 'q-bab2-7',
       chapterId: 'bab-2',
       chapterLabel: 'Bab 2',
@@ -425,6 +474,23 @@ export const bab2Data: ChapterData = {
         'Penyesuaian kecil ("sistem ini" -> "sistem Tarteel Space") sudah divalidasi melalui expert judgment oleh dosen pembimbing tanpa revisi.'
       ],
       evidenceRef: 'Bab II Subbab A.2.c.2 & Bab III Subbab E.2.c'
+    },
+    {
+      id: 'q-bab2-18',
+      chapterId: 'bab-2',
+      chapterLabel: 'Bab 2',
+      category: 'Waktu Respons (Nielsen)',
+      difficulty: 'Menengah',
+      question: 'Mengapa Anda memilih teori batasan waktu respons dari Nielsen (1993)? Apa alasannya memakai rujukan tahun 1993 tersebut?',
+      shortAnswer:
+        'Karena 3 ambang batas waktu respons Jakob Nielsen (1993) yaitu 0,1 detik, 1 detik, dan 10 detik didasarkan pada psikologi persepsi dan atensi manusia yang bersifat tetap sepanjang waktu (tidak usang oleh perkembangan hardware), sehingga menjadi standar rujukan utama di bidang Human-Computer Interaction (HCI) dan memberi dasar ilmiah objektif untuk target < 1 detik.',
+      talkingPoints: [
+        'Berakar pada persepsi manusia (tetap relevan meski tahun 1993): komputer dan jaringan memang makin cepat, tetapi batas persepsi otak manusia terhadap jeda tetap sama. Tiga ambang Nielsen (1993): 0,1 detik (terasa instan), 1 detik (alur berpikir pengguna tidak terputus), dan 10 detik (batas menjaga fokus perhatian).',
+        'Paling realistis untuk alur web + AI: 0,1 detik tidak realistis karena audio harus dikirim lewat internet ke VPS, diekstrak MFCC, dan diprediksi CNN; sedangkan 10 detik terlalu lama dan akan merusak ritme latihan pelafalan huruf yang dilakukan berulang-ulang. Maka batas 1 detik paling tepat.',
+        'Menghindari patokan asal tebak & mengisi Research Gap 4: penetapan ambang < 1.000 ms tidak dibuat secara subjektif, melainkan punya landasan teori HCI yang kuat sekaligus mengisi celah 4 penelitian terdahulu yang belum menetapkan ambang waktu respons berbasis teori.'
+      ],
+      evidenceRef: 'Bab II Subbab A.2.c.3 (Waktu Respons) & Subbab B.5 (Celah Penelitian 4)',
+      trapNote: 'Jika penguji menyinggung "Kok referensinya tua, tahun 1993?", jawab tegas bahwa buku Usability Engineering karya Jakob Nielsen (1993) adalah rujukan primer (seminal work) dalam HCI yang berbasis batas persepsi kognitif manusia sehingga masih dijadikan acuan standar hingga saat ini.'
     }
   ]
 }
