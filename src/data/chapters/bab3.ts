@@ -114,35 +114,69 @@ export const bab3Data: ChapterData = {
       evidenceRef: 'Bab III Subbab B.1.a & Bab IV Subbab A.1.a'
     },
     {
+      id: 'q-bab3-7',
+      chapterId: 'bab-3',
+      chapterLabel: 'Bab 3',
+      category: 'Variabel Eksperimen',
+      difficulty: 'Dasar',
+      question: 'Apa variabel bebas, variabel kontrol, dan variabel terikat pada eksperimen model Anda?',
+      shortAnswer:
+        'Variabel bebasnya adalah penerapan augmentasi data pada data latih (Skenario A tanpa augmentasi vs Skenario B dengan augmentasi); variabel kontrolnya adalah fitur MFCC+Delta+Delta-Delta, arsitektur CNN, hyperparameter, dan data uji; variabel terikatnya adalah performa klasifikasi.',
+      talkingPoints: [
+        'Dengan menjaga seluruh variabel kontrol tetap identik (termasuk random seed 42 dan data uji 1.343 sampel), perbedaan kinerja antara Skenario A dan B dapat diatribusikan secara bersih ke augmentasi data.'
+      ],
+      evidenceRef: 'Bab II Subbab C & Bab III Subbab E.1.c'
+    },
+    {
+      id: 'q-bab3-8',
+      chapterId: 'bab-3',
+      chapterLabel: 'Bab 3',
+      category: 'Populasi & Sampel',
+      difficulty: 'Dasar',
+      question: 'Apa itu populasi dan sampel, serta apa wujud keduanya dalam penelitian Anda?',
+      shortAnswer:
+        'Populasi adalah keseluruhan kelompok orang atau objek yang memiliki karakteristik tertentu dan menjadi wilayah sasaran penelitian, sedangkan sampel adalah sebagian kecil anggota populasi yang dipilih untuk mewakili dan diukur langsung. Dalam penelitian ini, populasinya adalah seluruh santri aktif dan alumni Kampus Tahfizh YPIA Academy, sedangkan sampelnya adalah 30 santri aktif dan alumni yang mengikuti pengujian usability SUS.',
+      talkingPoints: [
+        'Populasi penelitian (wilayah sasaran pengujian): seluruh santri aktif dan alumni Ma\'had Kampus Tahfizh YPIA Academy yang belajar tahsin/tahfizh secara daring dari berbagai jenjang.',
+        'Sampel penelitian (subjek uji): 30 santri aktif dan alumni yang dipilih secara purposive sampling untuk mencoba langsung Tarteel Space dan mengisi kuesioner SUS.',
+        'Kenapa di Bab III judul subbabnya "Subjek Penelitian", bukan "Populasi dan Sampel"? Mengacu pada Panduan Skripsi UNY 2023, untuk penelitian pengembangan (R&D) yang fokus menguji produk pada sekelompok pengguna sasaran, penamaan subbab dapat disesuaikan menjadi Subjek Penelitian.'
+      ],
+      evidenceRef: 'Bab III Subbab D (Subjek Penelitian) & Panduan Skripsi UNY 2023'
+    },
+    {
+      id: 'q-bab3-9',
+      chapterId: 'bab-3',
+      chapterLabel: 'Bab 3',
+      category: 'Teknik Sampling',
+      difficulty: 'Menengah',
+      question: 'Apa saja macam-macam teknik pemilihan sampel, dan mengapa Anda memilih purposive sampling?',
+      shortAnswer:
+        'Teknik sampling terbagi menjadi dua kelompok besar: Probability Sampling (setiap anggota populasi punya peluang sama untuk terpilih) dan Non-Probability Sampling (pemilihan berdasarkan kriteria atau pertimbangan tertentu). Penelitian ini memilih purposive sampling (bagian dari non-probability) karena responden wajib memenuhi 3 syarat khusus agar bisa menguji sistem secara valid dan relevan.',
+      talkingPoints: [
+        '1. Probability Sampling (peluang sama): Simple Random Sampling (acak sederhana), Stratified Random Sampling (dibagi berdasarkan tingkatan/strata), Cluster Sampling (berdasarkan kelompok/wilayah), dan Systematic Sampling (diambil tiap kelipatan tertentu).',
+        '2. Non-Probability Sampling (peluang tidak sama): Purposive Sampling (berdasarkan kriteria tertentu), Convenience/Accidental Sampling (siapa saja yang kebetulan mudah ditemui), Quota Sampling (memenuhi kuota tiap kategori), Snowball Sampling (berantai dari rekomendasi responden), dan Sampling Jenuh/Sensus (seluruh populasi diambil).',
+        'Alasan memilih Purposive Sampling: pengujian Tarteel Space tidak bisa diberikan ke sembarang orang secara acak. Responden harus memenuhi 3 kriteria: (1) santri aktif atau alumni Kampus Tahfizh yang sudah belajar tahsin/tahfizh sehingga paham konteks makhraj, (2) memiliki perangkat bermikrofon dan browser modern untuk merekam suara, serta (3) bersedia mencoba sistem dan mengisi kuesioner SUS.',
+        'Alasan tidak memakai Simple Random Sampling: santri dan alumni Kampus Tahfizh belajar daring tersebar di berbagai daerah, sehingga tidak semua memiliki ketersediaan waktu atau perangkat bermikrofon saat periode pengujian.'
+      ],
+      evidenceRef: 'Bab III Subbab D (Subjek Penelitian)',
+      trapNote: 'Penguji sering menanyakan beda probability vs non-probability dulu sebelum masuk ke purposive. Hafalkan minimal 3 contoh dari masing-masing kelompok agar jawaban terdengar mantap.'
+    },
+    {
       id: 'q-bab3-2',
       chapterId: 'bab-3',
       chapterLabel: 'Bab 3',
-      category: 'Subjek Penelitian',
+      category: 'Ukuran Sampel (30 Responden)',
       difficulty: 'Menengah',
-      question: 'Mengapa jumlah responden SUS ditetapkan 30 orang dan memakai purposive sampling?',
+      question: 'Mengapa jumlah responden pengujian usability (SUS) hanya ditetapkan 30 orang saja?',
       shortAnswer:
-        'Purposive sampling memastikan responden benar-benar merupakan target pengguna yang relevan (santri/alumni Kampus Tahfizh yang memahami makhraj dan punya perangkat bermikrofon), sedangkan 30 responden sudah memadai untuk estimasi skor SUS yang stabil.',
+        'Ada tiga alasan utama: (1) dalam kaidah penelitian kuantitatif/survei, ukuran minimal 30 responden merupakan batas umum agar estimasi nilai rata-rata mulai stabil; (2) dalam literatur usability SUS, skor SUS sudah konvergen dan stabil pada 12 sampai 30 responden sehingga 30 orang sudah sangat memadai; (3) secara praktis realistis untuk pengujian daring yang mewajibkan responden mencoba perekaman suara secara langsung sebelum mengisi kuesioner.',
       talkingPoints: [
-        'Santri aktif dan alumni Kampus Tahfizh sudah mempelajari tahsin dan tahfizh sehingga mampu menilai relevansi fitur latihan mandiri.',
-        'Pengujian dilakukan daring karena program Kampus Tahfizh memang berlangsung daring, sehingga kriteria perangkat bermikrofon dan browser modern wajib dipenuhi.',
-        'Dengan 30 responden, rata-rata skor SUS (80,92) disertai simpangan baku (10,41) dan median (77,5) memberikan gambaran yang cukup stabil.'
+        'Dari sisi literatur SUS: penelitian evaluasi ukuran sampel SUS (seperti Tullis & Stetson, 2004; Lewis, 2018) menunjukkan bahwa mulai 12-14 responden, hasil SUS sudah sangat mendekati hasil sampel besar, sehingga 30 responden memberi margin keamanan yang kuat.',
+        'Dari sisi statistik deskriptif: jumlah n = 30 merupakan ambang umum sampel minimal agar perhitungan rata-rata dan simpangan baku lebih stabil dan tidak mudah goyah oleh 1-2 responden ekstrem.',
+        'Dari sisi bukti hasil penelitian ini: pada 30 responden, diperoleh rata-rata SUS 80,92 (Grade A), median 77,50, dan simpangan baku 10,41, yang menunjukkan sebaran penilaian cukup konsisten di atas ambang layak 68.',
+        'Dari sisi keterlaksanaan: pengujian ini bukan sekadar mengisi angket singkat, melainkan responden harus membuka website, merekam beberapa huruf hijaiyah dengan mikrofon, mengevaluasi umpan balik sistem, baru mengisi 10 butir SUS.'
       ],
-      evidenceRef: 'Bab III Subbab D (Subjek Penelitian)'
-    },
-    {
-      id: 'q-bab3-3',
-      chapterId: 'bab-3',
-      chapterLabel: 'Bab 3',
-      category: 'Statistik Waktu Respons',
-      difficulty: 'Menengah',
-      question: 'Mengapa kriteria kelulusan waktu respons menggunakan median, bukan rata-rata (mean)?',
-      shortAnswer:
-        'Karena data waktu respons jaringan dan server cenderung menceng (skewed) oleh sesekali lonjakan ekstrem seperti cold start, sehingga median lebih jujur menggambarkan pengalaman tipikal pengguna.',
-      talkingPoints: [
-        'Rata-rata sangat sensitif terhadap satu nilai ekstrem (contohnya percobaan pertama laptop yang mengalami cold start inferensi 90,30 ms dengan end-to-end 887,20 ms).',
-        'Meski median dipakai sebagai kriteria utama, nilai rata-rata (298,55 ms laptop; 715,97 ms ponsel), persentil ke-95, min, dan max tetap dilaporkan lengkap untuk transparansi.'
-      ],
-      evidenceRef: 'Bab III Subbab F.4 & Bab IV Subbab A.2.d.4'
+      evidenceRef: 'Bab III Subbab D (Subjek Penelitian) & Bab IV Subbab A.2.d.3'
     },
     {
       id: 'q-bab3-4',
@@ -161,21 +195,6 @@ export const bab3Data: ChapterData = {
       evidenceRef: 'Bab II Subbab A.2.c.1 & Bab IV Subbab B.5'
     },
     {
-      id: 'q-bab3-5',
-      chapterId: 'bab-3',
-      chapterLabel: 'Bab 3',
-      category: 'Instrumen SUS',
-      difficulty: 'Dasar',
-      question: 'Mengapa skor SUS per butir (misal rata-rata Q1 atau Q6 saja) tidak dianalisis secara terpisah?',
-      shortAnswer:
-        'Karena menurut penciptanya (Brooke, 1996), SUS dirancang sebagai skala gabungan 10 butir (positif dan negatif berselang-seling) sehingga butir tunggal tidak bermakna jika berdiri sendiri.',
-      talkingPoints: [
-        'Butir ganjil bernada positif dan butir genap bernada negatif untuk memastikan responden membaca pernyataan dengan saksama.',
-        'Interpretasi validnya hanya dilakukan pada skor komposit 0-100 yang dirata-ratakan dari seluruh responden lalu dibandingkan ke Sauro-Lewis curved grading scale.'
-      ],
-      evidenceRef: 'Bab II Subbab A.2.c.2 & Bab III Subbab F.3'
-    },
-    {
       id: 'q-bab3-6',
       chapterId: 'bab-3',
       chapterLabel: 'Bab 3',
@@ -192,18 +211,34 @@ export const bab3Data: ChapterData = {
       evidenceRef: 'Bab III Subbab E.2.c'
     },
     {
-      id: 'q-bab3-7',
+      id: 'q-bab3-5',
       chapterId: 'bab-3',
       chapterLabel: 'Bab 3',
-      category: 'Variabel Eksperimen',
+      category: 'Instrumen SUS',
       difficulty: 'Dasar',
-      question: 'Apa variabel bebas, variabel kontrol, dan variabel terikat pada eksperimen model Anda?',
+      question: 'Mengapa skor SUS per butir (misal rata-rata Q1 atau Q6 saja) tidak dianalisis secara terpisah?',
       shortAnswer:
-        'Variabel bebasnya adalah penerapan augmentasi data pada data latih (Skenario A tanpa augmentasi vs Skenario B dengan augmentasi); variabel kontrolnya adalah fitur MFCC+Delta+Delta-Delta, arsitektur CNN, hyperparameter, dan data uji; variabel terikatnya adalah performa klasifikasi.',
+        'Karena menurut penciptanya (Brooke, 1996), SUS dirancang sebagai skala gabungan 10 butir (positif dan negatif berselang-seling) sehingga butir tunggal tidak bermakna jika berdiri sendiri.',
       talkingPoints: [
-        'Dengan menjaga seluruh variabel kontrol tetap identik (termasuk random seed 42 dan data uji 1.343 sampel), perbedaan kinerja antara Skenario A dan B dapat diatribusikan secara bersih ke augmentasi data.'
+        'Butir ganjil bernada positif dan butir genap bernada negatif untuk memastikan responden membaca pernyataan dengan saksama.',
+        'Interpretasi validnya hanya dilakukan pada skor komposit 0-100 yang dirata-ratakan dari seluruh responden lalu dibandingkan ke Sauro-Lewis curved grading scale.'
       ],
-      evidenceRef: 'Bab II Subbab C & Bab III Subbab E.1.c'
+      evidenceRef: 'Bab II Subbab A.2.c.2 & Bab III Subbab F.3'
+    },
+    {
+      id: 'q-bab3-3',
+      chapterId: 'bab-3',
+      chapterLabel: 'Bab 3',
+      category: 'Statistik Waktu Respons',
+      difficulty: 'Menengah',
+      question: 'Mengapa kriteria kelulusan waktu respons menggunakan median, bukan rata-rata (mean)?',
+      shortAnswer:
+        'Karena data waktu respons jaringan dan server cenderung menceng (skewed) oleh sesekali lonjakan ekstrem seperti cold start, sehingga median lebih jujur menggambarkan pengalaman tipikal pengguna.',
+      talkingPoints: [
+        'Rata-rata sangat sensitif terhadap satu nilai ekstrem (contohnya percobaan pertama laptop yang mengalami cold start inferensi 90,30 ms dengan end-to-end 887,20 ms).',
+        'Meski median dipakai sebagai kriteria utama, nilai rata-rata (298,55 ms laptop; 715,97 ms ponsel), persentil ke-95, min, dan max tetap dilaporkan lengkap untuk transparansi.'
+      ],
+      evidenceRef: 'Bab III Subbab F.4 & Bab IV Subbab A.2.d.4'
     }
   ]
 }
