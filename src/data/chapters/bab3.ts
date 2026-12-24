@@ -133,15 +133,16 @@ export const bab3Data: ChapterData = {
       chapterLabel: 'Bab 3',
       category: 'Populasi & Sampel',
       difficulty: 'Dasar',
-      question: 'Apa itu populasi dan sampel, serta apa wujud keduanya dalam penelitian Anda?',
+      question: 'Apa itu populasi dan sampel, serta apa bedanya dalam penelitian Anda jika keduanya sama-sama santri/alumni Kampus Tahfizh?',
       shortAnswer:
-        'Populasi adalah keseluruhan kelompok orang atau objek yang memiliki karakteristik tertentu dan menjadi wilayah sasaran penelitian, sedangkan sampel adalah sebagian kecil anggota populasi yang dipilih untuk mewakili dan diukur langsung. Dalam penelitian ini, populasinya adalah seluruh santri aktif dan alumni Kampus Tahfizh YPIA Academy, sedangkan sampelnya adalah 30 santri aktif dan alumni yang mengikuti pengujian usability SUS.',
+        'Populasi adalah keseluruhan kelompok sasaran penelitian (seluruh santri aktif dan alumni Kampus Tahfizh dari berbagai angkatan yang jumlahnya banyak dan tersebar daring, termasuk yang tidak ikut uji), sedangkan sampel adalah sebagian kecil dari populasi itu yang benar-benar diambil dan diuji langsung, yaitu 30 orang yang memenuhi 3 kriteria purposive sampling.',
       talkingPoints: [
-        'Populasi penelitian (wilayah sasaran pengujian): seluruh santri aktif dan alumni Ma\'had Kampus Tahfizh YPIA Academy yang belajar tahsin/tahfizh secara daring dari berbagai jenjang.',
-        'Sampel penelitian (subjek uji): 30 santri aktif dan alumni yang dipilih secara purposive sampling untuk mencoba langsung Tarteel Space dan mengisi kuesioner SUS.',
+        'Beda utamanya ada di cakupan (keseluruhan vs sebagian) dan penyaringannya: populasi adalah "keseluruhan kolam besarnya" (seluruh santri aktif & alumni Ma\'had Kampus Tahfizh YPIA Academy), sedangkan sampel adalah 30 orang terpilih yang benar-benar mencoba Tarteel Space dan mengisi kuesioner SUS.',
+        'Wajar jika anggota populasi yang memenuhi 3 kriteria jumlahnya lebih dari 30 orang: kriteria purposive berfungsi menentukan siapa yang layak (eligible), bukan berarti yang layak harus pas 30 orang; dari kelompok yang layak tersebut diambil 30 orang yang bersedia di periode uji.',
         'Kenapa di Bab III judul subbabnya "Subjek Penelitian", bukan "Populasi dan Sampel"? Mengacu pada Panduan Skripsi UNY 2023, untuk penelitian pengembangan (R&D) yang fokus menguji produk pada sekelompok pengguna sasaran, penamaan subbab dapat disesuaikan menjadi Subjek Penelitian.'
       ],
-      evidenceRef: 'Bab III Subbab D (Subjek Penelitian) & Panduan Skripsi UNY 2023'
+      evidenceRef: 'Bab III Subbab D (Subjek Penelitian) & Panduan Skripsi UNY 2023',
+      trapNote: 'Analogi gampang: populasi itu satu panci penuh sayur sop (seluruh santri & alumni), sedangkan sampel adalah satu sendok yang diambil untuk dicicipi (30 responden uji). Kriteria 1 (santri/alumni KT) dipakai sebagai pagar batas agar pengisi link daring benar-benar berasal dari dalam populasi, bukan orang luar.'
     },
     {
       id: 'q-bab3-9',
@@ -149,17 +150,19 @@ export const bab3Data: ChapterData = {
       chapterLabel: 'Bab 3',
       category: 'Teknik Sampling',
       difficulty: 'Menengah',
-      question: 'Apa saja macam-macam teknik pemilihan sampel, dan mengapa Anda memilih purposive sampling?',
+      question: 'Apa saja macam-macam teknik pemilihan sampel, mengapa memilih purposive sampling, dan apa alasan di balik masing-masing 3 kriterianya?',
       shortAnswer:
-        'Teknik sampling terbagi menjadi dua kelompok besar: Probability Sampling (setiap anggota populasi punya peluang sama untuk terpilih) dan Non-Probability Sampling (pemilihan berdasarkan kriteria atau pertimbangan tertentu). Penelitian ini memilih purposive sampling (bagian dari non-probability) karena responden wajib memenuhi 3 syarat khusus agar bisa menguji sistem secara valid dan relevan.',
+        'Teknik sampling terbagi menjadi Probability Sampling (peluang terpilih sama) dan Non-Probability Sampling (berdasarkan pertimbangan/tujuan tertentu). Penelitian ini memilih purposive sampling karena responden tidak boleh diambil acak sembarang orang, melainkan harus memenuhi 3 kriteria yang memastikan relevansi profil tahsin, kelayakan teknis perangkat, dan kesukarelaan uji.',
       talkingPoints: [
-        '1. Probability Sampling (peluang sama): Simple Random Sampling (acak sederhana), Stratified Random Sampling (dibagi berdasarkan tingkatan/strata), Cluster Sampling (berdasarkan kelompok/wilayah), dan Systematic Sampling (diambil tiap kelipatan tertentu).',
-        '2. Non-Probability Sampling (peluang tidak sama): Purposive Sampling (berdasarkan kriteria tertentu), Convenience/Accidental Sampling (siapa saja yang kebetulan mudah ditemui), Quota Sampling (memenuhi kuota tiap kategori), Snowball Sampling (berantai dari rekomendasi responden), dan Sampling Jenuh/Sensus (seluruh populasi diambil).',
-        'Alasan memilih Purposive Sampling: pengujian Tarteel Space tidak bisa diberikan ke sembarang orang secara acak. Responden harus memenuhi 3 kriteria: (1) santri aktif atau alumni Kampus Tahfizh yang sudah belajar tahsin/tahfizh sehingga paham konteks makhraj, (2) memiliki perangkat bermikrofon dan browser modern untuk merekam suara, serta (3) bersedia mencoba sistem dan mengisi kuesioner SUS.',
-        'Alasan tidak memakai Simple Random Sampling: santri dan alumni Kampus Tahfizh belajar daring tersebar di berbagai daerah, sehingga tidak semua memiliki ketersediaan waktu atau perangkat bermikrofon saat periode pengujian.'
+        '1. Probability Sampling (peluang sama): Simple Random Sampling (acak sederhana), Stratified Random Sampling (berdasarkan tingkatan/strata), Cluster Sampling (berdasarkan kelompok/wilayah), dan Systematic Sampling (interval/kelipatan tertentu).',
+        '2. Non-Probability Sampling (peluang tidak sama): Purposive Sampling (berdasarkan kriteria tertentu), Convenience/Accidental Sampling (siapa saja yang mudah ditemui), Quota Sampling (memenuhi kuota tiap kategori), Snowball Sampling (berantai dari rekomendasi), dan Sampling Jenuh/Sensus (seluruh populasi).',
+        'Alasan Kriteria 1 (Santri aktif atau alumni Kampus Tahfizh): agar responden punya latar belakang belajar tahsin/tahfizh sehingga paham konteks makharijul huruf dan bisa memberi penilaian usability yang relevan dan kritis (bukan orang awam), sekaligus jadi pagar batas agar pengisi kuesioner daring bukan orang luar.',
+        'Alasan Kriteria 2 (Memiliki perangkat bermikrofon dan browser modern): karena pengujian dilakukan daring di perangkat masing-masing dan fitur inti Tarteel Space adalah perekaman suara langsung lewat browser. Tanpa mikrofon dan browser modern, responden tidak bisa mencoba fitur utama sehingga skor SUS-nya tidak valid.',
+        'Alasan Kriteria 3 (Bersedia mencoba sistem dan mengisi kuesioner SUS): memenuhi etika kesukarelaan penelitian (informed consent) serta memastikan responden benar-benar menguji fitur sistem secara utuh terlebih dahulu, bukan asal mengisi kuesioner.',
+        'Alasan tidak memakai Simple Random Sampling: santri dan alumni belajar daring tersebar luas sehingga tidak semuanya punya ketersediaan waktu atau perangkat bermikrofon yang siap dipakai selama periode pengujian.'
       ],
       evidenceRef: 'Bab III Subbab D (Subjek Penelitian)',
-      trapNote: 'Penguji sering menanyakan beda probability vs non-probability dulu sebelum masuk ke purposive. Hafalkan minimal 3 contoh dari masing-masing kelompok agar jawaban terdengar mantap.'
+      trapNote: 'Antisipasi cecaran "Bukannya hampir semua santri online punya HP bermikrofon, kenapa bukan Convenience Sampling aja?": pada Convenience Sampling murni, peneliti boleh mengambil siapa saja yang mudah ditemui (teman kelas/orang umum). Di sini tetap Purposive karena peneliti sengaja menyasar kelompok spesifik berpengalaman tahsin/tahfizh + syarat teknis mikrofon/browser, lalu mengambil 30 orang dari kelompok layak tersebut.'
     },
     {
       id: 'q-bab3-2',
