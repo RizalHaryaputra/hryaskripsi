@@ -216,6 +216,25 @@ export const bab3Data: ChapterData = {
       evidenceRef: 'Bab II Subbab A.2.c.1 & Bab IV Subbab B.5'
     },
     {
+      id: 'q-bab3-11',
+      chapterId: 'bab-3',
+      chapterLabel: 'Bab 3',
+      category: 'Validitas & Reliabilitas',
+      difficulty: 'Kritis',
+      question: 'Apa itu uji validitas dan reliabilitas, dan bagaimana penerapannya pada keempat instrumen di penelitian Anda (kenapa Black-Box Testing, metrik model, dan waktu respons tidak diuji validitas-reliabilitas statistik)?',
+      shortAnswer:
+        'Validitas adalah ketepatan alat ukur (mengukur apa yang seharusnya diukur), sedangkan reliabilitas adalah kekonsistenan hasil ukur jika diulang pada kondisi yang sama. Uji validitas dan reliabilitas statistik (seperti korelasi butir dan Cronbach\'s alpha) hanya diperlukan pada instrumen persepsi manusia, yaitu kuesioner SUS; sedangkan 3 instrumen lain bersifat teknis/deterministik sehingga tidak menggunakan uji statistik kuesioner.',
+      talkingPoints: [
+        'Definisi ringkas: Validitas = tepat sasaran (misalnya mengukur berat pakai timbangan, bukan meteran). Reliabilitas = konsisten/ajeg (jika diukur ulang pada kondisi sama, hasilnya stabil tidak loncat-loncat).',
+        '1. Instrumen Eksperimen Model (scikit-learn: confusion_matrix, classification_report, top_k_accuracy_score): Tidak perlu uji validitas-reliabilitas kuesioner karena merupakan perhitungan matematis deterministik dari pustaka standar yang teruji luas; data prediksi yang sama selalu menghasilkan angka metrik persis sama.',
+        '2. Instrumen Alpha Testing / Black-Box Testing (Checklist Guttman 25 skenario): Tidak perlu uji validitas korelasi/Cronbach\'s alpha karena bukan mengukur persepsi subjektif manusia, melainkan memverifikasi fakta teknis apakah fitur berjalan sesuai rancangan (Sesuai = 1, Tidak Sesuai = 0). Ketepatannya dijamin lewat ketertelusuran (traceability) 1-ke-1 dengan 15 kebutuhan fungsional dan teknik equivalence partitioning.',
+        '3. Instrumen Pengukuran Waktu Respons (performance.now() & log FastAPI): Tidak perlu uji validitas-reliabilitas kuesioner karena memakai API pencatat waktu sistem terstandar (milidetik) yang mengukur besaran fisik waktu secara objektif.',
+        '4. Instrumen Kuesioner SUS (10 butir skala Likert 1-5): Satu-satunya instrumen persepsi manusia sehingga WAJIB valid dan reliabel. Validitasnya menggunakan adaptasi Indonesia Sharfina & Santoso (2016) + validasi ahli (expert judgment) oleh dosen pembimbing tanpa revisi (Lampiran 3), sedangkan reliabilitasnya merujuk Cronbach\'s alpha = 0,841 pada 108 responden.'
+      ],
+      evidenceRef: 'Bab III Subbab E.2 (Instrumen Penelitian) & Lampiran 1-3',
+      trapNote: 'Pertanyaan ini sering dipakai penguji untuk menguji pemahaman dasar metodologi. Kuncinya: bedakan mana instrumen "persepsi/sikap manusia" (SUS -> butuh validitas & reliabilitas psikometrik) dan mana instrumen "pengukuran teknis/deterministik" (scikit-learn, black-box checklist, timer -> tidak pakai Cronbach\'s alpha).'
+    },
+    {
       id: 'q-bab3-6',
       chapterId: 'bab-3',
       chapterLabel: 'Bab 3',
