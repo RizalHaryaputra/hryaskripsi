@@ -13,6 +13,73 @@ export const frontendMeta = {
   ]
 }
 
+export const frontendNuxtRationale = {
+  definition:
+    'Nuxt.js (Nuxt 4) adalah meta-framework modern di atas Vue 3 dengan server engine Nitro yang menyediakan file-based routing, Server-Side Rendering (SSR), auto-imports, route middleware bawaan, manajemen cookie SSR (useCookie), dan konfigurasi runtime (runtimeConfig) untuk membangun aplikasi web produksi yang cepat dan terstruktur.',
+  reasons: [
+    {
+      title: '1. File-Based Routing, Layout, & Middleware Bawaan (vs Vue SPA Polos)',
+      detail:
+        'Struktur folder app/pages/, app/layouts/ (dashboard & admin), serta app/middleware/ (auth.ts & admin.ts) langsung memisahkan area publik, santri, dan administrator secara rapi tanpa harus merakit konfigurasi Vue Router dan layout manual.'
+    },
+    {
+      title: '2. SSR-Safe Auth (useCookie) & Optimasi Nitro',
+      detail:
+        'Dengan SSR dan useCookie, status login santri maupun admin langsung dikenali di server saat halaman di-refresh tanpa kedipan redirect ke /login. Nitro juga otomatis mengompresi aset publik (compressPublicAssets) dan memasang header cache agar akses lewat HP tetap ringan.'
+    },
+    {
+      title: '3. Nyaman untuk UI Interaktif Web Audio API & Canvas',
+      detail:
+        'Halaman practice.vue memadukan reaktivitas Vue 3 Composition API dengan Web Audio API, kanvas waveform real-time, VAD sisi klien, dan encoder WAV 16-bit mono, sambil berbagi state bersih lewat Pinia (stores/auth.ts) dan composable useApi.ts.'
+    },
+    {
+      title: '4. Sintaks Rapi & Integrasi Cepat dengan Tailwind CSS',
+      detail:
+        'Pemisahan jelas antara <script>, <template>, dan <style> pada Vue/Nuxt serta runtimeConfig.public.apiBase untuk transisi lokal ke VPS mempercepat iterasi antarmuka responsif hingga meraih skor SUS 80,92 (Nilai A).'
+    }
+  ],
+  comparison: {
+    headers: ['Aspek', 'Nuxt.js (Dipilih)', 'Vue 3 + Vite (SPA)', 'Next.js (React)', 'SvelteKit / Blade'],
+    rows: [
+      [
+        'Basis & Mode Render',
+        'Meta-framework Vue 3 (SSR + SPA hibrida, Nitro)',
+        'Vue 3 murni (Client-Side SPA saja)',
+        'Meta-framework React (SSR / Server Components)',
+        'Compiler JS (SvelteKit) / Template server PHP (Blade)'
+      ],
+      [
+        'Routing & Proteksi Halaman',
+        'File-based routing, layouts, & middleware bawaan (auth.ts, admin.ts)',
+        'Harus setup vue-router, layout, & guard manual',
+        'File-based App Router + middleware',
+        'File-based (SvelteKit) / Routing backend PHP (Blade)'
+      ],
+      [
+        'SSR & Cookie Auth',
+        'useCookie SSR-safe (bebas kedipan redirect saat refresh)',
+        'Client-side saja (localStorage), rawan kedipan loading/redirect',
+        'Mendukung SSR + cookies (perlu pisah Client vs Server Component)',
+        'SSR penuh (Blade kurang cocok untuk state klien kompleks)'
+      ],
+      [
+        'Kurva Belajar & Keterbacaan',
+        'SFC Vue (<template>/<script>/<style>) sangat rapi & intuitif',
+        'Sangat ringan & simpel untuk proyek kecil tanpa SSR',
+        'Ekosistem luas, tetapi aturan hooks & batas RSC lebih kompleks',
+        'SvelteKit ekosistem lebih kecil; Blade sulit untuk UI audio real-time'
+      ],
+      [
+        'Kecocokan untuk Tarteel Space',
+        'Paling seimbang: multi-peran rapi, SSR cepat, & mulus menangani Web Audio API + Canvas',
+        'Bisa dipakai, tetapi butuh konfigurasi manual tambahan untuk SSR, cookie auth, & kompresi aset',
+        'Kuat, tetapi Nuxt/Vue lebih ringkas untuk pengembangan tunggal dan iterasi UI cepat',
+        'Blade tidak ideal untuk interaksi audio/canvas real-time; SvelteKit kurang familiar'
+      ]
+    ]
+  }
+}
+
 export const frontendFolderStructure = [
   { path: 'nuxt.config.ts', role: 'Konfigurasi runtimeConfig.public.apiBase, Nitro compressPublicAssets, header cache 1 tahun, dan skrip tema anti-FOUC.' },
   { path: 'app/pages/dashboard/practice.vue', role: 'Inti ruang latihan: pemutar contoh ustadz, perekam Web Audio API, kanvas waveform, VAD klien, WAV encoder, hasil & Top-3.' },
@@ -251,6 +318,24 @@ export default defineNuxtRouteMiddleware((to) => {
 ]
 
 export const frontendQuestions: DefenseQuestion[] = [
+  {
+    id: 'q-fe-7',
+    chapterId: 'kode-frontend',
+    chapterLabel: 'Kode Frontend',
+    category: 'Pemilihan Framework',
+    difficulty: 'Dasar',
+    question: 'Apa itu Nuxt.js, dan mengapa Anda memilih Nuxt.js dibanding Vue SPA polos (Vite), Next.js (React), atau template server seperti Laravel Blade untuk frontend Tarteel Space?',
+    shortAnswer:
+      'Nuxt.js adalah meta-framework di atas Vue 3 dengan server engine Nitro yang menyediakan file-based routing, SSR, middleware bawaan, dan useCookie SSR-safe. Nuxt dipilih karena langsung memberi struktur rapi untuk multi-peran (publik, santri, admin), mempercepat muat awal lintas perangkat lewat SSR + kompresi Nitro, sekaligus nyaman menangani interaksi real-time Web Audio API dan kanvas waveform.',
+    talkingPoints: [
+      'Vs Vue 3 + Vite SPA polos: pada SPA polos, routing, layout (dashboard vs admin), proteksi rute, dan optimasi aset harus dirakit manual serta tidak punya SSR. Dengan Nuxt, useCookie membuat sesi login langsung terbaca di server saat refresh tanpa kedipan redirect ke /login.',
+      'Vs Next.js (React): keduanya sama-sama meta-framework kuat, tetapi sintaks Single File Component Vue/Nuxt (<script>, <template>, <style>) lebih ringkas dan tidak terbebani kompleksitas pemisahan React Server Component vs Client Component saat menangani banyak API browser (Web Audio API, Canvas).',
+      'Vs Template Server (Laravel Blade / Jinja2): Tarteel Space membutuhkan antarmuka sangat interaktif di sisi klien (merekam audio, menggambar gelombang suara 60 fps, menghitung VAD & encoding WAV di browser, lalu menampilkan skor tanpa reload halaman), sehingga framework reaktif modern jauh lebih tepat.',
+      'Fitur Nuxt yang benar-benar dipakai di kode: runtimeConfig.public.apiBase, Nitro compressPublicAssets, middleware/auth.ts & admin.ts, stores/auth.ts (Pinia + useCookie), dan composables/useApi.ts.'
+    ],
+    evidenceRef: 'nuxt.config.ts, app/middleware/*.ts, app/stores/auth.ts & Bab IV Subbab A.2.c.3',
+    trapNote: 'Sama seperti pertanyaan FastAPI, jangan menjelekkan Next.js atau Vue polos. Tekankan kecocokan teknis fitur Nuxt yang benar-benar dipakai di kodemu (SSR cookie, route middleware, Nitro cache, dan kenyamanan integrasi Web Audio API).'
+  },
   {
     id: 'q-fe-1',
     chapterId: 'kode-frontend',

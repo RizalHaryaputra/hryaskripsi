@@ -5,6 +5,7 @@ import {
   frontendCodeBlocks,
   frontendFolderStructure,
   frontendMeta,
+  frontendNuxtRationale,
   frontendQuestions
 } from '../data/code/frontendApp'
 import CodeBlockCard from '../components/CodeBlockCard.vue'
@@ -65,6 +66,76 @@ const archBlocks = computed(() => frontendCodeBlocks.filter((b) => b.tab === 'ar
             {{ stat.value }}
           </p>
           <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{{ stat.note }}</p>
+        </div>
+      </div>
+
+      <!-- Apa itu Nuxt.js & Alasan Memilih Nuxt.js -->
+      <div class="surface-card rounded-xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1.5">
+          <p class="text-xs font-mono-num uppercase tracking-wider text-[var(--brand)] font-semibold">
+            Landasan Pilihan Framework
+          </p>
+          <h2 class="text-lg font-semibold text-[var(--ink-primary)]">
+            Apa itu Nuxt.js & Mengapa Memilih Nuxt.js?
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {{ frontendNuxtRationale.definition }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div
+            v-for="(item, idx) in frontendNuxtRationale.reasons"
+            :key="idx"
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)]/60 p-3.5 space-y-1"
+          >
+            <p class="text-sm font-semibold text-[var(--ink-primary)]">{{ item.title }}</p>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">{{ item.detail }}</p>
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <p class="text-xs font-mono-num uppercase tracking-wider text-[var(--ink-muted)] font-semibold">
+            Perbandingan Nuxt.js vs Framework Frontend Lainnya
+          </p>
+          <div class="overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse min-w-[680px]">
+              <thead>
+                <tr class="border-b border-[var(--border-subtle)] bg-[var(--bg-muted)]">
+                  <th
+                    v-for="(h, hIdx) in frontendNuxtRationale.comparison.headers"
+                    :key="hIdx"
+                    class="py-2.5 px-3 font-semibold"
+                    :class="hIdx === 1 ? 'text-[var(--brand)]' : 'text-[var(--ink-primary)]'"
+                  >
+                    {{ h }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border-subtle)]">
+                <tr
+                  v-for="(row, rIdx) in frontendNuxtRationale.comparison.rows"
+                  :key="rIdx"
+                  class="align-top"
+                >
+                  <td
+                    v-for="(cell, cIdx) in row"
+                    :key="cIdx"
+                    class="py-2.5 px-3 leading-relaxed"
+                    :class="
+                      cIdx === 0
+                        ? 'font-medium text-[var(--ink-primary)] whitespace-nowrap'
+                        : cIdx === 1
+                          ? 'text-[var(--ink-primary)] bg-[var(--brand-soft)]/40 font-medium'
+                          : 'text-[var(--ink-secondary)]'
+                    "
+                  >
+                    {{ cell }}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </header>
