@@ -13,6 +13,33 @@ export const backendMeta = {
   ]
 }
 
+export const backendFastApiRationale = {
+  definition:
+    'FastAPI adalah framework web Python modern berbasis standar ASGI (Asynchronous Server Gateway Interface, dijalankan di atas server Uvicorn) yang dibangun di atas Starlette dan Pydantic untuk membuat REST API berperforma tinggi, validasi data otomatis berbasis type hints, serta dokumentasi interaktif OpenAPI/Swagger (/docs) secara otomatis.',
+  reasons: [
+    {
+      title: '1. Satu Ekosistem Python dengan Pipeline AI (vs Express.js / Laravel)',
+      detail:
+        'Seluruh pipeline audio dan inferensi (PyAV, soundfile, Librosa, NumPy, dan LiteRT) berjalan native di Python. Memakai FastAPI membuat backend dan inferensi model berada dalam satu proses tanpa perlu jembatan antarbahasa atau microservice terpisah yang menambah latensi jaringan.'
+    },
+    {
+      title: '2. Asinkron (ASGI) & BackgroundTasks Bawaan (vs Flask WSGI)',
+      detail:
+        'Berbeda dengan Flask (yang secara default memakai WSGI sinkron seperti pada Muqsith et al., 2025), FastAPI berbasis ASGI mendukung async/await dan menyediakan BackgroundTasks bawaan. Fitur ini dipakai untuk memindahkan konversi WAV dan unggah Cloudinary ke belakang layar agar waktu respons tetap di bawah 1 detik.'
+    },
+    {
+      title: '3. Ringan & Fokus REST API (vs Django)',
+      detail:
+        'Karena antarmuka web sudah dipisahkan memakai Nuxt (arsitektur decoupled frontend-backend), fitur monolitik Django seperti template engine dan admin bawaan tidak diperlukan. FastAPI lebih ramping dan cepat untuk melayani REST API + inferensi.'
+    },
+    {
+      title: '4. Dependency Injection (Depends), Lifespan, & Validasi Pydantic',
+      detail:
+        'Dependency injection (get_db, get_current_user, get_current_admin) membuat 9 router tetap modular dan bersih, lifespan() memuat serta memanaskan model TFLite sekali saat startup, dan Pydantic memvalidasi struktur input/output secara otomatis.'
+    }
+  ]
+}
+
 export const backendFolderStructure = [
   { path: 'main.py', role: 'Titik masuk FastAPI: lifespan warm-up model, CORS, SessionMiddleware, SlowAPI handler, dan 9 router.' },
   { path: 'core/config.py & limiter.py', role: 'Membaca environment variable (.env), parameter MFCC, DB_CONFIG, dan instance limiter SlowAPI.' },
@@ -253,6 +280,24 @@ CMD sh -c "uvicorn main:app --host 0.0.0.0 --port \${PORT:-8000} --proxy-headers
 ]
 
 export const backendQuestions: DefenseQuestion[] = [
+  {
+    id: 'q-be-7',
+    chapterId: 'kode-backend',
+    chapterLabel: 'Kode Backend',
+    category: 'Pemilihan Framework',
+    difficulty: 'Dasar',
+    question: 'Apa itu FastAPI, dan mengapa Anda memilih FastAPI dibanding Flask (seperti Muqsith et al., 2025), Django, atau Express.js/Laravel untuk backend Tarteel Space?',
+    shortAnswer:
+      'FastAPI adalah framework web Python modern berbasis ASGI (Starlette + Pydantic) untuk membangun REST API cepat dengan validasi otomatis dan dokumentasi OpenAPI bawaan. FastAPI dipilih karena satu ekosistem Python dengan pipeline audio/AI (Librosa, PyAV, LiteRT), mendukung proses asinkron & BackgroundTasks untuk menjaga latency < 1 detik, serta lebih ringan dan terstruktur untuk arsitektur REST API dibanding Flask maupun Django.',
+    talkingPoints: [
+      'Vs Express.js / Laravel (non-Python): pustaka audio (Librosa, PyAV) dan inferensi (.tflite via LiteRT) berjalan native di Python. Memakai FastAPI menghilangkan overhead jembatan antarbahasa atau layanan terpisah sehingga inferensi tetap ~4,6 ms.',
+      'Vs Flask (dipakai di Muqsith et al., 2025): Flask secara tradisional berbasis WSGI sinkron dan tidak punya validasi skema maupun BackgroundTasks bawaan. Di FastAPI, BackgroundTasks dipakai langsung untuk unggah audio ke Cloudinary di belakang layar, dan Pydantic otomatis memvalidasi payload serta membuat dokumentasi /docs.',
+      'Vs Django: Django dirancang sebagai framework monolitik (dengan template engine & ORM berat), padahal Tarteel Space memisahkan frontend menggunakan Nuxt. FastAPI jauh lebih ramping untuk REST API + AI serving.',
+      'Fitur kunci yang dimanfaatkan di kode: lifespan() untuk memuat & warm-up model sekali di RAM, Depends() untuk koneksi MySQL pool & penjaga JWT/role admin, serta Uvicorn ASGI dengan --proxy-headers di Docker.'
+    ],
+    evidenceRef: 'main.py, api/deps.py, api/routers/evaluate.py & Bab IV Subbab A.2.c.2',
+    trapNote: 'Pertanyaan "kenapa pakai teknologi X dibanding Y" hampir selalu muncul saat penguji melihat daftar tech stack di Bab IV. Jawab selalu dengan mengaitkan fitur spesifik FastAPI yang benar-benar dipakai di kodemu (BackgroundTasks, lifespan, Depends, ekosistem Python ML).'
+  },
   {
     id: 'q-be-1',
     chapterId: 'kode-backend',

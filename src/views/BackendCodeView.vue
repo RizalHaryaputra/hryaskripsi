@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import {
   backendCodeBlocks,
   backendEndpoints,
+  backendFastApiRationale,
   backendFolderStructure,
   backendMeta,
   backendQuestions
@@ -66,6 +67,32 @@ const deployBlocks = computed(() => backendCodeBlocks.filter((b) => b.tab === 'd
             {{ stat.value }}
           </p>
           <p class="mt-1 text-xs leading-relaxed text-[var(--ink-secondary)]">{{ stat.note }}</p>
+        </div>
+      </div>
+
+      <!-- Apa itu FastAPI & Alasan Memilih FastAPI -->
+      <div class="surface-card rounded-xl p-5 sm:p-6 space-y-4">
+        <div class="space-y-1.5">
+          <p class="text-xs font-mono-num uppercase tracking-wider text-[var(--brand)] font-semibold">
+            Landasan Pilihan Framework
+          </p>
+          <h2 class="text-lg font-semibold text-[var(--ink-primary)]">
+            Apa itu FastAPI & Mengapa Memilih FastAPI?
+          </h2>
+          <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+            {{ backendFastApiRationale.definition }}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div
+            v-for="(item, idx) in backendFastApiRationale.reasons"
+            :key="idx"
+            class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)]/60 p-3.5 space-y-1"
+          >
+            <p class="text-sm font-semibold text-[var(--ink-primary)]">{{ item.title }}</p>
+            <p class="text-xs sm:text-sm leading-relaxed text-[var(--ink-secondary)]">{{ item.detail }}</p>
+          </div>
         </div>
       </div>
     </header>
