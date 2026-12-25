@@ -37,7 +37,47 @@ export const backendFastApiRationale = {
       detail:
         'Dependency injection (get_db, get_current_user, get_current_admin) membuat 9 router tetap modular dan bersih, lifespan() memuat serta memanaskan model TFLite sekali saat startup, dan Pydantic memvalidasi struktur input/output secara otomatis.'
     }
-  ]
+  ],
+  comparison: {
+    headers: ['Aspek', 'FastAPI (Dipilih)', 'Flask (Muqsith et al.)', 'Django (+ DRF)', 'Starlette / Tornado'],
+    rows: [
+      [
+        'Protokol & Konkurensi',
+        'ASGI (async/await native via Uvicorn)',
+        'WSGI (sinkron default; async terbatas)',
+        'WSGI utama (monolitik; ASGI terbatas)',
+        'ASGI / non-blocking I/O'
+      ],
+      [
+        'Validasi Skema',
+        'Otomatis via Pydantic + type hints Python',
+        'Manual / butuh ekstensi (Marshmallow)',
+        'Ada via DRF Serializer (lebih verbose)',
+        'Manual (tidak ada skema bawaan)'
+      ],
+      [
+        'Background Tasks',
+        'Bawaan (BackgroundTasks untuk Cloudinary)',
+        'Tidak bawaan (butuh Celery / thread manual)',
+        'Tidak bawaan (butuh worker Celery/Redis)',
+        'Ada di Starlette (dasar FastAPI); manual di Tornado'
+      ],
+      [
+        'Dokumentasi API',
+        'Otomatis OpenAPI / Swagger UI (/docs)',
+        'Manual / ekstensi tambahan',
+        'Butuh paket tambahan (drf-spectacular)',
+        'Manual'
+      ],
+      [
+        'Kecocokan untuk Tarteel Space',
+        'Ramping, cepat, modular 9 router + lifespan & Depends, ideal untuk REST API + AI < 1 detik',
+        'Cocok untuk prototipe kecil, tetapi kurang siap pakai untuk 9 modul + async upload',
+        'Terlalu berat (template/admin/ORM bawaan tidak terpakai karena frontend memakai Nuxt)',
+        'Terlalu low-level; butuh banyak kode boilerplate yang sudah disederhanakan FastAPI'
+      ]
+    ]
+  }
 }
 
 export const backendFolderStructure = [
