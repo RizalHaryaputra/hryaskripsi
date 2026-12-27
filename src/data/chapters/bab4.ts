@@ -320,6 +320,25 @@ export const bab4Data: ChapterData = {
         'Pada sample rate 16.000 Hz, 1,2 detik tepat bernilai 19.200 sampel, yang dengan window 320 dan hop 160 menghasilkan tepat 121 frame waktu MFCC.'
       ],
       evidenceRef: 'Bab IV Subbab A.1.a.1 (Tabel 8)'
+    },
+    {
+      id: 'q-bab4-11',
+      chapterId: 'bab-4',
+      chapterLabel: 'Bab 4',
+      category: 'Keterbatasan Penelitian',
+      difficulty: 'Kritis',
+      question: 'Di Bab IV Subbab C Anda menuliskan 5 poin Keterbatasan Penelitian. Jelaskan alasan metodologis mengapa masing-masing dari 5 keterbatasan tersebut terjadi!',
+      shortAnswer:
+        'Sesuai Panduan Skripsi UNY 2023, kelima keterbatasan tersebut adalah konsekuensi metodologis dari kontrol eksperimen dan fokus ruang lingkup penelitian (bukan sekadar alasan waktu atau biaya), sekaligus menjadi pijakan langsung bagi Bab V Saran.',
+      talkingPoints: [
+        'Alasan Poin 1 (Hanya memakai 1 dataset: Muqsith et al., 2025, 53 partisipan): dataset publik 84 kelas huruf hijaiyah yang sudah terseleksi ketepatan makhraj-nya masih sangat terbatas, dan memakai dataset yang sama diperlukan sebagai kontrol eksperimen agar penelitian ini langsung menindaklanjuti rekomendasi augmentasi dari Muqsith et al. (2025).',
+        'Alasan Poin 2 (Akurasi belum diuji pada rekaman pengguna nyata & belum divalidasi pengajar Al-Quran): menghitung akurasi kuantitatif pada rekaman nyata membutuhkan pelabelan ulang (ground truth) satu per satu oleh pengajar tahsin bersanad, yang merupakan protokol eksperimen terpisah di luar uji usability SUS. Sebagai jembatan ke depan, sistem sudah menyediakan fitur Pelaporan Evaluasi dan Dataset Pool.',
+        'Alasan Poin 3 (Cakupan terbatas pada huruf tunggal 3 harakat dasar): ketepatan makhraj huruf tunggal adalah fondasi paling awal ilmu tajwid sebelum kaidah kompleks (mad, idgham, ikhfa), sekaligus menjaga kompleksitas 84 kelas tetap terukur dan sesuai temuan survei Kemenag (2023) bahwa persoalan literasi muncul sejak level huruf (61,51%).',
+        'Alasan Poin 4 (Augmentasi hanya 2 metode: Pitch Shift & Gaussian Noise): dipilih secara selektif pada dua transformasi gelombang mentah yang sah secara tajwid (tidak merusak durasi mad/qashr seperti time stretching) dan langsung menjawab dua masalah inti (variasi 53 penutur & mikrofon web) agar efek augmentasi terisolasi bersih antara Skenario A dan B.',
+        'Alasan Poin 5 (Alpha testing & waktu respons hanya pada 1 laptop dan 1 ponsel): uji internal difokuskan pada dua skenario perangkat-jaringan yang paling kontras secara terkontrol (laptop Wi-Fi vs ponsel data seluler, total 60 percobaan) agar pengukuran stabil dan repeatable; sementara variasi perangkat pengguna nyata tetap terwakili secara tidak langsung saat 30 responden mencoba web secara daring di uji SUS.'
+      ],
+      evidenceRef: 'Bab IV Subbab C (Keterbatasan Penelitian, hal. 142) & Panduan Skripsi UNY 2023',
+      trapNote: 'Ingat aturan Panduan Skripsi UNY 2023: jangan pernah menjawab alasan keterbatasan dengan "karena waktu/biaya/tenaga saya terbatas". Selalu jelaskan dari sisi metodologi, kontrol variabel eksperimen, kebutuhan validasi ground truth, dan batas ruang lingkup.'
     }
   ]
 }
