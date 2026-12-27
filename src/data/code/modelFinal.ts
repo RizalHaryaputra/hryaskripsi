@@ -297,6 +297,84 @@ with open(f'{DATA_DIR}/hijaiyah_model_{COMBO}.tflite', 'wb') as f:
   }
 ]
 
+export const cnnParamCalculation = {
+  summary: [
+    {
+      label: 'Total Parameter',
+      value: '872.564',
+      detail: 'Conv2D (582.176) + Dense (284.500) + BatchNorm (5.888)'
+    },
+    {
+      label: 'Trainable Params (99,66%)',
+      value: '869.620',
+      detail: 'Bobot & bias Conv2D (582.176) + Dense (284.500) + gamma & beta 9 lapis BN (2.944). Diperbarui oleh optimizer Adam lewat backpropagation.'
+    },
+    {
+      label: 'Non-Trainable Params (0,34%)',
+      value: '2.944',
+      detail: '100% berasal dari moving_mean (1.472) & moving_variance (1.472) milik 9 lapisan BatchNormalization. Diperbarui lewat rata-rata bergerak saat training, bukan backpropagation.'
+    }
+  ],
+  formulas: [
+    {
+      layerType: 'Conv2D (kernel 3x3, padding="same")',
+      outputRule: 'H & W tetap sama karena padding="same"; jumlah kanal berubah menjadi jumlah filter (F).',
+      paramRule: '((kH x kW x C_in) + 1 bias) x F = ((3 x 3 x C_in) + 1) x F. Seluruhnya Trainable.'
+    },
+    {
+      layerType: 'BatchNormalization (C kanal / neuron)',
+      outputRule: 'Output Shape tidak berubah sama sekali.',
+      paramRule: '4 x C -> 2 x C Trainable (gamma untuk skala, beta untuk geser) + 2 x C Non-Trainable (moving_mean & moving_variance untuk inferensi).'
+    },
+    {
+      layerType: 'MaxPooling2D (2, 2)',
+      outputRule: 'H_out = floor(H_in / 2), W_out = floor(W_in / 2), kanal C tetap. Contoh: (13, 121) -> (6, 60) -> (3, 30) -> (1, 15).',
+      paramRule: '0 parameter (hanya operasi mengambil nilai maksimum per jendela 2x2).'
+    },
+    {
+      layerType: 'GlobalAveragePooling2D (GAP)',
+      outputRule: 'Merata-ratakan seluruh dimensi spasial (H x W) per kanal -> (None, 1, 15, 256) diringkas menjadi vektor (None, 256).',
+      paramRule: '0 parameter (hanya operasi rata-rata spasial).'
+    },
+    {
+      layerType: 'Dense (N_in -> N_out)',
+      outputRule: 'Vektor 1D berukuran (None, N_out).',
+      paramRule: '(N_in + 1 bias) x N_out. Seluruhnya Trainable.'
+    },
+    {
+      layerType: 'InputLayer, Activation (ReLU), & Dropout',
+      outputRule: 'Output Shape persis sama dengan masukannya.',
+      paramRule: '0 parameter (tidak punya bobot yang dipelajari).'
+    }
+  ],
+  layers: [
+    { layer: 'mfcc_input (InputLayer)', outputShape: '(None, 13, 121, 3)', formula: 'Input tensor MFCC + Delta + Delta-Delta', total: '0', trainable: '0', nonTrainable: '0' },
+    { layer: 'conv1 (Conv2D, 32)', outputShape: '(None, 13, 121, 32)', formula: '(3 x 3 x 3 + 1) x 32', total: '896', trainable: '896', nonTrainable: '0' },
+    { layer: 'bn1 (BatchNorm, 32)', outputShape: '(None, 13, 121, 32)', formula: '4 x 32 (2x32 train + 2x32 non-train)', total: '128', trainable: '64', nonTrainable: '64' },
+    { layer: 'conv1b (Conv2D, 32)', outputShape: '(None, 13, 121, 32)', formula: '(3 x 3 x 32 + 1) x 32', total: '9.248', trainable: '9.248', nonTrainable: '0' },
+    { layer: 'bn1b (BatchNorm, 32)', outputShape: '(None, 13, 121, 32)', formula: '4 x 32', total: '128', trainable: '64', nonTrainable: '64' },
+    { layer: 'pool1 + drop1 (MaxPool 2x2)', outputShape: '(None, 6, 60, 32)', formula: 'floor(13/2)=6, floor(121/2)=60', total: '0', trainable: '0', nonTrainable: '0' },
+    { layer: 'conv2 (Conv2D, 64)', outputShape: '(None, 6, 60, 64)', formula: '(3 x 3 x 32 + 1) x 64', total: '18.496', trainable: '18.496', nonTrainable: '0' },
+    { layer: 'bn2 (BatchNorm, 64)', outputShape: '(None, 6, 60, 64)', formula: '4 x 64', total: '256', trainable: '128', nonTrainable: '128' },
+    { layer: 'conv2b (Conv2D, 64)', outputShape: '(None, 6, 60, 64)', formula: '(3 x 3 x 64 + 1) x 64', total: '36.928', trainable: '36.928', nonTrainable: '0' },
+    { layer: 'bn2b (BatchNorm, 64)', outputShape: '(None, 6, 60, 64)', formula: '4 x 64', total: '256', trainable: '128', nonTrainable: '128' },
+    { layer: 'pool2 + drop2 (MaxPool 2x2)', outputShape: '(None, 3, 30, 64)', formula: 'floor(6/2)=3, floor(60/2)=30', total: '0', trainable: '0', nonTrainable: '0' },
+    { layer: 'conv3 (Conv2D, 128)', outputShape: '(None, 3, 30, 128)', formula: '(3 x 3 x 64 + 1) x 128', total: '73.856', trainable: '73.856', nonTrainable: '0' },
+    { layer: 'bn3 (BatchNorm, 128)', outputShape: '(None, 3, 30, 128)', formula: '4 x 128', total: '512', trainable: '256', nonTrainable: '256' },
+    { layer: 'conv3b (Conv2D, 128)', outputShape: '(None, 3, 30, 128)', formula: '(3 x 3 x 128 + 1) x 128', total: '147.584', trainable: '147.584', nonTrainable: '0' },
+    { layer: 'bn3b (BatchNorm, 128)', outputShape: '(None, 3, 30, 128)', formula: '4 x 128', total: '512', trainable: '256', nonTrainable: '256' },
+    { layer: 'pool3 + drop3 (MaxPool 2x2)', outputShape: '(None, 1, 15, 128)', formula: 'floor(3/2)=1, floor(30/2)=15', total: '0', trainable: '0', nonTrainable: '0' },
+    { layer: 'conv4 (Conv2D, 256)', outputShape: '(None, 1, 15, 256)', formula: '(3 x 3 x 128 + 1) x 256', total: '295.168', trainable: '295.168', nonTrainable: '0' },
+    { layer: 'bn4 (BatchNorm, 256)', outputShape: '(None, 1, 15, 256)', formula: '4 x 256 (tanpa pool4 karena H=1)', total: '1.024', trainable: '512', nonTrainable: '512' },
+    { layer: 'gap (GlobalAveragePooling2D)', outputShape: '(None, 256)', formula: 'Rata-rata spasial 1 x 15 per kanal', total: '0', trainable: '0', nonTrainable: '0' },
+    { layer: 'dense1 (Dense, 512)', outputShape: '(None, 512)', formula: '(256 + 1) x 512', total: '131.584', trainable: '131.584', nonTrainable: '0' },
+    { layer: 'bn_d1 (BatchNorm, 512)', outputShape: '(None, 512)', formula: '4 x 512', total: '2.048', trainable: '1.024', nonTrainable: '1.024' },
+    { layer: 'dense2 (Dense, 256)', outputShape: '(None, 256)', formula: '(512 + 1) x 256', total: '131.328', trainable: '131.328', nonTrainable: '0' },
+    { layer: 'bn_d2 (BatchNorm, 256)', outputShape: '(None, 256)', formula: '4 x 256', total: '1.024', trainable: '512', nonTrainable: '512' },
+    { layer: 'output (Dense 84, Softmax)', outputShape: '(None, 84)', formula: '(256 + 1) x 84', total: '21.588', trainable: '21.588', nonTrainable: '0' }
+  ]
+}
+
 export const modelArtifacts = [
   { file: 'hijaiyah_model_full_aug.tflite', size: '0,90 MB', role: 'Model CNN terkuantisasi yang dijalankan oleh interpreter LiteRT di FastAPI.' },
   { file: 'label_mapping.json', size: '3,8 KB', role: 'Pemetaan dua arah label2idx & idx2label untuk 84 kelas huruf hijaiyah.' },
@@ -518,5 +596,24 @@ export const modelQuestions: DefenseQuestion[] = [
       'Kelas seperti jim_kasroh (+24,32% F1), nun_kasroh (+22,79% F1), dan ba_fathah (+19,55% F1) justru melonjak sangat tajam setelah augmentasi.'
     ],
     evidenceRef: 'perbandingan_performa_aug_vs_noaug_full.csv & Bab IV Subbab B.3'
+  },
+  {
+    id: 'q-model-10',
+    chapterId: 'kode-model',
+    chapterLabel: 'Kode Model',
+    category: 'Perhitungan Output & Parameter',
+    difficulty: 'Kritis',
+    question: 'Coba jelaskan cara menghitung Output Shape dan jumlah parameter pada model CNN Anda (total 872.564), serta dari mana saja asal parameter trainable (869.620) dan non-trainable (2.944)?',
+    shortAnswer:
+      'Output Shape dijaga tetap oleh Conv2D padding="same", dibagi dua (pembulatan ke bawah) oleh tiap MaxPooling2D(2,2) dari (13,121) -> (6,60) -> (3,30) -> (1,15), lalu diringkas GAP menjadi vektor 256. Total 872.564 parameter terdiri atas 869.620 trainable (Conv2D 582.176 + Dense 284.500 + gamma/beta 9 lapis BatchNorm 2.944) dan 2.944 non-trainable (100% dari moving_mean dan moving_variance 9 lapis BatchNorm).',
+    talkingPoints: [
+      'Rumus Conv2D: ((kH x kW x C_in) + 1 bias) x F. Contoh: conv1 = (3x3x3 + 1) x 32 = 896; conv1b = (3x3x32 + 1) x 32 = 9.248; conv4 = (3x3x128 + 1) x 256 = 295.168. Total 7 lapis Conv2D = 582.176 (semuanya trainable).',
+      'Rumus Dense: (N_in + 1 bias) x N_out. Contoh: dense1 = (256+1)x512 = 131.584; dense2 = (512+1)x256 = 131.328; output = (256+1)x84 = 21.588. Total 3 lapis Dense = 284.500 (semuanya trainable).',
+      'Rumus BatchNormalization: 4 x C (2xC trainable: gamma & beta; 2xC non-trainable: moving_mean & moving_variance). Total 9 lapis BN (32+32+64+64+128+128+256+512+256 = 1.472 kanal) -> 4 x 1.472 = 5.888 (2.944 trainable + 2.944 non-trainable).',
+      'Layer dengan 0 parameter: InputLayer, Activation (ReLU), MaxPooling2D, Dropout, dan GlobalAveragePooling2D karena hanya melakukan transformasi matematis/seleksi tanpa bobot yang dipelajari.',
+      'Cek jumlah akhir: 869.620 (trainable) + 2.944 (non-trainable) = 872.564 parameter.'
+    ],
+    evidenceRef: 'notebook_training_aug_final.ipynb (Cell 10, model.summary())',
+    trapNote: 'Penguji sering menunjuk acak 1 baris di tabel model.summary() (misalnya conv1 = 896 atau bn1 = 128) lalu menyuruh menghitung di tempat. Cukup ingat 3 rumus: Conv2D = (3x3xC_in + 1) x F, Dense = (N_in + 1) x N_out, dan BatchNorm = 4 x C (separuh trainable, separuh non-trainable).'
   }
 ]

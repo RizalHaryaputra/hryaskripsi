@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
+  cnnParamCalculation,
   codeBlocks,
   experimentFigures,
   modelArtifacts,
@@ -259,6 +260,103 @@ function formatPct(val: number): string {
         class="space-y-8"
       >
         <CodeBlockCard v-for="block in trainingBlocks" :key="block.id" :block="block" />
+
+        <!-- Cara Menghitung Output Shape & Parameter CNN -->
+        <div class="surface-card rounded-xl p-5 sm:p-6 space-y-5">
+          <div class="space-y-1.5">
+            <p class="text-xs font-mono-num uppercase tracking-wider text-[var(--brand)] font-semibold">
+              Bedah model.summary()
+            </p>
+            <h2 class="text-xl sm:text-2xl font-semibold text-[var(--ink-primary)]">
+              Cara Menghitung Output Shape, Trainable & Non-Trainable Parameters
+            </h2>
+            <p class="text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Rincian rumus matematis di balik setiap angka pada tabel <code class="font-mono-num">model.summary()</code> sehingga mudah dihitung ulang di depan penguji.
+            </p>
+          </div>
+
+          <!-- 3 Summary Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div
+              v-for="(item, idx) in cnnParamCalculation.summary"
+              :key="idx"
+              class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)]/60 p-4 space-y-1.5"
+            >
+              <p class="text-xs font-medium text-[var(--ink-muted)]">{{ item.label }}</p>
+              <p class="font-mono-num text-xl font-semibold text-[var(--brand)]">{{ item.value }}</p>
+              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">{{ item.detail }}</p>
+            </div>
+          </div>
+
+          <!-- Rumus Cepat per Jenis Layer -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-semibold text-[var(--ink-primary)]">
+              Rumus Cepat Output Shape & Param # per Jenis Lapisan
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div
+                v-for="(f, idx) in cnnParamCalculation.formulas"
+                :key="idx"
+                class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 space-y-1.5"
+              >
+                <p class="text-sm font-semibold text-[var(--ink-primary)]">{{ f.layerType }}</p>
+                <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <span class="font-semibold text-[var(--ink-primary)]">Output:</span> {{ f.outputRule }}
+                </p>
+                <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  <span class="font-semibold text-[var(--ink-primary)]">Param #:</span> {{ f.paramRule }}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Rincian Lengkap Semua Lapisan -->
+          <div class="space-y-2">
+            <h3 class="text-sm font-semibold text-[var(--ink-primary)]">
+              Tabel Rincian Hitungan Tiap Lapisan (Verifikasi Total 872.564)
+            </h3>
+            <div class="overflow-x-auto rounded-lg border border-[var(--border-subtle)]">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[740px]">
+                <thead>
+                  <tr class="border-b border-[var(--border-subtle)] bg-[var(--bg-muted)] text-xs font-semibold uppercase tracking-wider text-[var(--ink-secondary)]">
+                    <th class="py-2.5 px-3">Layer</th>
+                    <th class="py-2.5 px-3">Output Shape</th>
+                    <th class="py-2.5 px-3">Rumus Hitung</th>
+                    <th class="py-2.5 px-3 text-right">Total</th>
+                    <th class="py-2.5 px-3 text-right">Trainable</th>
+                    <th class="py-2.5 px-3 text-right">Non-Train</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border-subtle)]">
+                  <tr v-for="(row, rIdx) in cnnParamCalculation.layers" :key="rIdx">
+                    <td class="py-2 px-3 font-mono-num font-medium text-[var(--ink-primary)] whitespace-nowrap">{{ row.layer }}</td>
+                    <td class="py-2 px-3 font-mono-num text-[var(--ink-secondary)] whitespace-nowrap">{{ row.outputShape }}</td>
+                    <td class="py-2 px-3 text-[var(--ink-secondary)]">{{ row.formula }}</td>
+                    <td class="py-2 px-3 font-mono-num text-right font-semibold text-[var(--ink-primary)]">{{ row.total }}</td>
+                    <td class="py-2 px-3 font-mono-num text-right text-[var(--ink-secondary)]">{{ row.trainable }}</td>
+                    <td
+                      class="py-2 px-3 font-mono-num text-right"
+                      :class="row.nonTrainable !== '0' ? 'font-semibold text-[var(--brand)]' : 'text-[var(--ink-muted)]'"
+                    >
+                      {{ row.nonTrainable }}
+                    </td>
+                  </tr>
+                  <tr class="bg-[var(--brand-soft)]/50 font-semibold">
+                    <td class="py-2.5 px-3 text-[var(--ink-primary)]" colspan="3">
+                      TOTAL KESELURUHAN (7 Conv2D + 3 Dense + 9 BatchNormalization)
+                    </td>
+                    <td class="py-2.5 px-3 font-mono-num text-right text-[var(--brand)]">872.564</td>
+                    <td class="py-2.5 px-3 font-mono-num text-right text-[var(--ink-primary)]">869.620</td>
+                    <td class="py-2.5 px-3 font-mono-num text-right text-[var(--brand)]">2.944</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-[var(--ink-muted)]">
+              Catatan: Lapisan ReLU dan Dropout bernilai 0 parameter dengan Output Shape tetap sama seperti lapisan sebelumnya sehingga diringkas pada baris pool/blok masing-masing.
+            </p>
+          </div>
+        </div>
 
         <!-- Training Curves & Comparison Gallery -->
         <div class="space-y-5">
