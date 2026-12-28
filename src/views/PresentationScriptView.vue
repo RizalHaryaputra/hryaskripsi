@@ -107,8 +107,8 @@ onBeforeUnmount(() => {
     <!-- Header -->
     <header class="pb-6 border-b border-[var(--border-subtle)] space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-num text-[var(--ink-muted)]">
-        <span>LATIHAN SIDANG · NASKAH PRESENTASI 20 SLIDE</span>
-        <span>TARGET ~12 MENIT 30 DETIK (JATAH 10-15 MENIT)</span>
+        <span>LATIHAN SIDANG · NASKAH PRESENTASI {{ presentationSlides.length }} SLIDE UTAMA</span>
+        <span>TARGET ~8 MENIT 35 DETIK (BATAS MAKS 10 MENIT)</span>
       </div>
 
       <h1 class="text-3xl sm:text-4xl font-semibold leading-tight text-[var(--ink-primary)]">
@@ -143,7 +143,7 @@ onBeforeUnmount(() => {
           "
           @click="mode = 'full'"
         >
-          Baca Utuh Semua Slide (1-20)
+          Baca Utuh Semua Slide (1-{{ presentationSlides.length }})
         </button>
       </div>
     </header>
@@ -222,7 +222,9 @@ onBeforeUnmount(() => {
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-mono-num font-semibold uppercase tracking-wider text-[var(--brand)]">
-              SLIDE {{ currentSlide.slideNumber }} / 20 · {{ currentSlide.blockLabel }}
+              SLIDE {{ currentSlide.slideNumber }} / {{ presentationSlides.length }}
+              <template v-if="currentSlide.originalSlideNote"> ({{ currentSlide.originalSlideNote }})</template>
+              · {{ currentSlide.blockLabel }}
             </span>
             <span class="text-xs font-mono-num px-2.5 py-1 rounded-md bg-[var(--bg-muted)] text-[var(--ink-secondary)]">
               Target: ~{{ currentSlide.targetSeconds }} detik
@@ -336,6 +338,25 @@ onBeforeUnmount(() => {
         <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[var(--ink-secondary)]">
           <li v-for="(tip, tIdx) in presentationMeta.quickTips" :key="tIdx">{{ tip }}</li>
         </ul>
+
+        <!-- 6 Slide Cadangan (Appendix) -->
+        <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+          <h3 class="text-sm font-semibold text-[var(--ink-primary)]">
+            6 Slide Cadangan (Appendix setelah Slide Terima Kasih)
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div
+              v-for="(app, aIdx) in presentationMeta.appendixSlides"
+              :key="aIdx"
+              class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-muted)]/60 p-3 space-y-0.5"
+            >
+              <p class="text-xs font-semibold text-[var(--ink-primary)]">
+                <span class="font-mono-num text-[var(--brand)]">{{ app.original }}</span> · {{ app.title }}
+              </p>
+              <p class="text-xs leading-relaxed text-[var(--ink-secondary)]">{{ app.reason }}</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- All 20 Slides List -->
@@ -349,6 +370,12 @@ onBeforeUnmount(() => {
             <div class="flex items-center gap-2.5">
               <span class="font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--brand-soft)] text-[var(--brand-ink)]">
                 Slide {{ String(slide.slideNumber).padStart(2, '0') }}
+              </span>
+              <span
+                v-if="slide.originalSlideNote"
+                class="font-mono-num text-[11px] px-2 py-0.5 rounded bg-[var(--bg-muted)] text-[var(--ink-secondary)]"
+              >
+                {{ slide.originalSlideNote }}
               </span>
               <span class="text-xs font-mono-num text-[var(--ink-muted)]">{{ slide.blockLabel }}</span>
             </div>

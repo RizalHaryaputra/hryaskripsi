@@ -217,7 +217,7 @@ onBeforeUnmount(() => {
                 "
               >
                 <span class="font-mono-num text-xs opacity-80">PPT</span>
-                <span class="truncate">Naskah Presentasi (20 Slide)</span>
+                <span class="truncate">Naskah Presentasi (14 Slide)</span>
               </RouterLink>
               <RouterLink
                 to="/panduan-uny"
@@ -442,8 +442,8 @@ onBeforeUnmount(() => {
           <div class="mt-1.5 space-y-1">
             <RouterLink
               to="/presentasi"
-              :aria-label="sidebarCollapsed ? 'Naskah dan Latihan Presentasi 20 Slide' : undefined"
-              :title="sidebarCollapsed ? 'Naskah Presentasi (20 Slide)' : undefined"
+              :aria-label="sidebarCollapsed ? 'Naskah dan Latihan Presentasi 14 Slide' : undefined"
+              :title="sidebarCollapsed ? 'Naskah Presentasi (14 Slide)' : undefined"
               class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
               :class="[
                 sidebarCollapsed ? 'justify-center' : '',

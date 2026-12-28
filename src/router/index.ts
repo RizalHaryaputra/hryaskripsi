@@ -52,7 +52,7 @@ const router = createRouter({
       path: '/presentasi',
       name: 'presentasi',
       component: PresentationScriptView,
-      meta: { title: 'Naskah & Latihan Presentasi 20 Slide - Tarteel Space' }
+      meta: { title: 'Naskah & Latihan Presentasi 14 Slide - Tarteel Space' }
     },
     {
       path: '/dokumen',
