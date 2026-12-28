@@ -104,12 +104,12 @@ export const presentationSlides: PresentationSlideScript[] = [
     originalSlideNote: 'Eks Slide 8',
     blockLabel: 'Bab III - IV · Pipeline AI',
     title: 'Jalur Machine Learning',
-    targetSeconds: 50,
-    cues: ['Tunjuk alur kiri ke kanan, angka 6.216 -> 37.296, lalu diagram CNN kanan bawah'],
+    targetSeconds: 55,
+    cues: ['Tunjuk 7 ikon lingkaran satu per satu dari kiri ke kanan, lalu angka 6.216 -> 37.296 dan diagram CNN di bawah'],
     paragraphs: [
-      'Pada jalur machine learning, pencegahan data leakage dijaga ketat lewat pembagian 70 : 15 : 15 berbasis partisipan, sehingga penutur di data latih, validasi, dan uji tidak saling tumpang tindih.',
-      'Setelah preprocessing ke 16 kHz mono 1,2 detik, augmentasi hanya diterapkan pada data latih Skenario B, yaitu pitch shift -2, -1, +1, +2 semiton dan Gaussian noise SNR 20 dB. Data latih bertambah 6 kali lipat dari 6.216 menjadi 37.296 sampel, sementara data uji tetap 1.343 audio asli.',
-      'Fitur MFCC, Delta, dan Delta-Delta berukuran 13 x 121 x 3 dilatih pada arsitektur CNN 2D identik: 4 blok konvolusi, Global Average Pooling, 2 Dense, dan Softmax 84 kelas (872.564 parameter), lalu diekspor ke TFLite berukuran 0,90 MB.'
+      'Jalur machine learning berjalan melalui tujuh tahap berurutan. Pertama, eksplorasi dataset untuk memeriksa kelengkapan 8.904 audio, 84 kelas, dan 53 partisipan. Kedua, split 70 : 15 : 15 berbasis partisipan agar tidak terjadi data leakage antarpenutur. Ketiga, preprocessing berupa pemotongan bagian hening, penyeragaman durasi 1,2 detik, dan normalisasi amplitudo.',
+      'Keempat, augmentasi khusus data latih Skenario B dengan pitch shift ±1, ±2 semiton dan noise 20 dB, sehingga data latih naik 6 kali lipat dari 6.216 menjadi 37.296 sampel. Kelima, ekstraksi fitur MFCC, Delta, dan Delta-Delta berukuran 13 x 121 x 3.',
+      'Keenam, pelatihan CNN 2D identik dengan 4 blok konvolusi dan Softmax 84 kelas (872.564 parameter). Ketujuh, model terbaik diekspor ke TFLite berukuran 0,90 MB untuk diintegrasikan ke back-end FastAPI.'
     ]
   },
   {
