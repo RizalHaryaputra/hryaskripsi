@@ -142,12 +142,12 @@ export const presentationSlides: PresentationSlideScript[] = [
     originalSlideNote: 'Eks Slide 13',
     blockLabel: 'Bab IV · Implementasi Web',
     title: 'Hasil Implementasi',
-    targetSeconds: 40,
-    cues: ['Tunjuk tech stack di kiri, lalu kartu QR tarteelspace.web.id di kanan'],
+    targetSeconds: 45,
+    cues: ['Tunjuk 8 kartu tech stack urut baris per baris (kiri ke kanan), lalu kartu QR tarteelspace.web.id di kanan'],
     paragraphs: [
-      'Pada jalur pengembangan website dengan Waterfall, dari wawancara pengelola Kampus Tahfizh teridentifikasi 15 kebutuhan fungsional santri dan admin yang kemudian dirancang dan diimplementasikan ke Tarteel Space.',
-      'Antarmuka dibangun dengan Nuxt dan Tailwind CSS, sedangkan back-end memakai FastAPI yang memuat model TFLite sekali saat startup, dilengkapi penyaring Voice Activity Detection (VAD) dan BackgroundTasks untuk unggah audio ke Cloudinary di belakang layar.',
-      'Sistem dikelola dengan Docker dan Coolify di VPS serta HTTPS Cloudflare, dan sudah dapat diakses publik di tarteelspace.web.id.'
+      'Pada jalur website dengan Waterfall, dari analisis kebutuhan dan desain, sistem Tarteel Space diimplementasikan dengan delapan komponen utama.',
+      'Pertama, antarmuka responsif memakai Nuxt.js dan Tailwind, terhubung ke back-end FastAPI untuk REST API dan inferensi. Kedua, model CNN Skenario B dijalankan dengan TensorFlow Lite, dan data aplikasi disimpan di MySQL dengan tujuh tabel serta connection pool.',
+      'Ketiga, rekaman audio disimpan di Cloudinary, sedangkan SMTP Google menangani pengiriman email seperti reset kata sandi. Terakhir, sistem di-deploy dengan Docker dan Coolify di VPS serta diamankan HTTPS dan reverse proxy Cloudflare, dan sudah online publik di tarteelspace.web.id.'
     ]
   },
   {
