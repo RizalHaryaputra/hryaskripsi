@@ -130,11 +130,11 @@ export const presentationSlides: PresentationSlideScript[] = [
     originalSlideNote: 'Eks Slide 10',
     blockLabel: 'Bab IV · Evaluasi Mendalam',
     title: 'Analisis Performa per Kelas',
-    targetSeconds: 35,
-    cues: ['Tunjuk grafik kiri, lalu kotak Masih sering tertukar di kanan'],
+    targetSeconds: 30,
+    cues: ['Tunjuk grafik Recall & Precision di kiri, lalu kotak Masih sering tertukar di kanan'],
     paragraphs: [
-      'Pada 15 kelas terlemah Skenario A, augmentasi menaikkan rata-rata recall sebesar 5 poin, dan kelas ber-recall 100% naik dari 17 menjadi 25 kelas.',
-      'Namun peningkatan ini masih bersifat moderat. Pasangan huruf bermakhraj berdekatan seperti zha dan dzal masih paling sering tertukar. Hal ini menegaskan bahwa sistem diposisikan sebagai alat bantu latihan mandiri, bukan pengganti koreksi langsung pengajar.'
+      'Jika dilihat per kelas pada 15 kelas terlemah Skenario A, augmentasi menaikkan rata-rata recall sebesar 5 poin, dan jumlah kelas ber-recall sempurna 100% naik dari 17 menjadi 25 kelas.',
+      'Namun, pasangan huruf dengan makhraj berdekatan seperti zha dan dzal masih menjadi sumber kesalahan utama, sejalan dengan temuan Gerhana tahun 2022.'
     ]
   },
   {
