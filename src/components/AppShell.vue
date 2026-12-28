@@ -208,6 +208,18 @@ onBeforeUnmount(() => {
             </p>
             <div class="mt-1.5 space-y-1">
               <RouterLink
+                to="/presentasi"
+                class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
+                :class="
+                  route.path === '/presentasi'
+                    ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                    : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+                "
+              >
+                <span class="font-mono-num text-xs opacity-80">PPT</span>
+                <span class="truncate">Naskah Presentasi (20 Slide)</span>
+              </RouterLink>
+              <RouterLink
                 to="/panduan-uny"
                 class="min-h-[44px] px-3 py-2.5 rounded-lg flex items-center gap-3 text-sm transition-colors"
                 :class="
@@ -428,6 +440,21 @@ onBeforeUnmount(() => {
             Latihan Sidang
           </p>
           <div class="mt-1.5 space-y-1">
+            <RouterLink
+              to="/presentasi"
+              :aria-label="sidebarCollapsed ? 'Naskah dan Latihan Presentasi 20 Slide' : undefined"
+              :title="sidebarCollapsed ? 'Naskah Presentasi (20 Slide)' : undefined"
+              class="min-h-[44px] px-3 py-2 rounded-lg flex items-center gap-3 text-sm transition-colors"
+              :class="[
+                sidebarCollapsed ? 'justify-center' : '',
+                route.path === '/presentasi'
+                  ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)] font-semibold border border-[var(--brand)]'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-muted)]'
+              ]"
+            >
+              <span class="font-mono-num text-xs font-semibold">PPT</span>
+              <span v-if="!sidebarCollapsed" class="truncate">Naskah Presentasi</span>
+            </RouterLink>
             <RouterLink
               to="/panduan-uny"
               :aria-label="sidebarCollapsed ? 'Panduan Skripsi UNY 2023 dan Rubrik Sidang' : undefined"
