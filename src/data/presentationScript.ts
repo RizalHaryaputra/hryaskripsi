@@ -91,12 +91,12 @@ export const presentationSlides: PresentationSlideScript[] = [
     originalSlideNote: 'Eks Slide 7',
     blockLabel: 'Bab III · Metodologi',
     title: 'Metode Penelitian',
-    targetSeconds: 40,
-    cues: ['Tunjuk poin Jenis, Subjek (30 santri), dan Analisis Data'],
+    targetSeconds: 45,
+    cues: ['Sapu singkat baris atas (Jenis, Tempat & Waktu, Subjek), lalu baris bawah (Pengumpulan Data, Instrumen, Analisis Data)'],
     paragraphs: [
-      'Penelitian ini menggunakan metode R&D dengan dua jalur paralel selama September hingga Desember 2026.',
-      'Jalur model memanfaatkan dataset publik 8.904 audio dari 53 partisipan. Sedangkan pada jalur sistem, wawancara kebutuhan dilakukan di YPIA Academy Sleman, dan uji usability melibatkan 30 santri aktif dan alumni Kampus Tahfizh secara purposive sampling.',
-      'Kriteria kelulusannya: alpha testing 25 skenario wajib 100% sesuai, skor SUS minimal 68 (Grade C), dan median waktu respons end-to-end di bawah 1 detik.'
+      'Penelitian ini menggunakan metode R&D melalui dua jalur paralel, yaitu machine learning dan website waterfall, selama September hingga Desember 2026.',
+      'Pengembangan dilakukan di kediaman peneliti, wawancara di YPIA Academy Sleman, dan pengujian SUS secara daring pada 30 santri aktif dan alumni Kampus Tahfizh secara purposive sampling.',
+      'Data dikumpulkan melalui wawancara, studi dokumen, eksperimen, observasi, kuesioner, dan pengukuran waktu respons menggunakan instrumen confusion matrix, 25 skenario black-box Guttman, 10 butir SUS, serta performance.now(). Analisisnya membandingkan dua skenario model, dengan batas kelulusan sistem: fungsional 100%, SUS minimal 68, dan median waktu respons di bawah 1 detik.'
     ]
   },
   {
