@@ -192,14 +192,23 @@ export const presentationSlides: PresentationSlideScript[] = [
     slideNumber: 13,
     originalSlideNote: 'Eks Slide 19',
     blockLabel: 'Sesi Demo',
-    title: 'Demo Sistem',
-    targetSeconds: 15,
-    cues: ['Tunjuk alamat tarteelspace.web.id dan QR Code'],
+    title: 'Demo Sistem (Latihan Pelafalan)',
+    targetSeconds: 60,
+    cues: [
+      'Beralih ke tab browser https://tarteelspace.web.id/dashboard/practice yang sudah login',
+      '1. Klik "Pilih Huruf" -> pilih Ba Fathah -> klik "Dengarkan Contoh Ustadz"',
+      '2. Klik tombol mikrofon biru -> lafalkan "Ba" jelas (~1,5 detik) -> klik berhenti',
+      '3. Tunjuk skor akurasi, predikat warna, Top-3 Kemiripan CNN, dan tombol Laporkan Koreksi'
+    ],
     paragraphs: [
-      'Bapak-Bapak Dewan Penguji dapat mencoba langsung di tarteelspace.web.id atau memindai kode QR di layar. Apabila Bapak berkenan, saya juga siap mendemokan sistem secara langsung setelah penutup ini.'
+      'Selanjutnya, izinkan saya mendemokan secara singkat fitur inti Tarteel Space, yaitu Ruang Latihan Pelafalan, langsung di tarteelspace.web.id.',
+      'Pertama, di sisi kiri santri dapat memilih satu dari 84 kombinasi huruf dan harakat, misalnya huruf Ba Fathah, lalu mendengarkan audio contoh pelafalan dari ustadz sebagai acuan makhraj sebelum berlatih.',
+      'Kedua, santri menekan tombol mikrofon untuk merekam suara langsung dari browser. Selama merekam, tampil gelombang suara real-time dengan batas durasi 1 sampai 5 detik. Saya coba lafalkan: "Ba".',
+      'Ketiga, dalam waktu kurang dari satu detik, sistem langsung menampilkan skor akurasi pelafalan, predikat umpan balik, serta grafik Analisis Kemiripan CNN berisi 3 huruf termirip agar santri mengetahui bacaannya terdengar mendekati huruf apa.',
+      'Selain itu, di bawah hasil evaluasi tersedia tombol Laporkan Koreksi Prediksi AI apabila santri merasa prediksi kurang sesuai akibat faktor mikrofon atau ruangan, sehingga rekaman dapat ditinjau admin ke Dataset Pool.'
     ],
     defenseTip:
-      'Urutan demo paling efektif (60-90 detik): (1) putar contoh audio ustadz huruf Ba Fathah, (2) rekam suara jelas ~1,5 detik -> tunjukkan skor hijau + Top-3 muncul < 1 detik, (3) contohkan rekam hening/ketukan singkat -> tunjukkan sistem menolak lewat filter VAD.'
+      'Plan B jika skor pas demo kebetulan meleset karena mic/ruangan sidang: tetap tenang dan katakan, "Nah Bapak, kondisi seperti ini yang juga kami temukan di keterbatasan penelitian akibat perbedaan mikrofon dan kebisingan ruangan. Di sinilah fungsi tombol Laporkan Koreksi Prediksi AI agar rekaman nyata ini bisa divalidasi admin masuk ke Dataset Pool untuk pelatihan ulang model." Jika penguji ingin melihat negative test, coba rekam hening 1 detik untuk menunjukkan penolakan otomatis oleh filter VAD.'
   },
   {
     slideNumber: 14,
