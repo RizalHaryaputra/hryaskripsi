@@ -32,11 +32,11 @@ export const presentationSlides: PresentationSlideScript[] = [
     slideNumber: 1,
     blockLabel: 'Pembukaan',
     title: 'Judul & Pembukaan Sidang',
-    targetSeconds: 35,
-    cues: ['Berdiri tegap, pandang dosen pembimbing dan penguji dengan senyum sopan'],
+    targetSeconds: 40,
+    cues: ['Berdiri tegap, pandang ketiga Bapak Dewan Penguji secara bergantian dengan senyum sopan'],
     paragraphs: [
-      'Assalamualaikum warahmatullahi wabarakatuh. Selamat pagi/siang Bapak dan Ibu Dewan Penguji. Terima kasih atas kesempatan yang diberikan kepada saya.',
-      'Yang saya hormati Bapak Handaru Jati, S.T., M.M., M.T., Ph.D. selaku Dosen Pembimbing, serta Bapak/Ibu Dosen Penguji Tugas Akhir Skripsi.',
+      'Assalamualaikum warahmatullahi wabarakatuh. Selamat pagi/siang Bapak-Bapak Dewan Penguji. Terima kasih atas kesempatan yang diberikan kepada saya.',
+      'Yang saya hormati Bapak Handaru Jati, S.T., M.M., M.T., Ph.D. selaku Ketua Penguji sekaligus Dosen Pembimbing; yang saya hormati Bapak Dr. Ir. Drs. Eko Marpanaji, M.T., IPU, ASEAN Eng. selaku Penguji Utama; serta yang saya hormati Bapak Herjuna Artanto, S.Pd., M.Pd. selaku Sekretaris Penguji.',
       'Perkenalkan, saya Rizal Haryaputra, NIM 23051130013 dari Program Studi Teknologi Informasi. Pada kesempatan ini, izinkan saya mempresentasikan hasil Tugas Akhir Skripsi saya yang berjudul Pengembangan Model CNN-MFCC dengan Augmentasi Data untuk Evaluasi Pelafalan Huruf Hijaiyah Berbasis Website, yang diimplementasikan ke dalam sistem bernama Tarteel Space.'
     ]
   },
@@ -257,7 +257,7 @@ export const presentationSlides: PresentationSlideScript[] = [
     targetSeconds: 15,
     cues: ['Tunjuk alamat tarteelspace.web.id dan QR Code'],
     paragraphs: [
-      'Bapak dan Ibu Dewan Penguji juga dapat mencoba sistem secara langsung melalui tarteelspace.web.id atau memindai kode QR pada layar. Apabila Bapak/Ibu berkenan, saya juga telah menyiapkan tab browser untuk mendemokan perekaman suara secara langsung setelah pemaparan ini.'
+      'Bapak-Bapak Dewan Penguji juga dapat mencoba sistem secara langsung melalui tarteelspace.web.id atau memindai kode QR pada layar. Apabila Bapak berkenan, saya juga telah menyiapkan tab browser untuk mendemokan perekaman suara secara langsung setelah pemaparan ini.'
     ],
     defenseTip:
       'Urutan demo paling efektif (60-90 detik): (1) putar contoh audio ustadz huruf Ba Fathah, (2) rekam suara jelas ~1,5 detik -> tunjukkan skor hijau + Top-3 muncul < 1 detik, (3) contohkan rekam hening/ketukan singkat -> tunjukkan sistem menolak lewat filter VAD.'
@@ -269,7 +269,7 @@ export const presentationSlides: PresentationSlideScript[] = [
     targetSeconds: 15,
     cues: ['Tundukkan kepala sopan setelah salam penutup'],
     paragraphs: [
-      'Demikian pemaparan Tugas Akhir Skripsi yang dapat saya sampaikan. Saya menyadari penelitian ini masih memiliki keterbatasan, oleh karena itu saya sangat mengharapkan saran dan masukan dari Bapak dan Ibu Dewan Penguji.',
+      'Demikian pemaparan Tugas Akhir Skripsi yang dapat saya sampaikan. Saya menyadari penelitian ini masih memiliki keterbatasan, oleh karena itu saya sangat mengharapkan saran dan masukan dari Bapak-Bapak Dewan Penguji.',
       'Terima kasih atas perhatiannya, mohon maaf apabila terdapat tutur kata yang kurang berkenan. Wassalamualaikum warahmatullahi wabarakatuh.'
     ]
   }
